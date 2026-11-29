@@ -448,7 +448,8 @@
       <p class="fourier-intro">
         Teste o descritor em tempo real: arraste o controle deslizante para mudar quantos harmônicos de Fourier
         são mantidos (menor magnitude de frequência primeiro), ou desenhe sua própria forma fechada e reconstrua
-        a partir dela.
+        a partir dela. À direita, cada harmônico mantido é um círculo cujo raio é sua magnitude e cuja velocidade é sua
+        frequência; empilhados ponta a ponta, eles redesenham a forma.
       </p>
       <div class="fourier-row">
         <div class="fourier-pane">
@@ -456,7 +457,7 @@
           <canvas class="fourier-canvas" data-role="lens-original" width="320" height="210"></canvas>
         </div>
         <div class="fourier-pane">
-          <p class="fourier-label pixel">Reconstrução</p>
+          <p class="fourier-label pixel">Reconstrução: círculos girando</p>
           <canvas class="fourier-canvas" data-role="lens-recon" width="320" height="210"></canvas>
         </div>
       </div>
@@ -474,7 +475,7 @@
           <button type="button" class="fourier-clear" data-role="clear">Limpar desenho</button>
         </div>
         <div class="fourier-pane">
-          <p class="fourier-label pixel">Sua reconstrução</p>
+          <p class="fourier-label pixel">Sua forma: círculos girando</p>
           <canvas class="fourier-canvas" data-role="draw-recon" width="320" height="210"></canvas>
         </div>
       </div>

@@ -217,3 +217,33 @@ test('simulation caption never overlaps hero text', async ({ page }) => {
   });
   expect(overlaps).toEqual([]);
 });
+
+test('Fourier demo animates its rotating circles, and holds still with reduced motion', async ({ page }, testInfo) => {
+  const sample = () => page.locator('[data-role="lens-recon"]').evaluate(c => {
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let ink = 0, sum = 0;
+    for (let i = 3; i < d.length; i += 4) { if (d[i] > 0) ink++; sum += d[i] * (i % 997); }
+    return { ink, sum };
+  });
+  const open = async () => {
+    await page.goto('/');
+    await page.locator('.project[data-project="fourier-fingerprint"] .project-open').click();
+    await expect(page.locator('[data-role="lens-recon"]')).toBeVisible();
+  };
+  await open();
+  await page.waitForTimeout(300);
+  const a = await sample();
+  await page.waitForTimeout(700);
+  const b = await sample();
+  expect(a.ink, 'circles and trace should be drawn').toBeGreaterThan(200);
+  expect(b.sum, 'frames should change over time').not.toBe(a.sum);
+  await page.locator('.fourier-demo').screenshot({ path: testInfo.outputPath('fourier-epicycles.png') });
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open();
+  await page.waitForTimeout(300);
+  const c = await sample();
+  await page.waitForTimeout(700);
+  expect(c.ink).toBeGreaterThan(200);
+  expect((await sample()).sum, 'reduced motion: a still frame').toBe(c.sum);
+});

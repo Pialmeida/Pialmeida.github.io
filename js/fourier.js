@@ -136,6 +136,93 @@ window.FourierDemo = (() => {
     return v || fallback;
   }
 
+  // Epicycles: every kept harmonic k (except the DC term, which is just the
+  // shape's centre) is a circle of radius |c_k| spinning at signed frequency f
+  // (k <= N/2 -> k, else k - N), stacked tip to tail, largest first. The last
+  // tip traces the reconstruction.
+  function epicycleTerms(coeffs, count) {
+    const N = coeffs.length;
+    return keptIndices(count, N).filter(k => k !== 0).map(k => {
+      const [re, im] = coeffs[k];
+      return { f: k <= N / 2 ? k : k - N, r: Math.hypot(re, im), phase: Math.atan2(im, re) };
+    }).sort((a, b) => b.r - a.r);
+  }
+
+  // t runs over [0, N): one full turn of the slowest circle per period.
+  function drawEpicycles(canvas, coeffs, count, t, colors) {
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width, h = canvas.height, N = coeffs.length;
+    const [c0x, c0y] = coeffs[0];
+    const path = reconstruct(coeffs, count).map(([x, y]) => [x - c0x, y - c0y]);
+    ctx.clearRect(0, 0, w, h);
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.lineJoin = 'round';
+    // the finished shape, faint, so the target is visible while the pen draws
+    ctx.globalAlpha = 0.18;
+    ctx.beginPath();
+    path.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+    ctx.closePath();
+    ctx.strokeStyle = colors.accent;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    // the stacked circles and their radius arms at time t
+    let x = 0, y = 0;
+    ctx.lineWidth = 1;
+    for (const { f, r, phase } of epicycleTerms(coeffs, count)) {
+      const a = (2 * Math.PI * f * t) / N + phase;
+      const nx = x + r * Math.cos(a), ny = y + r * Math.sin(a);
+      ctx.globalAlpha = 0.35;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 2 * Math.PI);
+      ctx.strokeStyle = colors.muted;
+      ctx.stroke();
+      ctx.globalAlpha = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(nx, ny);
+      ctx.strokeStyle = colors.ink;
+      ctx.stroke();
+      x = nx; y = ny;
+    }
+    // the part of the shape traced so far, ending at the pen tip
+    ctx.globalAlpha = 1;
+    ctx.beginPath();
+    const upto = Math.floor(t);
+    for (let n = 0; n <= upto && n < N; n++) {
+      const [px, py] = path[n];
+      if (n === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.lineTo(x, y);
+    ctx.strokeStyle = colors.accent;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x, y, 3.5, 0, 2 * Math.PI);
+    ctx.fillStyle = colors.accent;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Runs one epicycle animation on `canvas` until the canvas leaves the page or
+  // its dialog closes (reopening the project builds a fresh demo). `draw(t)`
+  // renders one frame; with reduced motion it is drawn once, fully traced.
+  function animator(canvas, draw) {
+    const PERIOD_MS = 8000;
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    let start = performance.now();
+    function frame(now) {
+      const dlg = canvas.closest('dialog');
+      if (!canvas.isConnected || (dlg && !dlg.open)) return;
+      draw(((now - start) % PERIOD_MS) / PERIOD_MS);
+      requestAnimationFrame(frame);
+    }
+    return {
+      start() { if (still) draw(1 - 1e-9); else requestAnimationFrame(frame); },
+      restart() { start = performance.now(); if (still) draw(1 - 1e-9); },
+    };
+  }
+
   const isPt = () => document.documentElement.lang.toLowerCase().startsWith('pt');
 
   function init(root) {
@@ -160,17 +247,18 @@ window.FourierDemo = (() => {
     let isDrawing = false;
     let drawnCoeffs = null;
 
-    function renderLensRecon() {
-      drawOutline(lensReconC, reconstruct(lensCoeffs, Number(slider.value)), accent);
-    }
-    function renderDrawRecon() {
+    const colors = { ink, accent, muted };
+    const lensAnim = animator(lensReconC, u =>
+      drawEpicycles(lensReconC, lensCoeffs, Number(slider.value), u * SAMPLES, colors));
+    const drawAnim = animator(drawReconC, u => {
       if (!drawnCoeffs) { drawHint(drawReconC, isPt() ? 'Desenhe uma forma à esquerda' : 'Draw a shape on the left', muted); return; }
-      drawOutline(drawReconC, reconstruct(drawnCoeffs, Number(slider.value)), accent);
-    }
+      drawEpicycles(drawReconC, drawnCoeffs, Number(slider.value), u * SAMPLES, colors);
+    });
+    function renderDrawRecon() { drawAnim.restart(); }
     function renderAll() {
       countOut.textContent = slider.value;
-      renderLensRecon();
-      renderDrawRecon();
+      lensAnim.restart();
+      drawAnim.restart();
     }
 
     slider.addEventListener('input', renderAll);
@@ -225,7 +313,9 @@ window.FourierDemo = (() => {
     });
 
     redrawRaw();
-    renderAll();
+    countOut.textContent = slider.value;
+    lensAnim.start();
+    drawAnim.start();
   }
 
   return { init };
