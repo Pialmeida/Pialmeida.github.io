@@ -114,6 +114,27 @@
               the top 500 (the cutoff was 1497). It's still climbing toward holding a top-500 rank.</p>
           </li>
         </ul>
+        <h2>Latest developments (2026-11-29)</h2>
+        <ul class="vgc-approach">
+          <li><strong>A fast simulator written in Rust.</strong> The project's own Rust battle engine matches Pokémon
+            Showdown on 132,000 random games and runs about 12,000 games per second per core. On top of it sit a batched
+            self-play environment (about 8,500 best-of-three sets per second on 32 threads) that shows the bot only the
+            rules-only view of a game, a bridge that lets a policy trained there play on real Showdown (0 rejected moves in
+            627 live test games), and a self-play learner (PPO) with a league of its own past snapshots. A 2-hour run on
+            4 GPUs played about 135 million decisions, and its win rate against its own first snapshot rose from 0.52 to
+            about 0.92. Caveat: these are self-play numbers only. Its strength against the live bot is being measured now,
+            and nothing from it is on the ladder yet.</li>
+          <li><strong>A finding from it.</strong> Checking the engine on real ladder turns showed that the mismatches
+            came from my guesses of opponents' hidden stat spreads, not from the engine. A wider spread prior
+            ("BELIEFCAL") passed its no-regression test (50.3% and 50.6% against the deployed bot over 8,192 sets each)
+            and is queued for a ladder A/B sample.</li>
+          <li><strong>Method.</strong> Every change goes through a pre-registered test, then a 600-set A/B sample on the
+            official ladder. The bot is a registered bot under Showdown's bot policy.</li>
+          <li><strong>Ladder, 2026-11-29.</strong> Rating 1367 after the latest set, peak 1572 (November 26); the top-500
+            cutoff is 1499. Samples s11 (600 sets) and s12 (188 of 600 sets so far, not a result yet) are on the
+            ladder history page (linked below).</li>
+        </ul>
+
         <p class="vgc-lede vgc-next">The full history, with a rating chart and the A/B tests that decide which version plays, is on the
           <a href="/vgc/ladder/">ladder history page</a>.</p>
         <p class="vgc-lede vgc-next">The <a href="#samples">sample reports</a> below show the analyzer on a real

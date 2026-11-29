@@ -115,6 +115,28 @@
               ladder, bem dentro do top 500 (o corte era 1497). Ele continua subindo para se manter no top 500.</p>
           </li>
         </ul>
+        <h2>Novidades (29/11/2026)</h2>
+        <ul class="vgc-approach">
+          <li><strong>Um simulador rápido em Rust.</strong> O motor de batalha em Rust do projeto reproduz o Pokémon
+            Showdown em 132 mil jogos aleatórios e roda cerca de 12 mil jogos por segundo por núcleo. Sobre ele há um
+            ambiente de autojogo em lote (cerca de 8.500 séries melhor-de-três por segundo com 32 threads) que mostra ao
+            bot só a visão baseada nas regras do jogo, uma ponte que permite a uma política treinada ali jogar no
+            Showdown de verdade (0 jogadas rejeitadas em 627 jogos de teste ao vivo) e um aprendiz de autojogo (PPO) com
+            uma liga de versões passadas de si mesmo. Uma execução de 2 horas em 4 GPUs jogou cerca de 135 milhões de
+            decisões, e sua taxa de vitória contra a própria primeira versão subiu de 0,52 para cerca de 0,92. Ressalva:
+            são só números de autojogo. A força contra o bot que joga na ladder está sendo medida agora, e nada disso está
+            na ladder ainda.</li>
+          <li><strong>Uma descoberta a partir dele.</strong> Conferir o motor em turnos reais da ladder mostrou que as
+            divergências vinham dos meus palpites sobre os atributos ocultos (EVs) dos adversários, não do motor. Uma
+            distribuição prévia mais ampla ("BELIEFCAL") passou no teste de não regressão (50,3% e 50,6% contra o bot
+            em uso, em 8.192 séries cada) e está na fila para uma amostra A/B na ladder.</li>
+          <li><strong>Método.</strong> Toda mudança passa por um teste pré-registrado e depois por uma amostra A/B de
+            600 séries na ladder oficial. O bot é um bot registrado, conforme a política de bots do Showdown.</li>
+          <li><strong>Ladder, 29/11/2026.</strong> Rating 1367 após a última série, máximo de 1572 (26 de novembro); o
+            corte do top 500 é 1499. As amostras s11 (600 séries) e s12 (188 de 600 séries até agora, ainda não é um
+            resultado) estão na página do histórico na ladder (link abaixo).</li>
+        </ul>
+
         <p class="vgc-lede vgc-next">O histórico completo, com um gráfico de rating e os testes A/B que decidem qual versão joga, está na
           <a href="/pt/vgc/ladder/">página do histórico na ladder</a>.</p>
         <p class="vgc-lede vgc-next">Os <a href="#samples">relatórios de exemplo</a> abaixo mostram o analisador em séries
