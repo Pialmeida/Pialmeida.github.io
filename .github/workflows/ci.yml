@@ -83,5 +83,10 @@ jobs:
         with:
           path: _site
 
+      # actions/deploy-pages#451: the artifact listing lags the upload by up to seconds, so deploy
+      # can find 0 artifacts. Wait it out (a re-run can't recover: it adds a 2nd artifact).
+      - name: Wait for artifact listing
+        run: sleep 20
+
       - id: deployment
         uses: actions/deploy-pages@v4
