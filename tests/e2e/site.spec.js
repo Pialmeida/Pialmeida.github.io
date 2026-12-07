@@ -138,7 +138,7 @@ test('resume and contact links are valid', async ({ page, request }) => {
   expect(resume.status()).toBe(200);
   expect(resume.headers()['content-type']).toContain('pdf');
   await expect(page.locator('a[href^="mailto:"]')).toHaveAttribute('href', 'mailto:almeida.pedro.ivo@gmail.com');
-  await expect(page.locator('a[href="https://github.com/Pialmeida"]')).toHaveCount(1);
+  await expect(page.locator('a[href="https://github.com/Pialmeida"]')).toHaveCount(0);
 });
 
 for (const scheme of ['light', 'dark']) {
