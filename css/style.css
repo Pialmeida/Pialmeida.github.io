@@ -426,3 +426,8 @@ dialog.project-modal[open] { animation: modal-in .15s ease-out; }
   .project, .facts, .hobby { box-shadow: none; break-inside: avoid; }
 }
 .project-link { font-weight: 600; }
+
+/* touch: 44px tap targets (UX audit 2026-12-07) */
+@media (pointer: coarse) {
+  .project-open, .flow-toggle, .back-top { min-height: 44px; display: inline-flex; align-items: center; }
+}
