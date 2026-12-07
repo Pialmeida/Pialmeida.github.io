@@ -241,7 +241,8 @@ test('ladder.json is anonymous aggregates only', async ({ request }) => {
   const d = JSON.parse(raw);
   expect(d.bot).toBe('RNADy-Bot');
   expect(d.samples.length).toBeGreaterThanOrEqual(9);
-  expect(d.series.points.length).toBeGreaterThan(1000);
+  expect(d.formats.map(f => f.id)).toEqual(['gen9championsvgc2026regmcbo3', 'gen9championsvgc2026regmdbo3']);
+  expect(d.formats[0].series.points.length).toBeGreaterThan(1000);
   for (const bad of ['username', 'userid', 'opponent"', 'battle-', '/mnt', '/home', '@', 'checkpoint', 'password']) {
     expect(raw.toLowerCase(), bad).not.toContain(bad);
   }
@@ -251,13 +252,13 @@ for (const { url, updated, interim } of LADDER) {
   test(`ladder ${url}: chart, sample table, A/B table and the updated note render`, async ({ page, request }) => {
     await page.goto(url);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.locator('#ladder-chart svg[role="img"] polyline.lc-line')).toBeAttached();
-    await expect(page.locator('#ladder-chart svg title')).not.toBeEmpty();
-    await expect(page.locator('#ladder-samples tr')).toHaveCount(12);
+    await expect(page.locator('#ladder-chart svg[role="img"] polyline.lc-line')).toHaveCount(2);
+    await expect(page.locator('#ladder-chart svg title').first()).not.toBeEmpty();
+    await expect(page.locator('#ladder-samples tr')).toHaveCount(14);
     await expect(page.locator('#ladder-samples tr.row-interim')).toHaveCount(1);
     await expect(page.locator('#ladder-samples tr.row-interim')).toContainText(interim);
-    await expect(page.locator('#ladder-ab tr')).toHaveCount(6);
-    await expect(page.locator('#ladder-stats li')).toHaveCount(4);
+    await expect(page.locator('#ladder-ab tr')).toHaveCount(8);
+    await expect(page.locator('#ladder-stats li')).toHaveCount(8);
     // on a desktop-width screen the A/B table fits without sideways scrolling (the effect column stays visible)
     if (page.viewportSize().width >= 1280) {
       const fits = await page.locator('#ladder-ab').evaluate(tb => { const w = tb.closest('.vgc-tablewrap'); return w.scrollWidth <= w.clientWidth; });
@@ -274,7 +275,7 @@ for (const { url, updated, interim } of LADDER) {
     test(`ladder ${url}: no serious accessibility violations (${scheme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(url);
-      await expect(page.locator('#ladder-samples tr')).toHaveCount(12);
+      await expect(page.locator('#ladder-samples tr')).toHaveCount(14);
       await noSeriousAxe(page);
     });
   }

@@ -15,7 +15,7 @@
       control: 'Control', variant: 'Variant', record: (w, l) => `${w} won, ${l} lost`,
       failed: 'The ladder data could not be loaded.',
       chartTitle: 'RNADy-Bot rating over time',
-      chartDesc: (n, a, b, p, s) => `Line chart of the account rating after each of ${n} sets, from ${a} to ${b}. It starts near 1000, peaks at ${p}, and ends at ${s}. Dashed lines mark the top 500 and top 100 cutoffs.`,
+      chartDesc: (f, n, a, b, p, s) => `${f}: line chart of the account rating after each of ${n} sets, from ${a} to ${b}. It starts near 1000, peaks at ${p}, and ends at ${s}. Dashed lines mark the top 500 and top 100 cutoffs.`,
       peakLabel: p => `Peak ${p}`, lbl500: '#500', lbl100: '#100',
       clear: 'no clear difference', better: 'variant better', worse: 'variant worse',
       effect: 'variant − control', na: 'n/a', dash: '–',
@@ -29,7 +29,7 @@
       control: 'Controle', variant: 'Variante', record: (w, l) => `${w} vitórias, ${l} derrotas`,
       failed: 'Não foi possível carregar os dados da ladder.',
       chartTitle: 'Rating do RNADy-Bot ao longo do tempo',
-      chartDesc: (n, a, b, p, s) => `Gráfico de linha do rating da conta após cada uma de ${n} séries, de ${a} a ${b}. Começa perto de 1000, chega ao máximo de ${p} e termina em ${s}. Linhas tracejadas marcam os cortes do top 500 e do top 100.`,
+      chartDesc: (f, n, a, b, p, s) => `${f}: gráfico de linha do rating da conta após cada uma de ${n} séries, de ${a} a ${b}. Começa perto de 1000, chega ao máximo de ${p} e termina em ${s}. Linhas tracejadas marcam os cortes do top 500 e do top 100.`,
       peakLabel: p => `Máx. ${p}`, lbl500: '#500', lbl100: '#100',
       clear: 'sem diferença clara', better: 'variante melhor', worse: 'variante pior',
       effect: 'variante − controle', na: 'n/d', dash: '–',
@@ -60,37 +60,52 @@
   const perf = p => (p ? `${p.elo} [${p.ci95[0]}, ${p.ci95[1]}]` : T.na);
   const text = o => (o && (o[LANG] || o.en)) || '';
 
+  const LABEL = {};  // format id -> "Regulation M-C" (labels are not translated)
+  const shortFmt = id => (LABEL[id] || '').replace('Regulation ', '');
+
   function stats(d) {
-    const a = d.account, ul = document.getElementById('ladder-stats');
+    const ul = document.getElementById('ladder-stats');
     const card = (title, value, note) => h('li', {}, h('h3', {}, title), h('p', { class: 'vgc-hard-stat pixel' }, String(value)), h('p', {}, note));
-    ul.replaceChildren(
-      card(T.peak, a.peak, T.peakOn(fullLabel(a.peak_at))),
-      card(T.latest, a.latest, T.latestOn(fullLabel(a.latest_at))),
-      card(T.bar500, d.bars.top500, T.asOf(fullLabel(d.bars.as_of))),
-      card(T.bar100, d.bars.top100, T.asOf(fullLabel(d.bars.as_of))));
+    ul.replaceChildren(...d.formats.flatMap(f => {
+      const a = f.account, b = f.bars, tag = `${f.label} · `;
+      return [card(tag + T.peak, a.peak, T.peakOn(fullLabel(a.peak_at))),
+        card(tag + T.latest, a.latest, T.latestOn(fullLabel(a.latest_at))),
+        card(tag + T.bar500, b.top500, T.asOf(fullLabel(b.as_of))),
+        card(tag + T.bar100, b.top100, T.asOf(fullLabel(b.as_of)))];
+    }));
     document.getElementById('ladder-updated').textContent = T.updated(fullLabel(d.updated));
   }
 
   function chart(d) {
-    const box = document.getElementById('ladder-chart');
-    const pts = d.series.points.map(([t, r]) => [parse(t), r]);
-    const W = Math.max(300, Math.floor(box.clientWidth || 900)), Ht = W < 560 ? 300 : 400;
+    const root = document.getElementById('ladder-chart');
+    root.replaceChildren(...d.formats.map((f, i) => {
+      const box = h('div', { class: 'lc-box' });
+      const fig = h('div', {}, h('h3', {}, f.label), box);
+      draw(box, d, f, i);
+      return fig;
+    }));
+  }
+
+  function draw(box, d, f, idx) {
+    const pts = f.series.points.map(([t, r]) => [parse(t), r]);
+    const bars = f.bars, W = Math.max(300, Math.floor(box.clientWidth || 900)), Ht = W < 560 ? 300 : 400;
     const m = { l: 44, r: 12, t: 26, b: 28 };
     const x0 = pts[0][0], x1 = pts[pts.length - 1][0];
     const lo = Math.floor(Math.min(...pts.map(p => p[1])) / 100) * 100;
-    const hi = Math.ceil(Math.max(d.bars.top100 || 0, ...pts.map(p => p[1])) / 50) * 50 + 20;
+    const hi = Math.ceil(Math.max(bars.top100 || 0, ...pts.map(p => p[1])) / 50) * 50 + 20;
     const X = t => m.l + (t - x0) / (x1 - x0) * (W - m.l - m.r);
     const Y = r => Ht - m.b - (r - lo) / (hi - lo) * (Ht - m.t - m.b);
-    const svg = el('svg', { viewBox: `0 0 ${W} ${Ht}`, width: W, height: Ht, role: 'img', 'aria-labelledby': 'lc-title lc-desc', class: 'lc' });
-    svg.append(el('title', { id: 'lc-title' }, T.chartTitle),
-      el('desc', { id: 'lc-desc' }, T.chartDesc(pts.length, fullLabel(d.series.points[0][0]), fullLabel(d.series.points.at(-1)[0]), d.account.peak, d.account.latest)));
+    const svg = el('svg', { viewBox: `0 0 ${W} ${Ht}`, width: W, height: Ht, role: 'img', 'aria-labelledby': `lc-title-${idx} lc-desc-${idx}`, class: 'lc' });
+    svg.append(el('title', { id: `lc-title-${idx}` }, `${T.chartTitle} (${f.label})`),
+      el('desc', { id: `lc-desc-${idx}` }, T.chartDesc(f.label, pts.length, fullLabel(f.series.points[0][0]), fullLabel(f.series.points.at(-1)[0]), f.account.peak, f.account.latest)));
     // horizontal grid + y labels
     for (let r = lo; r <= hi; r += 100) {
       svg.append(el('line', { x1: m.l, x2: W - m.r, y1: Y(r), y2: Y(r), class: 'lc-grid' }), el('text', { x: m.l - 6, y: Y(r) + 4, class: 'lc-tick', 'text-anchor': 'end' }, r));
     }
-    // sample bands, labelled when wide enough
-    d.samples.forEach((s, i) => {
+    // sample bands (this format's samples), labelled when wide enough
+    d.samples.filter(s => s.format === f.id).forEach((s, i) => {
       const a = Math.max(x0, parse(s.start)), b = Math.min(x1, parse(s.end));
+      if (b <= a) return;
       if (i % 2 === 0) svg.append(el('rect', { x: X(a), y: m.t, width: Math.max(1, X(b) - X(a)), height: Ht - m.t - m.b, class: 'lc-band' }));
       if (X(b) - X(a) >= 24) svg.append(el('text', { x: (X(a) + X(b)) / 2, y: m.t - 9, class: 'lc-tick', 'text-anchor': 'middle' }, s.id));
     });
@@ -102,7 +117,7 @@
       svg.append(el('line', { x1: X(t), x2: X(t), y1: Ht - m.b, y2: Ht - m.b + 4, class: 'lc-axis' })); });
     svg.append(el('line', { x1: m.l, x2: W - m.r, y1: Ht - m.b, y2: Ht - m.b, class: 'lc-axis' }));
     // cutoffs
-    [[d.bars.top500, T.lbl500, 'lc-b500'], [d.bars.top100, T.lbl100, 'lc-b100']].forEach(([v, lab, cls]) => {
+    [[bars.top500, T.lbl500, 'lc-b500'], [bars.top100, T.lbl100, 'lc-b100']].forEach(([v, lab, cls]) => {
       if (v == null) return;
       svg.append(el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: `lc-bar ${cls}` }), el('text', { x: W - m.r - 2, y: Y(v) - 5, class: 'lc-lab', 'text-anchor': 'end' }, `${lab} ≈ ${v}`));
     });
@@ -118,7 +133,7 @@
     const rows = d.samples.map(s => {
       const live = s.status !== 'final';
       const tr = h('tr', live ? { class: 'row-interim' } : {});
-      const th = h('th', { scope: 'row' }, s.id);
+      const th = h('th', { scope: 'row' }, s.id, h('br'), h('span', { class: 'sub' }, shortFmt(s.format)));
       if (live) th.append(h('span', { class: 'tag' }, T.interim));
       const pe = s.performance_elo;
       tr.append(th, h('td', { class: 'dates' }, range(s.start, s.end)), h('td', { class: 'desc' }, text(s.bot)),
@@ -133,7 +148,7 @@
   function ab(d) {
     const rows = d.samples.filter(s => s.ab).map(s => {
       const [c, v] = s.ab.arms, adj = s.ab.adjusted_effect, live = s.status !== 'final';
-      const th = h('th', { scope: 'row' }, s.id);
+      const th = h('th', { scope: 'row' }, s.id, h('br'), h('span', { class: 'sub' }, shortFmt(s.format)));
       if (live) th.append(h('span', { class: 'tag' }, T.interim));
       let verdict = T.na;
       if (adj && adj.ci95) verdict = adj.ci95[0] > 0 ? T.better : adj.ci95[1] < 0 ? T.worse : T.clear;
@@ -153,6 +168,7 @@
       const res = await fetch('/vgc/data/ladder.json');
       if (!res.ok) throw new Error(String(res.status));
       const d = await res.json();
+      d.formats.forEach(f => { LABEL[f.id] = f.label; });
       stats(d); samples(d); ab(d); chart(d);
       status.hidden = true;
       let w = document.getElementById('ladder-chart').clientWidth, tm;
