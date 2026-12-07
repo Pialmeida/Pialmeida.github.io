@@ -217,7 +217,29 @@
         <p class="section-label pixel">03 · Projects</p>
         <h2>Selected work</h2>
         <div class="projects">
-          <article class="project featured" data-project="rl-flow-control">
+          <article class="project featured" data-project="vgc-selfplay">
+            <div class="project-art" data-pixel="tree" aria-hidden="true"></div>
+            <div class="project-body">
+              <p class="project-kicker pixel">Personal · 2026–present</p>
+              <h3>Self-play RL for competitive Pokémon</h3>
+              <ul class="project-summary">
+                <li>Top-16 rating on Pokémon Showdown's official Reg M-D ladder: 1416 Elo on Dec 6, 2026, above all but 15 of the 500 players on the public leaderboard</li>
+                <li>Implemented R-NaD (DeepMind's DeepNash algorithm) from the papers, with a PPO baseline</li>
+                <li>1M+ self-play games per seed on multi-node SLURM, backed by 1,800+ tests</li>
+              </ul>
+              <p>
+                Implemented R-NaD (the algorithm behind DeepMind's DeepNash) from the papers, with a PPO baseline,
+                a Transformer + GRU encoder, and a particle filter that infers hidden opponent information. An
+                alpha-beta search engine bounds win probability under hidden information. Training runs on
+                multi-node SLURM jobs past 1M self-play games per seed, backed by 1,800+ tests.
+              </p>
+              <p><a class="project-link" href="/vgc/">See the replay analyzer: the bot explains its moves →</a></p>
+              <ul class="tags"><li>PyTorch</li><li>Game theory</li><li>HPC</li></ul>
+              <button class="project-open" type="button">View details →</button>
+            </div>
+          </article>
+
+          <article class="project" data-project="rl-flow-control">
             <div class="project-art" data-pixel="cylinder" aria-hidden="true"></div>
             <div class="project-body">
               <p class="project-kicker pixel">Research · 2021–2024</p>
@@ -283,27 +305,6 @@
             </div>
           </article>
 
-          <article class="project" data-project="vgc-selfplay">
-            <div class="project-art" data-pixel="tree" aria-hidden="true"></div>
-            <div class="project-body">
-              <p class="project-kicker pixel">Personal · 2026–present</p>
-              <h3>Self-play RL for competitive Pokémon</h3>
-              <ul class="project-summary">
-                <li>Implemented R-NaD (DeepMind's DeepNash algorithm) from the papers, with a PPO baseline</li>
-                <li>Transformer + GRU encoder with a particle filter for hidden-information inference</li>
-                <li>1M+ self-play games per seed on multi-node SLURM, backed by 1,800+ tests</li>
-              </ul>
-              <p>
-                Implemented R-NaD (the algorithm behind DeepMind's DeepNash) from the papers, with a PPO baseline,
-                a Transformer + GRU encoder, and a particle filter that infers hidden opponent information. An
-                alpha-beta search engine bounds win probability under hidden information. Training runs on
-                multi-node SLURM jobs past 1M self-play games per seed, backed by 1,800+ tests.
-              </p>
-              <p><a class="project-link" href="/vgc/">See the replay analyzer: the bot explains its moves →</a></p>
-              <ul class="tags"><li>PyTorch</li><li>Game theory</li><li>HPC</li></ul>
-              <button class="project-open" type="button">View details →</button>
-            </div>
-          </article>
 
           <article class="project" data-project="histopath-cnn">
             <div class="project-art" data-pixel="cells" aria-hidden="true"></div>

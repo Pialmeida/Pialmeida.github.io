@@ -36,6 +36,7 @@
   <main id="main">
     <section class="section vgc-intro">
       <div class="container">
+        <p class="vgc-back"><a class="btn btn-ghost" href="/pt/#projects">← Voltar aos projetos</a></p>
         <p class="section-label pixel">Projeto · IA para Pokémon competitivo</p>
         <h1>Uma IA que joga Pokémon competitivo e explica suas jogadas</h1>
         <p class="vgc-lede">
@@ -43,11 +44,10 @@
           ferramenta que repassa jogos terminados turno a turno e mostra o que o RNADy-Bot teria feito, com a chance de
           vitória estimada. Os relatórios estão em inglês.
         </p>
-        <p class="vgc-lede"><strong>Quão bom ele é contra gente de verdade?</strong> Na ladder oficial do Pok&eacute;mon
-          Showdown ele chegou a um máximo de 1581 de Elo em 30 de novembro de 2026, a um ponto do corte do top 100,
-          jogando de forma totalmente autônoma. Após a mudança para a nova Regulation M-D em 5 de dezembro de 2026, ele
-          começou de um rating novo em 1000 e chegou a 1434 de Elo em 6 de dezembro de 2026 (horário do leste dos EUA).
-          Detalhes no primeiro resultado abaixo.</p>
+        <p class="vgc-lede"><strong>Quão bom ele é contra gente de verdade?</strong> Na ladder oficial da Regulation M-D do
+          Pok&eacute;mon Showdown ele chegou a um <strong>rating de top 16</strong> (1416 de Elo em 6 de dezembro de 2026), acima
+          de todos exceto 15 dos 500 jogadores do ranking público, cerca de um dia depois de começar de um rating novo em 1000.
+          Na ladder anterior, da Regulation M-C, chegou a 1581 de Elo, a um ponto do corte do top 100. Ele joga totalmente sozinho.</p>
 
         <h2>Por que isto é mais difícil que xadrez</h2>
         <p class="vgc-lede">No xadrez os dois jogadores veem tudo e jogam um de cada vez. Nada disso vale aqui.</p>
@@ -101,56 +101,34 @@
         <h2>Resultados até agora</h2>
         <ul class="vgc-hard">
           <li>
-            <h3>Joga contra gente de verdade na ladder</h3>
+            <h3>Top 16 na ladder oficial</h3>
+            <p class="vgc-hard-stat pixel">Top 16</p>
+            <p>Contra jogadores humanos ranqueados na ladder oficial da Champions Regulation M-D do Pok&eacute;mon Showdown
+              (melhor-de-três, como RNADy-Bot), chegou a <strong>1416 de Elo em 6 de dezembro de 2026</strong>: acima de todos
+              exceto 15 dos 500 jogadores do ranking público, cerca de um dia depois de começar de um rating novo em 1000. Joga
+              totalmente sozinho: pré-visualização do time, cada jogada e o cronômetro.</p>
+          </li>
+          <li>
+            <h3>Máximo na Regulation M-C</h3>
             <p class="vgc-hard-stat pixel">1581</p>
-            <p>O resultado que mais importa: jogadores humanos ranqueados na ladder do Pok&eacute;mon Showdown (Champions
-              Reg M-C, melhor-de-três, como RNADy-Bot). Chegou a <strong>1581 de Elo</strong> (30 de novembro de 2026), a um
-              ponto do corte do top 100 (cerca de 1582 naquele momento), e ficou em <strong>#201 no mundo</strong> com 1541 em
-              19 de novembro. Joga de forma totalmente autônoma: escolha do time, cada jogada e o relógio, em mais de 4.800
-              séries melhor-de-três ranqueadas até agora.</p>
-            <p>Após a mudança para a nova Regulation M-D em 5 de dezembro de 2026, o bot começou de um rating novo em 1000 e
-              chegou a <strong>1434 de Elo</strong> em 6 de dezembro de 2026 (horário do leste dos EUA).</p>
+            <p>Na ladder anterior, da Regulation M-C, chegou a <strong>1581 de Elo</strong> (30 de novembro de 2026), a um ponto
+              do corte do top 100, e ficou em <strong>#201 no mundo</strong> em 19 de novembro, numa ladder com 169.838 partidas
+              ranqueadas só em novembro de 2026. Mais de 4.800 séries ranqueadas de melhor-de-três até agora.</p>
           </li>
           <li>
-            <h3>Evidência de apoio: vence um bot especialista programado à mão</h3>
-            <p class="vgc-hard-stat pixel">8 em 10</p>
-            <p>Ele vence 82-85% das partidas melhor-de-três contra dois bots programados que calculam o dano de forma
-              exata e usam táticas padrão de duplas. São 256 partidas contra cada um, com times que jogadores reais
-              usaram.</p>
+            <h3>Self-play em escala</h3>
+            <p class="vgc-hard-stat pixel">8.500/s</p>
+            <p>O seu próprio simulador de batalhas, escrito em Rust, bate com o Pok&eacute;mon Showdown em 132.000 partidas
+              aleatórias e roda cerca de 12.000 partidas por segundo por núcleo. O ambiente de self-play em lote construído
+              sobre ele joga cerca de <strong>8.500 séries de melhor-de-três por segundo</strong> em 32 threads.</p>
           </li>
           <li>
-            <h3>Evidência de apoio: continua melhorando</h3>
-            <p class="vgc-hard-stat pixel">72%</p>
-            <p>A versão atual vence uma versão anterior de si mesma em 72% das partidas.</p>
+            <h3>Um motor exato de final de jogo</h3>
+            <p class="vgc-hard-stat pixel">100%</p>
+            <p>Nos finais de jogo um solver em Rust calcula de forma exata e só declara uma vitória quando a provou contra
+              qualquer jogada do oponente. Em 3.072 séries de teste com times reais, <strong>venceu todas as 1.283 partidas que
+              provou</strong>.</p>
           </li>
-        </ul>
-        <h2>Novidades</h2>
-        <ul class="vgc-approach">
-          <li><strong>Ladder, Regulation M-D (06/12/2026).</strong> O bot passou para a nova Regulation M-D em 5 de dezembro
-            de 2026 e começou de um rating novo em 1000. Em 6 de dezembro de 2026 (horário do leste dos EUA) chegou a 1434 de
-            Elo. A primeira amostra da M-D (s15, um teste A/B) ainda está em andamento e não é um resultado; a amostra s13 da
-            Reg M-C, já concluída, e a s15 parcial estão na página do histórico na ladder (link abaixo).</li>
-          <li><strong>Um simulador rápido em Rust.</strong> O motor de batalha em Rust do projeto reproduz o Pokémon
-            Showdown em 132 mil jogos aleatórios e roda cerca de 12 mil jogos por segundo por núcleo. Sobre ele há um
-            ambiente de autojogo em lote (cerca de 8.500 séries melhor-de-três por segundo com 32 threads) que mostra ao
-            bot só a visão baseada nas regras do jogo, uma ponte que permite a uma política treinada ali jogar no
-            Showdown de verdade (0 jogadas rejeitadas em 627 jogos de teste ao vivo) e um aprendiz de autojogo (PPO) com
-            uma liga de versões passadas de si mesmo. Uma execução de 2 horas em 4 GPUs jogou cerca de 135 milhões de
-            decisões, e sua taxa de vitória contra a própria primeira versão subiu de 0,52 para cerca de 0,92. Ressalva:
-            são só números de autojogo, e nada disso está na ladder ainda.</li>
-          <li><strong>Agora ele se equipara ao bot que joga na ladder (30/11/2026).</strong> Com um início a partir de
-            cópias de replays humanos, a política treinada em Rust vence 49,7% [48,2; 51,2] de 4.096 séries contra o
-            modelo em uso na ladder, contra cerca de 11% das primeiras execuções do zero. É só a política (sem busca) no
-            meu simulador, ainda não é um resultado da ladder.</li>
-          <li><strong>Uma descoberta a partir dele.</strong> Conferir o motor em turnos reais da ladder mostrou que as
-            divergências vinham dos meus palpites sobre os atributos ocultos (EVs) dos adversários, não do motor. Uma
-            distribuição prévia mais ampla ("BELIEFCAL") passou no teste de não regressão (50,3% e 50,6% contra o bot
-            em uso, em 8.192 séries cada) e está na fila para uma amostra A/B na ladder.</li>
-          <li><strong>Método.</strong> Toda mudança passa por um teste pré-registrado e depois por uma amostra A/B de
-            600 séries na ladder oficial. O bot é um bot registrado, conforme a política de bots do Showdown.</li>
-          <li><strong>Ladder, 30/11/2026.</strong> Novo máximo de 1581 de Elo (antes 1572, em 26 de novembro), a um ponto
-            do corte do top 100. As amostras s11 (600 séries) e s12 (437 de 600 séries até agora, ainda não é um
-            resultado) estão na página do histórico na ladder (link abaixo).</li>
         </ul>
 
         <p class="vgc-lede vgc-next">O histórico completo, com um gráfico de rating e os testes A/B que decidem qual versão joga, está na

@@ -213,7 +213,30 @@
         <p class="section-label pixel">03 · Projetos</p>
         <h2>Trabalhos selecionados</h2>
         <div class="projects">
-          <article class="project featured" data-project="rl-flow-control">
+          <article class="project featured" data-project="vgc-selfplay">
+            <div class="project-art" data-pixel="tree" aria-hidden="true"></div>
+            <div class="project-body">
+              <p class="project-kicker pixel">Pessoal · 2026–presente</p>
+              <h3>RL com self-play para Pokémon competitivo</h3>
+              <ul class="project-summary">
+                <li>Rating de top 16 na ladder oficial Reg M-D do Pokémon Showdown: 1416 de Elo em 6/12/2026, acima de todos exceto 15 dos 500 jogadores do ranking público</li>
+                <li>Implementei o R-NaD (algoritmo DeepNash da DeepMind) a partir dos artigos, com uma baseline em PPO</li>
+                <li>Mais de 1M de partidas de self-play por seed em SLURM multi-nó, com mais de 1.800 testes</li>
+              </ul>
+              <p>
+                Implementei o R-NaD (o algoritmo por trás do DeepNash da DeepMind) a partir dos artigos originais,
+                com uma baseline em PPO, um encoder Transformer + GRU e um filtro de partículas que infere
+                informação oculta do oponente. Um motor de busca alfa-beta delimita a probabilidade de vitória sob
+                informação oculta. O treinamento roda em jobs SLURM multi-nó, passando de 1M de partidas de
+                self-play por seed, com mais de 1.800 testes.
+              </p>
+              <p><a class="project-link" href="/pt/vgc/">Veja o analisador de replays: o bot explica suas jogadas →</a></p>
+              <ul class="tags"><li>PyTorch</li><li>Teoria dos jogos</li><li>HPC</li></ul>
+              <button class="project-open" type="button">Ver detalhes →</button>
+            </div>
+          </article>
+
+          <article class="project" data-project="rl-flow-control">
             <div class="project-art" data-pixel="cylinder" aria-hidden="true"></div>
             <div class="project-body">
               <p class="project-kicker pixel">Pesquisa · 2021–2024</p>
@@ -281,28 +304,6 @@
             </div>
           </article>
 
-          <article class="project" data-project="vgc-selfplay">
-            <div class="project-art" data-pixel="tree" aria-hidden="true"></div>
-            <div class="project-body">
-              <p class="project-kicker pixel">Pessoal · 2026–presente</p>
-              <h3>RL com self-play para Pokémon competitivo</h3>
-              <ul class="project-summary">
-                <li>Implementei o R-NaD (algoritmo DeepNash da DeepMind) a partir dos artigos, com uma baseline em PPO</li>
-                <li>Encoder Transformer + GRU com um filtro de partículas para inferência de informação oculta</li>
-                <li>Mais de 1M de partidas de self-play por seed em SLURM multi-nó, com mais de 1.800 testes</li>
-              </ul>
-              <p>
-                Implementei o R-NaD (o algoritmo por trás do DeepNash da DeepMind) a partir dos artigos originais,
-                com uma baseline em PPO, um encoder Transformer + GRU e um filtro de partículas que infere
-                informação oculta do oponente. Um motor de busca alfa-beta delimita a probabilidade de vitória sob
-                informação oculta. O treinamento roda em jobs SLURM multi-nó, passando de 1M de partidas de
-                self-play por seed, com mais de 1.800 testes.
-              </p>
-              <p><a class="project-link" href="/pt/vgc/">Veja o analisador de replays: o bot explica suas jogadas →</a></p>
-              <ul class="tags"><li>PyTorch</li><li>Teoria dos jogos</li><li>HPC</li></ul>
-              <button class="project-open" type="button">Ver detalhes →</button>
-            </div>
-          </article>
 
           <article class="project" data-project="histopath-cnn">
             <div class="project-art" data-pixel="cells" aria-hidden="true"></div>

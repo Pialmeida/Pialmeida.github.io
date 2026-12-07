@@ -72,3 +72,5 @@
 .vgc-table td.desc { min-width: 220px; }
 .vgc-table .sub { color: var(--muted); font-size: .8rem; }
 .vgc-table td.dates { min-width: 120px; }
+
+.vgc-back { margin: 0 0 1.25rem; }
