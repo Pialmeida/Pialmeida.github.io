@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lineups de smoke — Pedro Ivo Almeida</title>
+  <meta name="description" content="Como encontrar lineups de smoke no Counter-Strike 2 simulando arremessos no mapa real e ensinando o computador a reconhecer onde um jogador consegue mirar.">
+  <link rel="alternate" hreflang="en" href="https://pialmeida.github.io/smokes/">
+  <link rel="alternate" hreflang="pt-BR" href="https://pialmeida.github.io/pt/smokes/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/vgc/vgc.css">
+  <link rel="stylesheet" href="/smokes/smokes.css">
+  <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Principal">
+      <a class="brand" href="/pt/" aria-label="Início">P<span>I</span>A</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/pt/#projects">Projetos</a></li>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="#how">Como funciona</a></li>
+        <li><button class="lang-toggle pixel" type="button" aria-label="Mudar para inglês" onclick="try{localStorage.setItem('site-lang','en')}catch(e){}location.href='/smokes/'">EN</button></li>
+        <li><button class="theme-toggle" type="button" aria-label="Alternar modo escuro">
+          <svg viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h2v1H3zM1 1h2v1H1zM5 1h2v1H5zM0 3h1v2H0zM7 3h1v2H7zM1 6h2v1H1zM5 6h2v1H5zM3 7h2v1H3zM3 2h2v1H3zM2 3h4v2H2zM3 5h2v1H3z"/></svg>
+        </button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section vgc-intro">
+      <div class="container">
+        <p class="section-label pixel">Projeto · Simulação física + visão computacional</p>
+        <h1>Criando lineups de smoke no Counter-Strike com simulação</h1>
+        <p class="vgc-lede">
+          No Counter-Strike 2, os times jogam granadas de fumaça para bloquear a visão do adversário. Os jogadores
+          decoram <em>lineups</em>: pare exatamente aqui, coloque a mira exatamente naquele ponto e jogue. Normalmente
+          elas são descobertas na tentativa e erro. Eu montei um pipeline que as encontra simulando centenas de
+          milhares de arremessos no mapa real, e depois testei os resultados no jogo.
+        </p>
+
+        <h2>Por que é mais difícil do que parece</h2>
+        <ul class="vgc-hard">
+          <li>
+            <h3>A física é caótica</h3>
+            <p class="vgc-hard-stat pixel">0,07°</p>
+            <p>A granada quica em paredes, telhados e objetos. Um pixel de mira, cerca de 0,07°, pode transformar uma
+              smoke perfeita em uma que quica para o lado errado.</p>
+          </li>
+          <li>
+            <h3>Meia smoke não é smoke</h3>
+            <p class="vgc-hard-stat pixel">Tudo ou nada</p>
+            <p>Uma smoke que deixa uma brecha ainda deixa o adversário ver. Sucesso é bloquear todas as linhas de visão
+              do alvo, então o resultado é passou ou não passou.</p>
+          </li>
+          <li>
+            <h3>Uma pessoa precisa repetir</h3>
+            <p class="vgc-hard-stat pixel">1 px</p>
+            <p>O ângulo matematicamente ideal não serve se o jogador não consegue achá-lo sob pressão. Uma lineup
+              precisa de um lugar exato para ficar e de algo visível para mirar.</p>
+          </li>
+          <li>
+            <h3>O espaço de busca é grande</h3>
+            <p class="vgc-hard-stat pixel">50 mil/s</p>
+            <p>Centenas de posições, nove técnicas de arremesso, todos os ângulos de mira. O simulador faz cerca de
+              50.000 arremessos exatos por segundo para cobrir tudo isso.</p>
+          </li>
+          <li>
+            <h3>De onde você joga importa</h3>
+            <p class="vgc-hard-stat pixel">Às cegas</p>
+            <p>Se você vê onde a smoke cai, dá para improvisar. Uma lineup vale a pena quando é jogada de trás de uma
+              cobertura, e quem joga não deve ficar exposto.</p>
+          </li>
+          <li>
+            <h3>Os profissionais são a referência</h3>
+            <p class="vgc-hard-stat pixel">27 demos</p>
+            <p>Analisei 27 gravações de partidas profissionais para achar as 18 smokes mais jogadas pelos pros na
+              Mirage, e avaliei as lineups deles pelas mesmas regras.</p>
+          </li>
+        </ul>
+
+        <h2>O que aprendi no caminho</h2>
+        <ul class="vgc-approach">
+          <li>A primeira versão otimizava a <strong>margem de erro</strong>, e só <strong>2 de 6</strong> lineups
+            funcionaram no jogo. Os pontos de mira eram céu vazio: não havia onde colocar a mira.</li>
+          <li>Então reconstruí tudo em torno do que o jogador vê. O sistema <strong>renderiza a visão exata do
+            jogador</strong> a partir dos arquivos do jogo e procura <strong>referências visuais</strong>: pontos como
+            a ponta de uma antena, que dá para achar com precisão, e não uma borda ou um padrão repetido.</li>
+          <li>As novas lineups funcionaram <strong>4 de 4</strong> no jogo.</li>
+          <li>Sem que ninguém indicasse, o detector de referências <strong>redescobriu uma lineup conhecida dos
+            pros</strong>: a mira na ponta de uma antena, com diferença de 0,02°.</li>
+          <li>Das 18 smokes mais comuns dos pros, a lineup deles já passa em 7. Para as outras, encontrei novas
+            candidatas para 7, que estão sendo testadas no jogo agora.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="demo">
+      <div class="container">
+        <h2>Experimente: quatro lineups que funcionaram</h2>
+        <p class="vgc-lede">
+          Cada lineup bloqueia a janela no meio da Mirage (círculo tracejado). Escolha uma para ver onde ficar, por
+          onde a granada voa e onde mirar. Depois arraste o controle para adicionar erro de mira: cada ponto é um
+          arremesso simulado.
+        </p>
+        <div class="smoke-demo" data-smoke-demo data-zoom="Área de queda, ampliada" data-exact="nenhum" data-view-alt="Visão do jogador, com a mira na referência, da lineup"
+             data-aim-at="Mira em:"
+             data-area-w1="Base TR" data-area-w2="Meio" data-area-w3="Top mid" data-area-w4="Catwalk"
+             data-tech-w1="jumpthrow segurando W" data-tech-w2="arremesso parado" data-tech-w3="jumpthrow segurando W"
+             data-tech-w4="parado, botão esquerdo + direito"
+             data-mark-w1="base da divisória entre as venezianas da janela"
+             data-mark-w2="ponta da travessa do poste contra o céu"
+             data-mark-w3="a pequena torneira escura na parede ao fundo"
+             data-mark-w4="um canto de telhado contra o céu">
+          <div>
+            <div class="smoke-picks" data-role="picks" role="group" aria-label="Lineup"></div>
+            <canvas class="smoke-map" width="640" height="560" role="img"
+                    aria-label="Planta da Mirage vista de cima com o ponto de arremesso, a trajetória e os pontos de queda simulados da lineup escolhida"></canvas>
+            <p class="smoke-legend"><span class="smoke-dot ok"></span>janela totalmente bloqueada<span class="smoke-dot miss"></span>errou ou cobriu em parte</p>
+          </div>
+          <div>
+            <img class="smoke-view" data-role="view" src="/assets/smokes/view_W1.jpg" alt="Visão do jogador, com a mira na referência" width="960" height="540">
+            <p class="smoke-caption" data-role="caption"></p>
+            <div class="smoke-controls">
+              <label for="smoke-error">Erro de mira</label>: <output data-role="error-out" for="smoke-error">nenhum</output>
+              <input type="range" id="smoke-error" class="smoke-slider" data-role="error" min="0" max="5" value="1">
+              <p class="smoke-result">Arremessos que bloqueiam a janela inteira: <output data-role="p-out">100%</output></p>
+            </div>
+          </div>
+        </div>
+        <p class="smoke-legend">O quadro amarelo em cada imagem amplia a região da mira. O erro é em pixels a 1080p
+          (1 px ≈ 0,07°), somado a variações realistas no tempo do pulo e na soltura da granada. Com uma referência
+          visual, o jogador mira com precisão de cerca de um pixel.</p>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container vgc-how">
+        <h2>Como funciona</h2>
+        <ul>
+          <li><strong>Física.</strong> Construído sobre o <a href="https://github.com/NC1107/cs2-smoke-solver">cs2-smoke-solver</a>,
+            de NC1107, uma réplica de código aberto da física de granadas do jogo sobre a malha de colisão do mapa.
+            Adicionei um modo em lote com cerca de 50.000 arremessos exatos por segundo, além de modelos do tempo do
+            pulo, das teclas de movimento e da variação na soltura.</li>
+          <li><strong>O que conta como coberto.</strong> O alvo é um conjunto de milhares de linhas de visão entre
+            lugares onde os jogadores ficam. A smoke passa se bloquear pelo menos 95% delas, pré-calculado como um
+            mapa 3D de cobertura para avaliar cada arremesso na hora.</li>
+          <li><strong>Onde ficar.</strong> Só posições que o jogador encontra com exatidão: cantos de parede onde dá
+            para encostar, ou posições fixas de spawn. Cada uma é avaliada por quando dá para chegar lá no round e
+            por quanto quem joga fica exposto.</li>
+          <li><strong>Onde mirar.</strong> O mapa com texturas (cerca de 1,2 milhão de triângulos) é exportado dos
+            arquivos atuais do jogo e renderizado na GPU, sem janela, com o campo de visão do jogo. Detecção de
+            cantos na silhueta contra o céu, na profundidade e na textura sugere pontos de mira, e template matching
+            mantém só os que são únicos: nada de bordas nem padrões repetidos.</li>
+          <li><strong>Resiste a um humano?</strong> Cada candidata é arremessada mais 150 vezes na simulação, com
+            ruído na mira, no tempo do pulo e na soltura (Monte Carlo). Ela precisa bloquear o alvo em pelo menos
+            90% das vezes.</li>
+          <li><strong>Aprendendo com os pros.</strong> As gravações das partidas são lidas para extrair cada smoke,
+            agrupadas por onde caem, e os arremessos dos pros são simulados de novo para comparação.</li>
+        </ul>
+        <p><a class="btn btn-ghost" href="/pt/#projects">← Voltar aos projetos</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="vgc-notice">Counter-Strike 2 e Mirage são marcas registradas da Valve Corporation. As imagens são
+        renderizadas a partir dos arquivos de mapa do jogo. O núcleo de física é o cs2-smoke-solver, de NC1107, usado
+        sob a licença PolyForm Noncommercial. Este é um projeto pessoal sem fins comerciais, sem afiliação com a Valve
+        nem endosso dela.</p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js" defer></script>
+  <script src="/js/smokes.js" defer></script>
+</body>
+</html>

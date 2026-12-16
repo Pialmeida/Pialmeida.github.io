@@ -306,6 +306,29 @@
           </article>
 
 
+          <article class="project" data-project="cs-smokes">
+            <div class="project-art" data-pixel="smoke" aria-hidden="true"></div>
+            <div class="project-body">
+              <p class="project-kicker pixel">Personal · 2026</p>
+              <h3>Counter-Strike smoke lineups from simulation</h3>
+              <ul class="project-summary">
+                <li>Searched grenade throws on the real map with an exact physics simulator, about 50,000 throws per second</li>
+                <li>Rendered the player's view from the game files and used computer vision to find aim points a person can actually find</li>
+                <li>Went from 2 of 6 to 4 of 4 working lineups in game; rediscovered a known pro lineup within 0.02°</li>
+              </ul>
+              <p>
+                Smoke-grenade lineups in Counter-Strike 2 are memorized recipes: stand here, aim there, throw. I built a
+                pipeline that finds them: an exact physics simulator on the map's collision mesh, a sightline-based
+                definition of success, a headless GPU renderer of the player's view, corner detection and template
+                matching to find aim points that are unique, and Monte Carlo checks against human error. I also
+                compared the results against the 18 smokes pros throw most often, using 27 match recordings.
+              </p>
+              <p><a class="project-link" href="/smokes/">See how it works, with a live demo →</a></p>
+              <ul class="tags"><li>Python</li><li>Physics simulation</li><li>Computer vision</li><li>Monte Carlo</li></ul>
+              <button class="project-open" type="button">View details →</button>
+            </div>
+          </article>
+
           <article class="project" data-project="histopath-cnn">
             <div class="project-art" data-pixel="cells" aria-hidden="true"></div>
             <div class="project-body">

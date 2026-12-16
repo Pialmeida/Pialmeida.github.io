@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smoke lineups — Pedro Ivo Almeida</title>
+  <meta name="description" content="Finding Counter-Strike 2 smoke-grenade lineups by simulating throws on the real map and teaching a computer what a player can actually aim at.">
+  <link rel="alternate" hreflang="en" href="https://pialmeida.github.io/smokes/">
+  <link rel="alternate" hreflang="pt-BR" href="https://pialmeida.github.io/pt/smokes/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/vgc/vgc.css">
+  <link rel="stylesheet" href="/smokes/smokes.css">
+  <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="/" aria-label="Home">P<span>I</span>A</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><button class="lang-toggle pixel" type="button" aria-label="Switch to Portuguese" onclick="try{localStorage.setItem('site-lang','pt')}catch(e){}location.href='/pt/smokes/'">PT</button></li>
+        <li><button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h2v1H3zM1 1h2v1H1zM5 1h2v1H5zM0 3h1v2H0zM7 3h1v2H7zM1 6h2v1H1zM5 6h2v1H5zM3 7h2v1H3zM3 2h2v1H3zM2 3h4v2H2zM3 5h2v1H3z"/></svg>
+        </button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section vgc-intro">
+      <div class="container">
+        <p class="section-label pixel">Project · Physics simulation + computer vision</p>
+        <h1>Designing Counter-Strike smoke throws with simulation</h1>
+        <p class="vgc-lede">
+          In Counter-Strike 2, teams throw smoke grenades to block the enemy's view. Players memorize
+          <em>lineups</em>: stand exactly here, put your crosshair on that exact point, throw. They are found by trial
+          and error. I built a pipeline that finds them by simulating hundreds of thousands of throws on the real
+          map, then tested the results in the game.
+        </p>
+
+        <h2>Why it's harder than it looks</h2>
+        <ul class="vgc-hard">
+          <li>
+            <h3>The physics is chaotic</h3>
+            <p class="vgc-hard-stat pixel">0.07°</p>
+            <p>A grenade bounces off walls, roofs and props. One pixel of aim, about 0.07°, can turn a perfect smoke
+              into one that bounces the wrong way.</p>
+          </li>
+          <li>
+            <h3>Half a smoke is no smoke</h3>
+            <p class="vgc-hard-stat pixel">All or nothing</p>
+            <p>A smoke that leaves a gap still lets the enemy see through. Success means blocking every sightline
+              through the target, so it's scored as a pass or a fail.</p>
+          </li>
+          <li>
+            <h3>A person has to repeat it</h3>
+            <p class="vgc-hard-stat pixel">1 px</p>
+            <p>The best angle mathematically is useless if a player can't find it under pressure. A lineup needs a spot
+              you can find exactly and something visible to aim at.</p>
+          </li>
+          <li>
+            <h3>The search space is large</h3>
+            <p class="vgc-hard-stat pixel">50k/s</p>
+            <p>Hundreds of stand spots, nine throw techniques, every aim angle. The simulator runs about 50,000 exact
+              throws per second to cover it.</p>
+          </li>
+          <li>
+            <h3>Where you stand matters</h3>
+            <p class="vgc-hard-stat pixel">Blind</p>
+            <p>If you can see where the smoke lands, you can just improvise it. A lineup earns its place when it's
+              thrown from behind cover, and the thrower shouldn't be exposed while throwing.</p>
+          </li>
+          <li>
+            <h3>The pros set the bar</h3>
+            <p class="vgc-hard-stat pixel">27 demos</p>
+            <p>I parsed 27 professional match recordings to find the 18 smokes pros throw most often on Mirage, and
+              judged their lineups by the same rules.</p>
+          </li>
+        </ul>
+
+        <h2>What I learned along the way</h2>
+        <ul class="vgc-approach">
+          <li>My first version optimized for <strong>margin of error</strong>, and only <strong>2 of 6</strong>
+            lineups worked in the game. The aim points were empty sky: nothing to put the crosshair on.</li>
+          <li>So I rebuilt it around what a player sees. It <strong>renders the player's exact view</strong> from the
+            game files and looks for <strong>landmarks</strong>: points like an antenna tip that you can find exactly,
+            not an edge or a repeated pattern.</li>
+          <li>The rebuilt lineups went <strong>4 for 4</strong> in the game.</li>
+          <li>The landmark finder, without being told, <strong>rediscovered a well-known pro lineup</strong>: the
+            crosshair on the tip of an antenna, within 0.02°.</li>
+          <li>For the 18 most common pro smokes, the pros' own lineup already passes for 7. Of the rest, I found new
+            candidates for 7, and those are being tested in the game now.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="demo">
+      <div class="container">
+        <h2>Try it: four lineups that worked</h2>
+        <p class="vgc-lede">
+          Each lineup blocks the window in the middle of Mirage (dashed circle). Pick one to see where you stand,
+          where the grenade flies and what you aim at. Then drag the slider to add crosshair error: each dot is one
+          simulated throw.
+        </p>
+        <div class="smoke-demo" data-smoke-demo data-zoom="Landing area, zoomed in" data-exact="none" data-view-alt="Player's view, crosshair on the landmark, for lineup"
+             data-aim-at="Crosshair on"
+             data-area-w1="T spawn" data-area-w2="Middle" data-area-w3="Top of mid" data-area-w4="Catwalk">
+          <div>
+            <div class="smoke-picks" data-role="picks" role="group" aria-label="Lineup"></div>
+            <canvas class="smoke-map" width="640" height="560" role="img"
+                    aria-label="Top-down floor plan of Mirage with the selected lineup's stand spot, flight path and simulated landing spots"></canvas>
+            <p class="smoke-legend"><span class="smoke-dot ok"></span>window fully blocked<span class="smoke-dot miss"></span>missed or partial</p>
+          </div>
+          <div>
+            <img class="smoke-view" data-role="view" src="/assets/smokes/view_W1.jpg" alt="Player's view, crosshair on the landmark" width="960" height="540">
+            <p class="smoke-caption" data-role="caption"></p>
+            <div class="smoke-controls">
+              <label for="smoke-error">Crosshair error</label>: <output data-role="error-out" for="smoke-error">none</output>
+              <input type="range" id="smoke-error" class="smoke-slider" data-role="error" min="0" max="5" value="1">
+              <p class="smoke-result">Throws that fully block the window: <output data-role="p-out">100%</output></p>
+            </div>
+          </div>
+        </div>
+        <p class="smoke-legend">The yellow box in each view zooms in on the crosshair. Error is in pixels at 1080p
+          (1 px ≈ 0.07°), on top of realistic jump-timing and release noise. With a landmark, players aim to within
+          about a pixel.</p>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container vgc-how">
+        <h2>How it works</h2>
+        <ul>
+          <li><strong>Physics.</strong> Built on <a href="https://github.com/NC1107/cs2-smoke-solver">cs2-smoke-solver</a>
+            by NC1107, an open-source replica of the game's grenade physics on the map's collision mesh. I added a
+            batched mode for about 50,000 exact throws per second, and models of jump timing, movement keys and
+            release noise.</li>
+          <li><strong>What counts as covered.</strong> The target is a set of thousands of sightlines between places
+            players stand. A smoke passes if it blocks at least 95% of them, precomputed as a 3D coverage map so
+            each throw is scored instantly.</li>
+          <li><strong>Where to stand.</strong> Only spots a player can find exactly: wall corners you can walk into, or
+            fixed spawn positions. Each one is scored for when it can be reached in a round and how exposed the
+            thrower is.</li>
+          <li><strong>What to aim at.</strong> The textured map (about 1.2 million triangles) is exported from the
+            current game files and rendered headless on the GPU with the game's field of view. Corner detection on
+            the sky silhouette, depth and texture proposes aim points. Template matching keeps only points that look
+            unique: no edges, no repeated patterns.</li>
+          <li><strong>Will it survive a human?</strong> Each candidate is thrown 150 more times in simulation with
+            aim, jump-timing and release noise (Monte Carlo). It has to block the target at least 90% of the time.</li>
+          <li><strong>Learning from pros.</strong> Match recordings are parsed for every smoke thrown, grouped by where
+            they land, and the pros' throws are re-simulated to compare against.</li>
+        </ul>
+        <p><a class="btn btn-ghost" href="/#projects">← Back to projects</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="vgc-notice">Counter-Strike 2 and Mirage are trademarks of Valve Corporation. The views are rendered
+        from the game's map files. The physics core is NC1107's cs2-smoke-solver, used under the PolyForm
+        Noncommercial License. This is a non-commercial hobby project, not affiliated with or endorsed by Valve.</p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js" defer></script>
+  <script src="/js/smokes.js" defer></script>
+</body>
+</html>

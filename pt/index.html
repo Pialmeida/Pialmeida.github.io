@@ -305,6 +305,29 @@
           </article>
 
 
+          <article class="project" data-project="cs-smokes">
+            <div class="project-art" data-pixel="smoke" aria-hidden="true"></div>
+            <div class="project-body">
+              <p class="project-kicker pixel">Pessoal · 2026</p>
+              <h3>Lineups de smoke no Counter-Strike via simulação</h3>
+              <ul class="project-summary">
+                <li>Busca de arremessos de granada no mapa real com um simulador de física exato, cerca de 50.000 arremessos por segundo</li>
+                <li>Renderização da visão do jogador a partir dos arquivos do jogo, com visão computacional para achar pontos de mira que uma pessoa consegue encontrar</li>
+                <li>De 2 em 6 para 4 em 4 lineups funcionando no jogo; redescobriu uma lineup conhecida dos pros com diferença de 0,02°</li>
+              </ul>
+              <p>
+                Lineups de smoke no Counter-Strike 2 são receitas decoradas: pare aqui, mire ali, jogue. Montei um
+                pipeline que as encontra: um simulador de física exato sobre a malha de colisão do mapa, uma definição
+                de sucesso baseada em linhas de visão, um renderizador na GPU da visão do jogador, detecção de cantos e
+                template matching para achar pontos de mira únicos, e verificações Monte Carlo contra o erro humano.
+                Também comparei os resultados com as 18 smokes mais jogadas pelos pros, usando 27 gravações de partidas.
+              </p>
+              <p><a class="project-link" href="/pt/smokes/">Veja como funciona, com uma demo interativa →</a></p>
+              <ul class="tags"><li>Python</li><li>Simulação física</li><li>Visão computacional</li><li>Monte Carlo</li></ul>
+              <button class="project-open" type="button">Ver detalhes →</button>
+            </div>
+          </article>
+
           <article class="project" data-project="histopath-cnn">
             <div class="project-art" data-pixel="cells" aria-hidden="true"></div>
             <div class="project-body">
