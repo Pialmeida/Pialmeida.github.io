@@ -37,6 +37,17 @@ for (const url of PAGES) {
     for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
   });
 
+  test(`${url}: the search section's figures load and the nav link reaches it`, async ({ page }) => {
+    await page.goto(url);
+    const figs = page.locator('#search .smoke-figs img');
+    await expect(figs).toHaveCount(2);
+    for (const img of await figs.all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate(el => el.complete && el.naturalWidth)).toBe(960);
+    }
+    await expect(page.locator('a[href="#search"]')).toHaveCount(1);
+  });
+
   test(`${url}: demo switches lineups and the error slider changes the result`, async ({ page }) => {
     await page.goto(url);
     const picks = page.locator('.smoke-pick');

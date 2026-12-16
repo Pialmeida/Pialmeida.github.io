@@ -25,6 +25,7 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="/pt/#projects">Projetos</a></li>
         <li><a href="#demo">Demo</a></li>
+        <li><a href="#search">A busca</a></li>
         <li><a href="#how">Como funciona</a></li>
         <li><button class="lang-toggle pixel" type="button" aria-label="Mudar para inglês" onclick="try{localStorage.setItem('site-lang','en')}catch(e){}location.href='/smokes/'">EN</button></li>
         <li><button class="theme-toggle" type="button" aria-label="Alternar modo escuro">
@@ -98,6 +99,10 @@
             pros</strong>: a mira na ponta de uma antena, com diferença de 0,02°.</li>
           <li>Das 18 smokes mais comuns dos pros, a lineup deles já passa em 7. Para as outras, encontrei novas
             candidatas para 7, que estão sendo testadas no jogo agora.</li>
+          <li>Próximo passo, <strong>fakes</strong>: as mesmas smokes de bomb, jogadas a mais de 2.000 unidades,
+            do outro lado do mapa, para quem joga poder ficar no outro bomb. A busca achou candidatas confiáveis e às
+            cegas para 7 das 9 smokes dos pros que testou. No B, só funcionam a partir do mid. Elas são as próximas
+            a serem testadas no jogo.</li>
         </ul>
       </div>
     </section>
@@ -141,7 +146,57 @@
       </div>
     </section>
 
-    <section class="section" id="how">
+    <section class="section" id="search">
+      <div class="container vgc-how">
+        <h2>A busca: o que torna um lugar fácil</h2>
+        <p class="vgc-lede">
+          Jogadores não miram em ângulos, miram em coisas. Por isso a busca não otimiza ângulos: ela lista todas as
+          combinações que um jogador consegue repetir e simula todas. Para a janela do Mid são
+          <strong>151 posições exatas × cerca de 376 pontos de mira cada × 8 formas de jogar</strong>: cerca de
+          455.000 arremessos exatos. As etapas baratas rodam em tudo, e as verificações caras só nos arremessos que
+          já funcionam, então um alvo leva poucos minutos em uma máquina.
+        </p>
+        <div class="smoke-figs">
+          <figure class="lc-figure">
+            <img src="/assets/smokes/landmarks_view.jpg" alt="Visão do jogador a partir de uma posição, com todos os cantos detectados marcados: cruzes cinza rejeitados, círculos fracos ambíguos, círculos fortes utilizáveis, o ponto de mira escolhido em amarelo" width="960" height="540" loading="lazy">
+            <figcaption>Uma posição, todos os cantos que o detector propõe. <span class="smoke-key sky">céu</span>
+              <span class="smoke-key depth">profundidade</span> <span class="smoke-key texture">textura</span>.
+              Cruzes cinza falham na pontuação, círculos fracos falham nas verificações seguintes, círculos fortes
+              são utilizáveis. 217 candidatos, 49 utilizáveis. Amarelo: o ponto de mira de uma lineup que funcionou
+              no jogo.</figcaption>
+          </figure>
+          <figure class="lc-figure">
+            <img src="/assets/smokes/landmarks_depth.jpg" alt="A mesma visão como imagem de profundidade, superfícies próximas escuras e distantes claras, com os cantos de profundidade marcados" width="960" height="540" loading="lazy">
+            <figcaption>A mesma visão em profundidade (perto é escuro, longe é claro). O ponto de mira desta lineup é
+              um <strong>canto de profundidade</strong>: a borda de um objeto próximo contra o fundo distante. Ele se
+              destaca mesmo quase não aparecendo nas cores.</figcaption>
+          </figure>
+        </div>
+        <ul>
+          <li><strong>Cantos, achados de três formas.</strong> A detecção de cantos roda na silhueta contra o céu
+            (pontas de antena, cantos de telhado), na profundidade (um objeto próximo terminando na frente de um
+            distante) e na textura (molduras de janela, frisos). Cantos de céu e de profundidade vêm só da
+            geometria, então a iluminação e as texturas do jogo não os deslocam.</li>
+          <li><strong>Isolados.</strong> Cada canto recebe nota por contraste, nitidez e isolamento. Um canto com
+            outro a menos de 25 px perde pontos, porque sob pressão dá para escolher o errado.</li>
+          <li><strong>Estáveis.</strong> Pontos em folhagem, tecido, fios ou decalques são descartados, porque
+            balançam ou não existem no jogo. Cada ponto é renderizado de novo centrado na mira e precisa ser achado
+            outra vez a até 1,5 px.</li>
+          <li><strong>Únicos.</strong> O trecho sob a mira é comparado com o entorno (template matching). Se ele
+            também combina 2 px ao lado, é uma borda onde a mira escorrega. Se combina mais longe, é um padrão
+            repetido. Nos dois casos, é rejeitado.</li>
+          <li><strong>Mais fácil de mirar, menos erro.</strong> Cada tipo de ponto tem seu próprio erro de mira na
+            simulação de Monte Carlo: céu 0,04°, profundidade 0,05°, textura 0,07°. Pontos fáceis são avaliados com
+            os erros pequenos que os jogadores realmente cometem neles.</li>
+          <li><strong>Depois, a ordem.</strong> A smoke precisa cobrir todo o alvo em pelo menos 90% dos arremessos
+            com ruído. Em seguida: dá tempo de chegar, é jogada às cegas (uma smoke que você vê cair dá para
+            improvisar, e aí uma lineup acrescenta pouco), quem joga fica escondido, e o ponto de mira é o mais
+            claro.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how">
       <div class="container vgc-how">
         <h2>Como funciona</h2>
         <ul>
