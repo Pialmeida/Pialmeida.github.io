@@ -26,6 +26,7 @@
         <li><a href="/pt/#projects">Projetos</a></li>
         <li><a href="#demo">Demo</a></li>
         <li><a href="#search">A busca</a></li>
+        <li><a href="#fakes">Fakes</a></li>
         <li><a href="#how">Como funciona</a></li>
         <li><button class="lang-toggle pixel" type="button" aria-label="Mudar para inglês" onclick="try{localStorage.setItem('site-lang','en')}catch(e){}location.href='/smokes/'">EN</button></li>
         <li><button class="theme-toggle" type="button" aria-label="Alternar modo escuro">
@@ -100,10 +101,10 @@
           <li>Das 18 smokes mais comuns dos pros, a lineup deles já passa em 7. Para as outras, encontrei novas
             candidatas para 7, que estão sendo testadas no jogo agora.</li>
           <li>Próximo passo, <strong>fakes</strong>: as smokes padrão de cada bomb (como definidas pelo csnades.gg),
-            jogadas a mais de 2.000 unidades, do outro lado do mapa, para quem joga poder ficar no outro bomb. A mira
-            também pode usar as linhas da mira de granada, que cruzam a tela toda: uma referência na linha vertical,
-            outra na horizontal. A busca achou candidatas confiáveis e às cegas para todas as 11 smokes padrão do A e
-            do B, que são as próximas a serem testadas no jogo.</li>
+            jogadas do outro lado do mapa, para quem joga poder ficar no outro bomb. A mira também pode usar as linhas
+            da mira de granada, que cruzam a tela toda: uma referência na linha vertical, outra na horizontal. A busca
+            achou lineups confiáveis e às cegas para todas as 11 smokes padrão do A e do B (<a href="#fakes">veja
+            abaixo</a>), que são as próximas a serem testadas no jogo.</li>
         </ul>
       </div>
     </section>
@@ -153,9 +154,9 @@
         <p class="vgc-lede">
           Jogadores não miram em ângulos, miram em coisas. Por isso a busca não otimiza ângulos: ela lista todas as
           combinações que um jogador consegue repetir e simula todas. Para a janela do Mid são
-          <strong>151 posições exatas × cerca de 376 pontos de mira cada × 8 formas de jogar</strong>: cerca de
-          455.000 arremessos exatos. As etapas baratas rodam em tudo, e as verificações caras só nos arremessos que
-          já funcionam, então um alvo leva poucos minutos em uma máquina.
+          <strong>140 posições exatas × cerca de 524 pontos de mira cada × 8 formas de jogar</strong>: cerca de
+          587.000 arremessos exatos. As etapas baratas rodam em tudo, e as verificações caras só nos arremessos que
+          já funcionam, então um alvo roda em uma máquina em bem menos de uma hora.
         </p>
         <div class="smoke-figs">
           <figure class="lc-figure">
@@ -163,7 +164,7 @@
             <figcaption>Uma posição, todos os cantos que o detector propõe. <span class="smoke-key sky">céu</span>
               <span class="smoke-key depth">profundidade</span> <span class="smoke-key texture">textura</span>.
               Cruzes cinza falham na pontuação, círculos fracos falham nas verificações seguintes, círculos fortes
-              são utilizáveis. 217 candidatos, 49 utilizáveis. Amarelo: o ponto de mira de uma lineup que funcionou
+              são utilizáveis. 587 candidatos, 194 utilizáveis. Amarelo: o ponto de mira de uma lineup que funcionou
               no jogo.</figcaption>
           </figure>
           <figure class="lc-figure">
@@ -176,13 +177,13 @@
         <ul>
           <li><strong>Cantos, achados de três formas.</strong> A detecção de cantos roda na silhueta contra o céu
             (pontas de antena, cantos de telhado), na profundidade (um objeto próximo terminando na frente de um
-            distante) e na textura (molduras de janela, frisos). Cantos de céu e de profundidade vêm só da
+            distante) e na textura e na cor (molduras de janela, frisos, a borda onde a tinta ou o reboco muda de cor). Cantos de céu e de profundidade vêm só da
             geometria, então a iluminação e as texturas do jogo não os deslocam.</li>
           <li><strong>Isolados.</strong> Cada canto recebe nota por contraste, nitidez e isolamento. Um canto com
-            outro a menos de 25 px perde pontos, porque sob pressão dá para escolher o errado.</li>
+            outro a menos de 12 px perde pontos, porque sob pressão dá para escolher o errado.</li>
           <li><strong>Estáveis.</strong> Pontos em folhagem, tecido, fios ou decalques são descartados, porque
             balançam ou não existem no jogo. Cada ponto é renderizado de novo centrado na mira e precisa ser achado
-            outra vez a até 1,5 px.</li>
+            outra vez a até 2,5 px.</li>
           <li><strong>Únicos.</strong> O trecho sob a mira é comparado com o entorno (template matching). Se ele
             também combina 2 px ao lado, é uma borda onde a mira escorrega. Se combina mais longe, é um padrão
             repetido. Nos dois casos, é rejeitado.</li>
@@ -197,7 +198,72 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="how">
+    <section class="section section-alt" id="fakes">
+      <div class="container vgc-how">
+        <h2>Fakes: smokes de bomb jogadas do outro lado do mapa</h2>
+        <p class="vgc-lede">
+          Uma fake faz o inimigo achar que você vai em um bomb enquanto seu time joga no outro. A smoke precisa
+          cair exatamente onde cairia a de verdade, mas é jogada do outro lado do mapa: aqui, de 1.500 a 3.300
+          unidades de distância, sem ver o alvo. Os alvos são as 11 smokes padrão do A e do B, como definidas pelo
+          csnades.gg, e as regras são as mesmas: uma posição exata, uma referência para mirar e pelo menos 90% dos
+          arremessos com erro cobrindo o alvo inteiro.
+        </p>
+        <figure class="lc-figure">
+          <img src="/assets/smokes/fakes_plan.png" alt="Planta da Mirage com onze arremessos: quatro linhas laranja do lado B até o bomb A, sete linhas azuis do meio e do lado A até o bomb B" width="960" height="826" loading="lazy">
+          <figcaption>A fake principal de cada alvo. Quadrado: onde ficar. Círculo: onde a smoke cai. Laranja:
+            smokes do A jogadas do lado B. Azul: smokes do B jogadas do meio ou do lado A.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Todas as 11 encontradas.</strong> Cada alvo tem uma lineup que o cobre em pelo menos 91% dos
+            arremessos simulados, e em todas quem joga não vê onde a smoke cai.</li>
+          <li><strong>Escondido ao jogar.</strong> Em 10 das 11, nenhuma posição inimiga vê quem está jogando.</li>
+          <li><strong>Distância exige velocidade.</strong> Um arremesso parado alcança cerca de 1.800 unidades e um
+            jumpthrow cerca de 2.900. Além disso, só um jumpthrow correndo funciona.</li>
+          <li><strong>Mais formas de jogar.</strong> Além de parado e pulando, a busca testa jumpthrows andando para
+            frente, para trás, para os lados ou na diagonal, agachado, e mirar em um lugar e depois andar até o
+            canto do arremesso sem mexer o mouse.</li>
+        </ul>
+        <div class="vgc-tablewrap" role="group" aria-label="Tabela de fakes, rola para o lado em telas pequenas" tabindex="0">
+          <table class="vgc-table">
+            <caption>A fake principal de cada alvo. Distância em unidades do jogo; acerto = arremessos simulados, com erro de mira e de tempo, que cobrem o alvo inteiro.</caption>
+            <thead><tr><th scope="col">Alvo</th><th scope="col">Bomb</th><th scope="col">Jogada de</th><th scope="col" class="num">Distância</th><th scope="col">Técnica</th><th scope="col" class="num">Acerto na simulação</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">F1 Jungle + Connector</th><td>A</td><td>Back Alley</td><td class="num">2.341</td><td>jumpthrow segurando S</td><td class="num">100%</td></tr>
+              <tr><th scope="row">F2 Ticket Booth</th><td>A</td><td>Back Alley</td><td class="num">3.326</td><td>jumpthrow correndo (W)</td><td class="num">92%</td></tr>
+              <tr><th scope="row">F3 Connector</th><td>A</td><td>Back Alley</td><td class="num">1.543</td><td>arremesso parado</td><td class="num">100%</td></tr>
+              <tr><th scope="row">F4 Stairs</th><td>A</td><td>Back Alley</td><td class="num">2.370</td><td>jumpthrow segurando A</td><td class="num">96%</td></tr>
+              <tr><th scope="row">F5 Market Door</th><td>B</td><td>Top mid</td><td class="num">2.777</td><td>jumpthrow segurando W</td><td class="num">100%</td></tr>
+              <tr><th scope="row">F6 Market Window</th><td>B</td><td>Top mid</td><td class="num">2.435</td><td>jumpthrow segurando S</td><td class="num">91%</td></tr>
+              <tr><th scope="row">F7 B Short</th><td>B</td><td>Palace Alley</td><td class="num">2.627</td><td>jumpthrow segurando W</td><td class="num">100%</td></tr>
+              <tr><th scope="row">F8 B Site</th><td>B</td><td>Top mid</td><td class="num">2.534</td><td>jumpthrow segurando D</td><td class="num">99%</td></tr>
+              <tr><th scope="row">F9 Bench</th><td>B</td><td>Top mid</td><td class="num">2.807</td><td>jumpthrow segurando W</td><td class="num">100%</td></tr>
+              <tr><th scope="row">F10 Left Arch</th><td>B</td><td>Palace Alley</td><td class="num">2.718</td><td>jumpthrow segurando W</td><td class="num">100%</td></tr>
+              <tr><th scope="row">F11 Right Arch</th><td>B</td><td>Palace Alley</td><td class="num">2.921</td><td>jumpthrow segurando W</td><td class="num">99%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>O tempo de um arremesso correndo</h3>
+        <p>Um arremesso correndo precisa sair no momento certo, e os jogadores acertam o tempo com o que veem:
+          começam com a mira em um ponto, correm sem virar e jogam no instante em que a mira chega a uma borda,
+          como a lateral de um poste. Aqui uma borda serve tanto quanto um canto, porque a corrida já fixa a linha.
+          A busca faz o mesmo: acha o trecho da corrida em que o arremesso funciona, procura uma borda que cruze a
+          mira dentro desse trecho com folga dos dois lados e simula a variação no momento de soltar.</p>
+        <div class="smoke-figs">
+          <figure class="lc-figure">
+            <img src="/assets/smokes/fakes_run_aim.jpg" alt="Visão do jogador no Back Alley com a mira na parede ao lado de um cano" width="960" height="540" loading="lazy">
+            <figcaption>F2, Ticket Booth a 3.300 unidades. Comece aqui, com a mira neste ponto.</figcaption>
+          </figure>
+          <figure class="lc-figure">
+            <img src="/assets/smokes/fakes_run_release.jpg" alt="A mesma visão alguns passos depois, com a borda do cano agora na mira" width="960" height="540" loading="lazy">
+            <figcaption>Corra para frente e faça o jumpthrow quando a borda do cano chegar à mira, 46 unidades
+              depois. A borda fica pelo menos 12 unidades dentro do trecho da corrida em que o arremesso funciona.</figcaption>
+          </figure>
+        </div>
+        <p>Estes são resultados simulados. Os próximos testes são no jogo.</p>
+      </div>
+    </section>
+
+    <section class="section" id="how">
       <div class="container vgc-how">
         <h2>Como funciona</h2>
         <ul>

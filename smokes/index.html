@@ -26,6 +26,7 @@
         <li><a href="/#projects">Projects</a></li>
         <li><a href="#demo">Demo</a></li>
         <li><a href="#search">The search</a></li>
+        <li><a href="#fakes">Fakes</a></li>
         <li><a href="#how">How it works</a></li>
         <li><button class="lang-toggle pixel" type="button" aria-label="Switch to Portuguese" onclick="try{localStorage.setItem('site-lang','pt')}catch(e){}location.href='/pt/smokes/'">PT</button></li>
         <li><button class="theme-toggle" type="button" aria-label="Toggle dark mode">
@@ -99,11 +100,11 @@
             crosshair on the tip of an antenna, within 0.02°.</li>
           <li>For the 18 most common pro smokes, the pros' own lineup already passes for 7. Of the rest, I found new
             candidates for 7, and those are being tested in the game now.</li>
-          <li>Next, <strong>fakes</strong>: the standard site smokes (as defined by csnades.gg), thrown from 2,000+
-            units away on the other side of the map so the thrower can play the other site. Aims can also use the
-            grenade crosshair's full-screen lines: one landmark on the vertical line, another on the horizontal. The
-            search found reliable, blind candidates for all 11 standard A and B smokes, and they're being tested in
-            the game next.</li>
+          <li>Next, <strong>fakes</strong>: the standard site smokes (as defined by csnades.gg), thrown from the other
+            side of the map so the thrower can play the other site. Aims can also use the grenade crosshair's
+            full-screen lines: one landmark on the vertical line, another on the horizontal. The search found
+            reliable, blind lineups for all 11 standard A and B smokes (<a href="#fakes">see below</a>), and they're
+            being tested in the game next.</li>
         </ul>
       </div>
     </section>
@@ -147,17 +148,17 @@
         <p class="vgc-lede">
           Players don't throw at angles, they throw at things. So the search doesn't optimize angles. It lists every
           combination a player could actually repeat and simulates all of them. For the Mid window that is
-          <strong>151 exact stand spots × about 376 aim points each × 8 ways to throw</strong>: about 455,000 exact
+          <strong>140 exact stand spots × about 524 aim points each × 8 ways to throw</strong>: about 587,000 exact
           throws. The cheap steps run on everything and the expensive checks only on throws that already work, so one
-          target takes a few minutes on one machine.
+          target runs on one machine in well under an hour.
         </p>
         <div class="smoke-figs">
           <figure class="lc-figure">
             <img src="/assets/smokes/landmarks_view.jpg" alt="Player's view from a stand spot with every detected corner marked: grey crosses rejected, faint rings ambiguous, bold rings usable, the chosen aim point circled in yellow" width="960" height="540" loading="lazy">
             <figcaption>One stand spot, every corner the detector proposes. <span class="smoke-key sky">sky</span>
               <span class="smoke-key depth">depth</span> <span class="smoke-key texture">texture</span>.
-              Grey crosses fail the score, faint rings fail the later checks, bold rings are usable. 217 candidates,
-              49 usable. Yellow: the aim point of a lineup that worked in the game.</figcaption>
+              Grey crosses fail the score, faint rings fail the later checks, bold rings are usable. 587 candidates,
+              194 usable. Yellow: the aim point of a lineup that worked in the game.</figcaption>
           </figure>
           <figure class="lc-figure">
             <img src="/assets/smokes/landmarks_depth.jpg" alt="The same view as a depth image, near surfaces dark and far ones light, with the depth corners marked" width="960" height="540" loading="lazy">
@@ -168,14 +169,14 @@
         </div>
         <ul>
           <li><strong>Corners, found three ways.</strong> Corner detection runs on the sky silhouette (antenna tips,
-            roof corners), on depth (a near object ending in front of a far one) and on texture (window frames,
-            trim). Sky and depth corners come from geometry alone, so lighting and textures in the game can't move
+            roof corners), on depth (a near object ending in front of a far one) and on texture and color (window frames,
+            trim, an edge where paint or plaster changes color). Sky and depth corners come from geometry alone, so lighting and textures in the game can't move
             them.</li>
           <li><strong>Isolated.</strong> Each corner is scored on contrast, sharpness and isolation. A corner with
-            another one within 25 px loses points, because under pressure you might pick the wrong one.</li>
+            another one within 12 px loses points, because under pressure you might pick the wrong one.</li>
           <li><strong>Stable.</strong> Points on foliage, cloth, wires or decals are thrown out, because they sway or
             aren't there in the game. Each point is re-rendered centered on the crosshair and must be found again
-            within 1.5 px.</li>
+            within 2.5 px.</li>
           <li><strong>Unique.</strong> The patch under the crosshair is template-matched against its surroundings.
             If it also matches 2 px away, it's an edge you can slide along. If it matches further away, it's a
             repeated pattern. Either way it's rejected.</li>
@@ -189,7 +190,73 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="how">
+    <section class="section section-alt" id="fakes">
+      <div class="container vgc-how">
+        <h2>Fakes: site smokes from across the map</h2>
+        <p class="vgc-lede">
+          A fake makes the enemy think you're hitting one bombsite while your team plays the other. The smoke has to
+          land exactly where the real one would, but it's thrown from the other side of the map: here 1,500 to 3,300
+          units away, out of sight of the target. The targets are the 11 standard A and B smokes as defined by
+          csnades.gg, and the rules are the same as before: an exact stand spot, a landmark to aim at, and at least
+          90% of noisy throws fully covering the target.
+        </p>
+        <figure class="lc-figure">
+          <img src="/assets/smokes/fakes_plan.png" alt="Floor plan of Mirage with eleven throws: four orange lines from the B side down to A site, seven blue lines from mid and the A side up to B site" width="960" height="826" loading="lazy">
+          <figcaption>The main fake for each target. Square: where you stand. Circle: where the smoke lands. Orange:
+            A site smokes thrown from the B side. Blue: B site smokes thrown from mid or the A side.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>All 11 found.</strong> Every target has a lineup that covers it in at least 91% of simulated
+            throws, and in every one the thrower can't see where the smoke lands.</li>
+          <li><strong>Hidden while throwing.</strong> In 10 of the 11, no enemy position can see the thrower.</li>
+          <li><strong>Distance needs speed.</strong> A standing throw reaches about 1,800 units and a jump-throw
+            about 2,900. Past that, only a running jump-throw works.</li>
+          <li><strong>More ways to throw.</strong> Besides standing and jumping, the search tries jump-throws while
+            moving forward, back, sideways or diagonally, crouching, and aiming from one spot and then walking into
+            the throw corner without touching the mouse.</li>
+        </ul>
+        <div class="vgc-tablewrap" role="group" aria-label="Fakes table, scrolls sideways on small screens" tabindex="0">
+          <table class="vgc-table">
+            <caption>The main fake for each target. Distance in game units; success = simulated throws, with aim and timing error, that fully cover the target.</caption>
+            <thead><tr><th scope="col">Target</th><th scope="col">Site</th><th scope="col">Thrown from</th><th scope="col" class="num">Distance</th><th scope="col">Technique</th><th scope="col" class="num">Simulated success</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">F1 Jungle + Connector</th><td>A</td><td>Back Alley</td><td class="num">2,341</td><td>jump-throw holding S</td><td class="num">100%</td></tr>
+              <tr><th scope="row">F2 Ticket Booth</th><td>A</td><td>Back Alley</td><td class="num">3,326</td><td>running jump-throw (W)</td><td class="num">92%</td></tr>
+              <tr><th scope="row">F3 Connector</th><td>A</td><td>Back Alley</td><td class="num">1,543</td><td>standing throw</td><td class="num">100%</td></tr>
+              <tr><th scope="row">F4 Stairs</th><td>A</td><td>Back Alley</td><td class="num">2,370</td><td>jump-throw holding A</td><td class="num">96%</td></tr>
+              <tr><th scope="row">F5 Market Door</th><td>B</td><td>Top of Mid</td><td class="num">2,777</td><td>jump-throw holding W</td><td class="num">100%</td></tr>
+              <tr><th scope="row">F6 Market Window</th><td>B</td><td>Top of Mid</td><td class="num">2,435</td><td>jump-throw holding S</td><td class="num">91%</td></tr>
+              <tr><th scope="row">F7 B Short</th><td>B</td><td>Palace Alley</td><td class="num">2,627</td><td>jump-throw holding W</td><td class="num">100%</td></tr>
+              <tr><th scope="row">F8 B Site</th><td>B</td><td>Top of Mid</td><td class="num">2,534</td><td>jump-throw holding D</td><td class="num">99%</td></tr>
+              <tr><th scope="row">F9 Bench</th><td>B</td><td>Top of Mid</td><td class="num">2,807</td><td>jump-throw holding W</td><td class="num">100%</td></tr>
+              <tr><th scope="row">F10 Left Arch</th><td>B</td><td>Palace Alley</td><td class="num">2,718</td><td>jump-throw holding W</td><td class="num">100%</td></tr>
+              <tr><th scope="row">F11 Right Arch</th><td>B</td><td>Palace Alley</td><td class="num">2,921</td><td>jump-throw holding W</td><td class="num">99%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Timing a running throw</h3>
+        <p>A running throw has to be released at the right moment, and players time it with what they see: start
+          with the crosshair on one point, run without turning, and throw the moment the crosshair reaches an edge,
+          such as the side of a pole. For this an edge is as good as a corner, because the run already fixes the
+          line. The search does the same thing: it finds the stretch of the run where the throw works, then looks
+          for an edge that crosses the crosshair inside that stretch with room to spare on both sides, and
+          simulates the release timing around it.</p>
+        <div class="smoke-figs">
+          <figure class="lc-figure">
+            <img src="/assets/smokes/fakes_run_aim.jpg" alt="Player's view in Back Alley with the crosshair on the wall next to a drainpipe" width="960" height="540" loading="lazy">
+            <figcaption>F2, Ticket Booth from 3,300 units. Start here, with the crosshair on this point.</figcaption>
+          </figure>
+          <figure class="lc-figure">
+            <img src="/assets/smokes/fakes_run_release.jpg" alt="The same view a few steps later, the drainpipe's edge now on the crosshair" width="960" height="540" loading="lazy">
+            <figcaption>Run forward and jump-throw when the drainpipe's edge reaches the crosshair, 46 units in.
+              The edge sits at least 12 units inside the stretch of the run where the throw works.</figcaption>
+          </figure>
+        </div>
+        <p>These are simulated results. I'm testing them in the game next.</p>
+      </div>
+    </section>
+
+    <section class="section" id="how">
       <div class="container vgc-how">
         <h2>How it works</h2>
         <ul>

@@ -29,3 +29,4 @@
 .smoke-key.depth::before { border-color: rgb(255, 150, 40); }
 .smoke-key.texture::before { border-color: rgb(230, 90, 230); }
 @media (max-width: 820px) { .smoke-figs { grid-template-columns: 1fr; } }
+#fakes h3 { margin-top: 32px; }
