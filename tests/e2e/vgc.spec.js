@@ -250,14 +250,17 @@ test('ladder.json is anonymous aggregates only', async ({ request }) => {
 
 for (const { url, updated, interim } of LADDER) {
   test(`ladder ${url}: chart, sample table, A/B table and the updated note render`, async ({ page, request }) => {
+    // expected row counts come from the committed data, so a data refresh does not need a test edit
+    const d = await (await request.get('/vgc/data/ladder.json')).json();
+    const nInterim = d.samples.filter(s => s.status !== 'final').length;
     await page.goto(url);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('#ladder-chart svg[role="img"] polyline.lc-line')).toHaveCount(2);
     await expect(page.locator('#ladder-chart svg title').first()).not.toBeEmpty();
-    await expect(page.locator('#ladder-samples tr')).toHaveCount(14);
-    await expect(page.locator('#ladder-samples tr.row-interim')).toHaveCount(1);
-    await expect(page.locator('#ladder-samples tr.row-interim')).toContainText(interim);
-    await expect(page.locator('#ladder-ab tr')).toHaveCount(8);
+    await expect(page.locator('#ladder-samples tr')).toHaveCount(d.samples.length);
+    await expect(page.locator('#ladder-samples tr.row-interim')).toHaveCount(nInterim);
+    if (nInterim) await expect(page.locator('#ladder-samples tr.row-interim').first()).toContainText(interim);
+    await expect(page.locator('#ladder-ab tr')).toHaveCount(d.samples.filter(s => s.ab).length);
     await expect(page.locator('#ladder-stats li')).toHaveCount(8);
     // on a desktop-width screen the A/B table fits without sideways scrolling (the effect column stays visible)
     if (page.viewportSize().width >= 1280) {
@@ -272,10 +275,11 @@ for (const { url, updated, interim } of LADDER) {
   });
 
   for (const scheme of ['light', 'dark']) {
-    test(`ladder ${url}: no serious accessibility violations (${scheme})`, async ({ page }) => {
+    test(`ladder ${url}: no serious accessibility violations (${scheme})`, async ({ page, request }) => {
+      const d = await (await request.get('/vgc/data/ladder.json')).json();
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(url);
-      await expect(page.locator('#ladder-samples tr')).toHaveCount(14);
+      await expect(page.locator('#ladder-samples tr')).toHaveCount(d.samples.length);
       await noSeriousAxe(page);
     });
   }
