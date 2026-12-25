@@ -90,11 +90,12 @@
 
         <h2>How I built it</h2>
         <ul class="vgc-approach">
-          <li>It first learned by <strong>copying top human players' games</strong>.</li>
-          <li>Then it improved by <strong>playing millions of games against itself</strong>, using a method DeepMind
-            developed for strategy games with hidden information.</li>
-          <li>Before each move it <strong>thinks a couple of turns ahead</strong>.</li>
-          <li>In endgames it <strong>calculates exactly</strong>, and it only claims a win it has proven.</li>
+          <li>It first learned by <strong>copying human players' games</strong> from public ladder replays.</li>
+          <li>Then it improved by <strong>playing against itself</strong> in its own fast simulator, against a league
+            of its earlier versions.</li>
+          <li>Before each move it <strong>plays each candidate move out to the end of the game</strong> many times,
+            with opponents modelled partly on human play.</li>
+          <li>Its replay analyzer adds an <strong>exact endgame solver</strong> that only claims a win it has proven.</li>
           <li>It was <strong>taught the rules of the game, never which moves are good</strong>.</li>
         </ul>
 
@@ -120,13 +121,14 @@
             <p class="vgc-hard-stat pixel">8,500/s</p>
             <p>Its own battle simulator, written in Rust, matches Pok&eacute;mon Showdown on 132,000 random games and runs
               about 12,000 games per second per core. The batched self-play environment on top of it plays about
-              <strong>8,500 best-of-three sets per second</strong> on 32 threads.</p>
+              <strong>8,500 best-of-three sets per second</strong> on 32 threads (the simulator alone, with no neural
+              network in the loop).</p>
           </li>
           <li>
             <h3>An exact endgame engine</h3>
             <p class="vgc-hard-stat pixel">100%</p>
-            <p>In endgames a Rust solver calculates exactly and claims a win only when it has proven it against any
-              opponent play. In 3,072 test sets with real teams, it <strong>won all 1,283 games it proved</strong>.</p>
+            <p>In the replay analyzer's endgames a Rust solver calculates exactly and claims a win only when it has
+              proven it against any opponent play (the ladder bot's own search plays games out instead). In 3,072 test sets with real teams, it <strong>won all 1,283 games it proved</strong>.</p>
           </li>
         </ul>
 
@@ -150,8 +152,9 @@
           <a class="vgc-card" href="/vgc/reports/ladder_proven_win.html">
             <span class="vgc-card-kicker pixel">Real ladder set</span>
             <span class="vgc-card-title">A 2-0 win with a solver-proven finish</span>
-            <span class="vgc-card-text">Against a player rated about 1565, from the November 30 ladder run. The
-              endgame solver proves the win in game 1 (turns 6 to 8) and game 2 (turn 8). Players anonymized.</span>
+            <span class="vgc-card-text">Against a player rated about 1565, from the November 30 ladder run. Reviewed
+              afterwards, the analyzer's endgame solver proves the win in game 1 (turns 6 to 8) and game 2 (turn 8).
+              Players anonymized.</span>
           </a>
           <a class="vgc-card" href="/vgc/reports/ladder_close_set.html">
             <span class="vgc-card-kicker pixel">Real ladder set</span>
@@ -180,9 +183,14 @@
       <div class="container vgc-how">
         <h2>How the numbers are made</h2>
         <ul>
-          <li><strong>RNADy-Bot.</strong> A transformer policy trained with R-NaD (DeepNash's algorithm) by self-play,
-            starting from behaviour cloning on top players' replays. At each turn a small search ranks its candidate
-            joint moves, both Pokémon together, against the opponent's likely replies.</li>
+          <li><strong>The bot in these reports.</strong> The analyzer and the sample reports use an earlier RNADy-Bot: a
+            transformer policy trained with R-NaD (DeepNash's algorithm) by self-play, starting from behaviour cloning
+            on human replays. At each turn a small search ranks its candidate joint moves, both Pokémon together,
+            against the opponent's likely replies.</li>
+          <li><strong>The bot on the Reg M-D ladder.</strong> The version that reached #4 is a later one: a transformer
+            policy trained by behaviour cloning on public ladder replays, then by PPO self-play against a league of its
+            earlier versions in the Rust simulator. Before each move it plays every candidate out to the end of the game
+            many times, with opponents modelled partly on human play.</li>
           <li><strong>Win estimates are calibrated.</strong> The raw search values were too extreme, so they were
             mapped to observed outcomes with an isotonic fit on 1,200 bot-vs-bot sets (about 16,000 decisions), then
             checked on held-out games: a shown percentage is off by 1.4 points on average, and by under 4 points in

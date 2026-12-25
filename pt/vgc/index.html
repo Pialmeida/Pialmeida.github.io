@@ -90,11 +90,13 @@
 
         <h2>Como eu o construí</h2>
         <ul class="vgc-approach">
-          <li>Primeiro ele aprendeu <strong>copiando jogos dos melhores jogadores humanos</strong>.</li>
-          <li>Depois melhorou <strong>jogando milhões de partidas contra si mesmo</strong>, com um método que a
-            DeepMind criou para jogos de estratégia com informação oculta.</li>
-          <li>Antes de cada jogada ele <strong>pensa alguns turnos à frente</strong>.</li>
-          <li>Nos finais de jogo ele <strong>calcula de forma exata</strong> e só declara uma vitória que provou.</li>
+          <li>Primeiro ele aprendeu <strong>copiando jogos de jogadores humanos</strong> em replays públicos da ladder.</li>
+          <li>Depois melhorou <strong>jogando contra si mesmo</strong> no seu próprio simulador rápido, contra uma liga
+            das suas versões anteriores.</li>
+          <li>Antes de cada jogada ele <strong>joga cada lance candidato até o fim da partida</strong> muitas vezes,
+            com oponentes modelados em parte pelo jogo humano.</li>
+          <li>O seu analisador de replays inclui um <strong>solver exato de final de jogo</strong> que só declara uma
+            vitória que provou.</li>
           <li>Ele <strong>aprendeu as regras do jogo, nunca quais jogadas são boas</strong>.</li>
         </ul>
 
@@ -120,13 +122,15 @@
             <p class="vgc-hard-stat pixel">8.500/s</p>
             <p>O seu próprio simulador de batalhas, escrito em Rust, bate com o Pok&eacute;mon Showdown em 132.000 partidas
               aleatórias e roda cerca de 12.000 partidas por segundo por núcleo. O ambiente de self-play em lote construído
-              sobre ele joga cerca de <strong>8.500 séries de melhor-de-três por segundo</strong> em 32 threads.</p>
+              sobre ele joga cerca de <strong>8.500 séries de melhor-de-três por segundo</strong> em 32 threads (só o
+              simulador, sem rede neural no circuito).</p>
           </li>
           <li>
             <h3>Um motor exato de final de jogo</h3>
             <p class="vgc-hard-stat pixel">100%</p>
-            <p>Nos finais de jogo um solver em Rust calcula de forma exata e só declara uma vitória quando a provou contra
-              qualquer jogada do oponente. Em 3.072 séries de teste com times reais, <strong>venceu todas as 1.283 partidas que
+            <p>Nos finais de jogo do analisador de replays, um solver em Rust calcula de forma exata e só declara uma
+              vitória quando a provou contra qualquer jogada do oponente (a busca do bot da ladder joga as partidas até
+              o fim em vez disso). Em 3.072 séries de teste com times reais, <strong>venceu todas as 1.283 partidas que
               provou</strong>.</p>
           </li>
         </ul>
@@ -152,7 +156,8 @@
             <span class="vgc-card-kicker pixel">Série real da ladder</span>
             <span class="vgc-card-title">Uma vitória por 2-0 com final provado pelo solver</span>
             <span class="vgc-card-text">Contra um jogador de rating por volta de 1565, da rodada de 30 de novembro na ladder.
-              O solver de final de jogo prova a vitória no jogo 1 (turnos 6 a 8) e no jogo 2 (turno 8). Jogadores anônimos.</span>
+              Revisada depois, o solver de final de jogo do analisador prova a vitória no jogo 1 (turnos 6 a 8) e no
+              jogo 2 (turno 8). Jogadores anônimos.</span>
           </a>
           <a class="vgc-card" href="/vgc/reports/ladder_close_set.html" hreflang="en">
             <span class="vgc-card-kicker pixel">Série real da ladder</span>
@@ -180,10 +185,14 @@
       <div class="container vgc-how">
         <h2>De onde vêm os números</h2>
         <ul>
-          <li><strong>RNADy-Bot.</strong> Uma política transformer treinada com R-NaD (o algoritmo do DeepNash) por
-            self-play, partindo de behaviour cloning em replays de jogadores de topo. Em cada turno uma busca pequena
-            ordena as jogadas conjuntas candidatas, os dois Pokémon juntos, contra as respostas prováveis do
-            oponente.</li>
+          <li><strong>O bot destes relatórios.</strong> O analisador e os relatórios de exemplo usam um RNADy-Bot
+            anterior: uma política transformer treinada com R-NaD (o algoritmo do DeepNash) por self-play, partindo de
+            behaviour cloning em replays humanos. Em cada turno uma busca pequena ordena as jogadas conjuntas
+            candidatas, os dois Pokémon juntos, contra as respostas prováveis do oponente.</li>
+          <li><strong>O bot da ladder Reg M-D.</strong> A versão que chegou ao 4º lugar é posterior: uma política
+            transformer treinada por behaviour cloning em replays públicos da ladder e depois por self-play com PPO
+            contra uma liga das suas versões anteriores no simulador em Rust. Antes de cada jogada ela joga cada
+            candidato até o fim da partida muitas vezes, com oponentes modelados em parte pelo jogo humano.</li>
           <li><strong>As estimativas de vitória são calibradas.</strong> Os valores brutos da busca eram extremos
             demais, então foram mapeados para resultados observados com um ajuste isotônico em 1.200 séries bot contra
             bot (cerca de 16.000 decisões) e conferidos em jogos separados: uma porcentagem mostrada erra em média 1,4
