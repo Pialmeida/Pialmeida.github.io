@@ -43,16 +43,21 @@
         <p class="sx-lede">It's called RNADy-Bot. I built the player, the simulator it trains in, and the tool that explains its moves.</p>
         <div class="sx-actions"><a class="btn sx-btn" href="#try">Play a turn yourself</a><a class="btn sx-btn-ghost" href="#works">See how it works</a></div>
         </div>
-        <figure class="sx-climb">
+        <figure class="sx-battle">
+          <h2 class="vh">A real game, replayed</h2>
+          <div id="battle"><noscript><p>The battle replay needs JavaScript.</p></noscript></div>
+          <figcaption>A real ladder game from November 30, played by an earlier version of the bot. Win chances were estimated afterwards by my replay analyzer. <a href="/vgc/reports/ladder_proven_win.html">Full report</a></figcaption>
+        </figure></div>
+        <ul class="sx-stats"><li><strong>#4</strong><span>on Pokémon Showdown's ladder, above every human player at the time</span></li><li><strong>1669</strong><span>peak rating, December 19, 2026</span></li><li><strong>6,000+</strong><span>rated best-of-three sets on this ladder</span></li></ul>
+        <figure class="sx-climb wide">
           <h2>Two weeks from a fresh 1000 rating to the peak</h2>
           <div id="climb"><noscript><p>The rating chart needs JavaScript.</p></noscript></div>
           <figcaption>Line: middle rating of each day. Shaded: that day's lowest to highest. Regulation M-D ladder, US Eastern dates. The three accounts ahead of it on December 19 were also bots. <a href="/vgc/ladder/">Full history and A/B tests</a></figcaption>
-        </figure></div>
-        <ul class="sx-stats"><li><strong>#4</strong><span>on Pokémon Showdown's ladder, above every human player at the time</span></li><li><strong>1669</strong><span>peak rating, December 19, 2026</span></li><li><strong>6,000+</strong><span>rated best-of-three sets on this ladder</span></li></ul>
+        </figure>
       </div>
     </section>
 
-    <section class="section" id="try">
+    <section class="section section-alt" id="try">
       <div class="container">
         <p class="section-label pixel">Your move</p>
         <h2>Would you have picked the same move?</h2>
@@ -62,7 +67,7 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="works">
+    <section class="section" id="works">
       <div class="container">
         <p class="section-label pixel">How it works</p>
         <h2>How it picks a move</h2>
@@ -76,6 +81,17 @@
             <h3>Play them out</h3><p>The 4 most promising pairs of actions are each played to the end of the game 64 times. It goes with the one that wins most.</p></li>
         </ol>
         <p class="sx-note">Settings of the version that reached #4. Dots are an illustration: one dot is one simulated game.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="evs">
+      <div class="container">
+        <p class="section-label pixel">Reading the opponent</p>
+        <h2>Working out the EVs you never see</h2>
+        <p class="sx-sub">Opponents don't show how they trained their Pokémon, so I built a replay analyzer that figures it out. This is a real set: step through the clues and watch one opponent's hidden stats get pinned down.</p>
+        <div id="evread" class="sx-demo"><noscript><p>This demo needs JavaScript. The <a href="/vgc/reports/ladder_close_set.html#beliefs">sample report</a> has the same charts.</p></noscript></div>
+        <ol class="ev-how"><li><h3>Start from what's popular</h3><p>Before turn 1, the guess is what players usually run on that Pokémon, from public usage statistics.</p></li><li><h3>Rule out the impossible</h3><p>Every hit, turn order and bit of healing is checked against the exact damage formula. Stats that couldn't have produced it are crossed out.</p></li><li><h3>Favor what fits</h3><p>It keeps hundreds of possible builds in mind and gives more weight to the ones that explain what happened.</p></li></ol>
+        <p class="sx-note">In 960 simulated sets where the real numbers were known, its average error was 3.2 points per stat by the end of the set, against 4.3 from usage statistics alone. The bot on the ladder uses a simpler version: it plays out its simulated games against the builds people commonly use. In this game EVs are called stat points: up to 32 in each stat. The light range is certain. The dark range and the marker are estimates: the likely range is one standard deviation either side of the best guess. This opponent's real numbers were never revealed.</p>
       </div>
     </section>
 
@@ -160,7 +176,7 @@
   <footer class="site-footer">
     <div class="container">
       <p class="vgc-notice">Pokémon and Pokémon character names are trademarks of Nintendo, Creatures and GAME FREAK
-        (The Pokémon Company), and the Pokémon sprites in the sample reports are their artwork, in the versions Pokémon
+        (The Pokémon Company), and the Pokémon sprites on this page and in the sample reports are their artwork, in the versions Pokémon
         Showdown serves (the original Black / White sprites for Generations 1-5, the Smogon Sprite Project's for later
         Pokémon and Megas). This is a non-commercial fan project, not affiliated with or endorsed by them or by Pokémon
         Showdown.</p>
@@ -168,6 +184,7 @@
   </footer>
 
   <script src="/js/main.js" defer></script>
+  <script src="/vgc/battle.js" defer></script>
   <script src="/vgc/showcase.js" defer></script>
 </body>
 </html>

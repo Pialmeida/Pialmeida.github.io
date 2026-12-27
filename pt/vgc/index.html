@@ -43,16 +43,21 @@
         <p class="sx-lede">Ela se chama RNADy-Bot. Criei o jogador, o simulador em que ele treina e a ferramenta que explica suas jogadas.</p>
         <div class="sx-actions"><a class="btn sx-btn" href="#try">Jogue um turno</a><a class="btn sx-btn-ghost" href="#works">Veja como funciona</a></div>
         </div>
-        <figure class="sx-climb">
+        <figure class="sx-battle">
+          <h2 class="vh">Uma partida real, revista</h2>
+          <div id="battle"><noscript><p>O replay da batalha precisa de JavaScript.</p></noscript></div>
+          <figcaption>Uma partida real de ladder de 30 de novembro, jogada por uma versão anterior do bot. As chances de vitória foram estimadas depois pelo meu analisador de replays. <a href="/vgc/reports/ladder_proven_win.html">Relatório completo</a></figcaption>
+        </figure></div>
+        <ul class="sx-stats"><li><strong>4º</strong><span>na ladder do Pokémon Showdown, acima de todos os jogadores humanos naquele momento</span></li><li><strong>1669</strong><span>rating máximo, 19 de dezembro de 2026</span></li><li><strong>6.000+</strong><span>séries melhor-de-três com rating nesta ladder</span></li></ul>
+        <figure class="sx-climb wide">
           <h2>Duas semanas de um rating inicial de 1000 até o pico</h2>
           <div id="climb"><noscript><p>O gráfico de rating precisa de JavaScript.</p></noscript></div>
           <figcaption>Linha: rating mediano de cada dia. Faixa: do menor ao maior do dia. Ladder Regulation M-D, datas no horário do leste dos EUA. As três contas à frente em 19 de dezembro também eram bots. <a href="/pt/vgc/ladder/">Histórico completo e testes A/B</a></figcaption>
-        </figure></div>
-        <ul class="sx-stats"><li><strong>4º</strong><span>na ladder do Pokémon Showdown, acima de todos os jogadores humanos naquele momento</span></li><li><strong>1669</strong><span>rating máximo, 19 de dezembro de 2026</span></li><li><strong>6.000+</strong><span>séries melhor-de-três com rating nesta ladder</span></li></ul>
+        </figure>
       </div>
     </section>
 
-    <section class="section" id="try">
+    <section class="section section-alt" id="try">
       <div class="container">
         <p class="section-label pixel">Sua vez</p>
         <h2>Você escolheria a mesma jogada?</h2>
@@ -62,7 +67,7 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="works">
+    <section class="section" id="works">
       <div class="container">
         <p class="section-label pixel">Como funciona</p>
         <h2>Como ele escolhe uma jogada</h2>
@@ -76,6 +81,17 @@
             <h3>Joga até o fim</h3><p>Os 4 pares de ações mais promissores são jogados até o fim da partida 64 vezes cada. Ele fica com o que mais vence.</p></li>
         </ol>
         <p class="sx-note">Configuração da versão que chegou ao 4º lugar. Os pontos são uma ilustração: cada ponto é uma partida simulada.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="evs">
+      <div class="container">
+        <p class="section-label pixel">Lendo o oponente</p>
+        <h2>Descobrindo os EVs que você nunca vê</h2>
+        <p class="sx-sub">O oponente não mostra como treinou seus Pokémon, então criei um analisador de replays que descobre isso. Esta é uma série real: avance pelas pistas e veja os números ocultos de um oponente serem descobertos.</p>
+        <div id="evread" class="sx-demo"><noscript><p>Esta demonstração precisa de JavaScript. O <a href="/vgc/reports/ladder_close_set.html#beliefs">relatório de exemplo</a> tem os mesmos gráficos.</p></noscript></div>
+        <ol class="ev-how"><li><h3>Começa pelo mais comum</h3><p>Antes do turno 1, o palpite é o que os jogadores costumam usar naquele Pokémon, segundo estatísticas públicas de uso.</p></li><li><h3>Elimina o impossível</h3><p>Cada golpe, ordem de ação e cura é comparado com a fórmula exata de dano. Números que não poderiam ter causado aquilo são descartados.</p></li><li><h3>Favorece o que encaixa</h3><p>Ele considera centenas de combinações possíveis e dá mais peso às que explicam o que aconteceu.</p></li></ol>
+        <p class="sx-note">Em 960 séries simuladas em que os números reais eram conhecidos, o erro médio foi de 3,2 pontos por atributo no fim da série, contra 4,3 usando só as estatísticas de uso. O bot da ladder usa uma versão mais simples: joga suas partidas simuladas contra os treinos mais comuns. Neste jogo, os EVs se chamam stat points: até 32 em cada atributo. A faixa clara é certa. A faixa escura e o marcador são estimativas: a faixa provável vai de um desvio padrão abaixo a um acima do melhor palpite. Os números reais deste oponente nunca foram revelados.</p>
       </div>
     </section>
 
@@ -161,12 +177,12 @@
   <footer class="site-footer">
     <div class="container">
       <p class="vgc-notice" lang="en">Pokémon and Pokémon character names are trademarks of Nintendo, Creatures and
-        GAME FREAK (The Pokémon Company), and the Pokémon sprites in the sample reports are their artwork, in the versions
+        GAME FREAK (The Pokémon Company), and the Pokémon sprites on this page and in the sample reports are their artwork, in the versions
         Pokémon Showdown serves (the original Black / White sprites for Generations 1-5, the Smogon Sprite Project's for
         later Pokémon and Megas). This is a non-commercial fan project, not affiliated with or endorsed by them or by
         Pokémon Showdown.</p>
       <p class="vgc-notice">Pokémon e os nomes dos personagens Pokémon são marcas registradas da Nintendo, Creatures e
-        GAME FREAK (The Pokémon Company), e os sprites de Pokémon dos relatórios de exemplo são arte deles, nas versões que o
+        GAME FREAK (The Pokémon Company), e os sprites de Pokémon desta página e dos relatórios de exemplo são arte deles, nas versões que o
         Pokémon Showdown disponibiliza (os sprites originais de Black / White para as gerações 1 a 5 e os do Smogon Sprite
         Project para Pokémon posteriores e Megas). Este é um projeto de fã sem fins comerciais, sem afiliação ou endosso
         deles nem do Pokémon Showdown.</p>
@@ -174,6 +190,7 @@
   </footer>
 
   <script src="/js/main.js" defer></script>
+  <script src="/vgc/battle.js" defer></script>
   <script src="/vgc/showcase.js" defer></script>
 </body>
 </html>

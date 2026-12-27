@@ -108,6 +108,49 @@
   }
   show(0, false);
 
+  // ---------- Hidden stats. Copied from the stat-point timeline of ladder_close_set (Player 1's Primarina, 87 observations):
+  // [game, turn], lowest and highest possible, estimate and its standard deviation, one row per clue. ----------
+  const STATS = PT ? ['HP', 'Ataque', 'Defesa', 'At. Esp.', 'Def. Esp.', 'Velocid.'] : ['HP', 'Attack', 'Defense', 'Sp. Atk', 'Sp. Def', 'Speed'];
+  const CLUES = [
+    { at: [1, 0], lo: [0, 0, 0, 0, 0, 0], hi: [32, 32, 32, 32, 32, 32], est: [23.8, 1.7, 15, 14.2, 1.9, 9.4], sd: [8.3, 5.7, 10.7, 10.9, 5.7, 8.6],
+      t: ['Before the first turn', 'Antes do primeiro turno'], p: ['Anything is possible. The markers show what players usually pick for Primarina.', 'Tudo é possível. Os marcadores mostram o que os jogadores costumam escolher para o Primarina.'] },
+    { at: [1, 3], lo: [0, 0, 0, 0, 0, 0], hi: [32, 32, 32, 32, 32, 17], est: [29.7, .7, 11.2, 20.8, 2.3, 1.2], sd: [5, 3.8, 10.5, 11, 5.5, 2.2],
+      t: ['It moved last', 'Agiu por último'], p: ['Every other Pokémon went before it, so Primarina can\'t have much Speed.', 'Todos os outros Pokémon agiram antes, então o Primarina não pode ter muita Velocidade.'] },
+    { at: [1, 4], lo: [0, 0, 0, 21, 0, 0], hi: [32, 29, 29, 32, 32, 17], est: [30.2, .1, 1.9, 30.9, 1.9, 1], sd: [4.8, .4, 3.1, 2.9, 5.3, 1.9],
+      t: ['Its Hyper Voice hit hard', 'O Hyper Voice dele bateu forte'], p: ['That much damage needs a lot of Special Attack: at least 21 of 32.', 'Tanto dano exige muito Ataque Especial: pelo menos 21 de 32.'] },
+    { at: [1, 7], lo: [15, 0, 0, 21, 0, 0], hi: [32, 21, 21, 32, 30, 17], est: [32, 0, 1.9, 30.9, 1.1, .1], sd: [0, 0, 3.3, 3, 1.1, .4],
+      t: ['It healed a little', 'Recuperou um pouco de vida'], p: ['Leftovers restores a fixed share of HP. The size of the heal, along with the damage it took, shows it has a lot of HP.', 'Leftovers recupera uma parte fixa do HP. O tamanho da cura, junto com o dano recebido, mostra que ele tem muito HP.'] },
+    { at: [2, 3], lo: [32, 0, 0, 21, 0, 0], hi: [32, 13, 9, 32, 13, 13], est: [32, 0, .8, 31.9, 1.2, .1], sd: [0, 0, 1, .4, 1.2, .4],
+      t: ['HP solved exactly', 'HP descoberto com exatidão'], p: ['Another heal leaves only one possible HP value: the maximum. Points are limited, so the other stats have to be low.', 'Outra cura deixa só um valor possível de HP: o máximo. Os pontos são limitados, então os outros atributos têm que ser baixos.'] },
+    { at: [3, 2], lo: [32, 0, 0, 21, 2, 0], hi: [32, 11, 5, 32, 13, 11], est: [32, 0, 0, 31.8, 2.2, 0], sd: [0, 0, 0, .5, .5, 0],
+      t: ['The build is clear', 'O treino está claro'], p: ['Max HP and close to max Special Attack: a bulky attacker. The opponent never had to show any of it.', 'HP máximo e Ataque Especial quase no máximo: um atacante resistente. O oponente nunca precisou mostrar nada disso.'] },
+  ];
+  const ev = document.getElementById('evread');
+  if (ev) {
+    let k = 0;
+    const steps = CLUES.map(() => h('i')), when = h('small'), title = h('h3'), text = h('p'), link = h('p');
+    const back = h('button', { type: 'button', class: 'dm-next back', on: () => go(k - 1) }, PT ? 'Voltar' : 'Back'), next = h('button', { type: 'button', class: 'dm-next', on: () => go(k + 1 < CLUES.length ? k + 1 : 0) });
+    const rows = STATS.map(n => { const band = h('i'), like = h('s'), tick = h('u'), val = h('b'), el = h('div', { class: 'ev-row' }, h('span', {}, n), h('div', { class: 'ev-track', 'aria-hidden': 'true' }, band, like, tick), val); return { el, band, like, tick, val }; });
+    const pos = v => v / 32 * 100;
+    function go(to) {
+      const c = CLUES[k = to], prev = CLUES[Math.max(0, k - 1)], [g, n] = c.at;
+      steps.forEach((s, i) => { s.className = i <= k ? 'done' : ''; });
+      when.textContent = !k ? (PT ? 'Primarina do oponente' : 'The opponent\'s Primarina') : PT ? `Pista ${k} de ${CLUES.length - 1} · partida ${g}, turno ${n}` : `Clue ${k} of ${CLUES.length - 1} · game ${g}, turn ${n}`;
+      title.textContent = tr(c.t); text.textContent = tr(c.p);
+      link.replaceChildren(...(k ? [h('a', { href: `/vgc/reports/ladder_close_set.html#g${g}t${n}` }, PT ? 'Ver este turno no relatório' : 'See this turn in the report')] : []));
+      rows.forEach((r, i) => {
+        const lo = c.lo[i], hi = c.hi[i]; r.band.style.left = pos(lo) + '%'; r.band.style.right = 100 - pos(hi) + '%'; r.tick.style.left = pos(c.est[i]) + '%';
+        r.like.style.left = pos(Math.max(lo, c.est[i] - c.sd[i])) + '%'; r.like.style.right = 100 - pos(Math.min(hi, c.est[i] + c.sd[i])) + '%';
+        r.val.textContent = lo === hi ? `= ${lo}` : `${lo}\u2013${hi}`;
+        r.el.classList.toggle('moved', k > 0 && (lo !== prev.lo[i] || hi !== prev.hi[i]));
+      });
+      back.disabled = !k; next.textContent = !k ? (PT ? 'Primeira pista' : 'First clue') : k + 1 < CLUES.length ? (PT ? 'Próxima pista' : 'Next clue') : (PT ? 'Recomeçar' : 'Start over');
+    }
+    ev.replaceChildren(h('div', { class: 'ev-body' }, h('div', { class: 'ev-clue' }, h('div', { class: 'ev-steps', 'aria-hidden': 'true' }, ...steps), h('div', { 'aria-live': 'polite' }, when, title, text), link, h('div', { class: 'ev-nav' }, back, next)),
+      h('div', { class: 'ev-chart' }, ...rows.map(r => r.el), h('p', { class: 'ev-key' }, h('span', {}, PT ? 'Ainda possível' : 'Still possible'), h('span', { class: 'l' }, PT ? 'Faixa provável' : 'Likely range'), h('span', { class: 'e' }, PT ? 'Melhor palpite' : 'Best guess'), h('span', { class: 'x' }, PT ? 'Descartado' : 'Ruled out')))));
+    go(0);
+  }
+
   // ---------- Play-out dots: fill in once when they come into view ----------
   const dots = document.getElementById('dots');
   if (!calm && 'IntersectionObserver' in window) {

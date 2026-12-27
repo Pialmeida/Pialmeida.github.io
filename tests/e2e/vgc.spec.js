@@ -100,6 +100,44 @@ for (const url of LANDING) {
   });
 }
 
+for (const url of LANDING) {
+  test(`landing ${url}: the battle replay matches its report turn by turn`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(url);
+    const seen = [];
+    for (let n = 1; n <= 8; n++) {
+      await page.locator('.bt-jumps button').nth(n - 1).click();
+      seen.push({ n, win: await page.locator('.bt-bar i').evaluate(e => parseInt(e.style.width, 10)), mons: await page.locator('.bt-tag:not(.out)').evaluateAll(els => els.map(e => [e.querySelector('b').textContent.replace('Mega ', ''), e.querySelector('span').textContent])) });
+      if (n === 5) await noSeriousAxe(page);
+    }
+    expect(await page.locator('.bt-mon img').evaluateAll(els => els.every(e => e.complete && e.naturalWidth === 96))).toBe(true);
+    await page.locator('.bt-play').click();
+    await expect(page.locator('.bt-log')).toContainText(/wins the game|vence a partida/, { timeout: 15000 });
+    await page.goto('/vgc/reports/ladder_proven_win.html');
+    const titles = await page.locator('title').evaluateAll(els => els.map(e => e.textContent));
+    for (const { n, win, mons } of seen) {
+      // Game 1 comes first; its second chart is the bot's side.
+      expect(titles.filter(t => t.startsWith(`start of turn ${n}: estimated win chance`))[1]).toContain(`chance ${win}%`);
+      for (const [name, hp] of mons) expect(titles.find(t => t === `${name}, end of turn ${n - 1}: ${hp}`), `${name} ${hp} before turn ${n}`).toBeTruthy();
+    }
+  });
+  test(`landing ${url}: the hidden-stats demo shows the ranges its report shows`, async ({ page }) => {
+    await page.goto(url);
+    const shown = [];
+    for (let i = 0; i < 6; i++) {
+      if (i) await page.locator('.ev-nav .dm-next').last().click();
+      shown.push((await page.locator('.ev-row b').allTextContents()).map(t => { const n = t.match(/\d+/g).map(Number); return [n[0], n.at(-1)]; }));
+      if (i === 5) await noSeriousAxe(page);
+      await noHorizontalScroll(page);
+    }
+    const href = await page.locator('.ev-clue a').getAttribute('href');
+    await page.goto(href);
+    const rows = await page.evaluate(() => JSON.parse(document.getElementById('analysis-data').textContent).belief.mons['p1: Primarina']);
+    const ranges = rows.map(r => JSON.stringify(r[1].map((lo, i) => [lo, r[2][i]])));
+    for (const s of shown) expect(ranges).toContain(JSON.stringify(s));
+  });
+}
+
 for (const url of REPORTS) {
   test(`report ${url} renders the bot's choices and the notice`, async ({ page }) => {
     await page.goto(url);
