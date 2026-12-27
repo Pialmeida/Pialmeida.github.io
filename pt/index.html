@@ -220,15 +220,16 @@
               <h3>RL com self-play para Pokémon competitivo</h3>
               <ul class="project-summary">
                 <li>4º lugar na ladder oficial Reg M-D do Pokémon Showdown (pico de 1669 de Elo em 19/12/2026), acima de todos os jogadores humanos, com apenas outros três bots à frente</li>
-                <li>Implementei o R-NaD (algoritmo DeepNash da DeepMind) a partir dos artigos, com uma baseline em PPO</li>
-                <li>Mais de 1M de partidas de self-play por seed em SLURM multi-nó, com mais de 1.800 testes</li>
+                <li>Política Transformer treinada em cerca de 148.500 replays públicos e depois por self-play com PPO contra uma liga de suas versões anteriores</li>
+                <li>A busca por simulação até o fim da partida somou 87 de Elo (intervalo de 95%: 38 a 138) num teste A/B ao vivo de 900 séries, com bots entre os oponentes</li>
               </ul>
               <p>
-                Implementei o R-NaD (o algoritmo por trás do DeepNash da DeepMind) a partir dos artigos originais,
-                com uma baseline em PPO, um encoder Transformer + GRU e um filtro de partículas que infere
-                informação oculta do oponente. Um motor de busca alfa-beta delimita a probabilidade de vitória sob
-                informação oculta. O treinamento roda em jobs SLURM multi-nó, passando de 1M de partidas de
-                self-play por seed, com mais de 1.800 testes.
+                O bot da ladder é uma política Transformer com 4,5 milhões de parâmetros, treinada por behavior
+                cloning em replays públicos e depois por self-play com PPO num simulador em Rust que coincide com o
+                Pokémon Showdown em 132.000 partidas aleatórias. A cada turno, ele joga seus melhores lances
+                candidatos até o fim da partida muitas vezes antes de escolher. Uma versão anterior, treinada com
+                R-NaD (o algoritmo por trás do DeepNash da DeepMind), é usada no analisador de replays. O projeto
+                conta com mais de 4.700 testes automatizados.
               </p>
               <p><a class="project-link" href="/pt/vgc/">Veja o analisador de replays: o bot explica suas jogadas →</a></p>
               <ul class="tags"><li>PyTorch</li><li>Teoria dos jogos</li><li>HPC</li></ul>
@@ -379,7 +380,7 @@
           <div>
             <h3 class="sub">Manuscrito</h3>
             <ul class="pubs">
-              <li><strong>Ivo Almeida, P.</strong>, Verma, S. “Spatial and Temporal Characteristics of Wall-Pressure Extrema in Turbulent Channel Flows.” <em>Em preparação.</em></li>
+              <li><strong>Ivo Almeida, P.</strong>, Verma, S. Artigo sobre flutuações de pressão de parede em escoamentos turbulentos. <em>Em preparação.</em></li>
             </ul>
             <h3 class="sub">Apresentações em conferências</h3>
             <ul class="pubs">
