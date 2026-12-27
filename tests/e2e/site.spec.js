@@ -189,7 +189,7 @@ test('all visible text is at least 12px and actually rendered', async ({ page })
 
 test('404 page renders', async ({ page }) => {
   await page.goto('/404.html');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('perception check');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Page not found');
   await expect(page.locator('.d20 svg rect').first()).toBeAttached();
 });
 

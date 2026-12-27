@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RNADy-Bot: uma IA que joga Pokémon competitivo — Pedro Ivo Almeida</title>
+  <title>RNADy-Bot: uma IA que joga Pokémon competitivo | Pedro Ivo Almeida</title>
   <meta name="description" content="RNADy-Bot, uma IA que chegou ao 4º lugar na ladder Regulation M-D do Pokémon Showdown. Jogue um turno real, veja como ela escolhe e leia relatórios de partidas.">
   <link rel="alternate" hreflang="en" href="https://pialmeida.github.io/vgc/">
   <link rel="alternate" hreflang="pt-BR" href="https://pialmeida.github.io/pt/vgc/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/vgc/vgc.css">
-  <link rel="stylesheet" href="/vgc/showcase.css">
+  <link rel="stylesheet" href="/vgc/showcase.css?v=2">
   <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
@@ -43,17 +43,12 @@
         <p class="sx-lede">Ela se chama RNADy-Bot. Criei o jogador, o simulador em que ele treina e a ferramenta que explica suas jogadas.</p>
         <div class="sx-actions"><a class="btn sx-btn" href="#try">Jogue um turno</a><a class="btn sx-btn-ghost" href="#works">Veja como funciona</a></div>
         </div>
-        <figure class="sx-battle">
-          <h2 class="vh">Uma partida real, revista</h2>
-          <div id="battle"><noscript><p>O replay da batalha precisa de JavaScript.</p></noscript></div>
-          <figcaption>Uma partida real de ladder de 30 de novembro, jogada por uma versão anterior do bot. As chances de vitória foram estimadas depois pelo meu analisador de replays. <a href="/vgc/reports/ladder_proven_win.html">Relatório completo</a></figcaption>
-        </figure></div>
-        <ul class="sx-stats"><li><strong>4º</strong><span>na ladder do Pokémon Showdown, acima de todos os jogadores humanos naquele momento</span></li><li><strong>1669</strong><span>rating máximo, 19 de dezembro de 2026</span></li><li><strong>6.000+</strong><span>séries melhor-de-três com rating nesta ladder</span></li></ul>
-        <figure class="sx-climb wide">
+        <figure class="sx-climb">
           <h2>Duas semanas de um rating inicial de 1000 até o pico</h2>
           <div id="climb"><noscript><p>O gráfico de rating precisa de JavaScript.</p></noscript></div>
           <figcaption>Linha: rating mediano de cada dia. Faixa: do menor ao maior do dia. Ladder Regulation M-D, datas no horário do leste dos EUA. As três contas à frente em 19 de dezembro também eram bots. <a href="/pt/vgc/ladder/">Histórico completo e testes A/B</a></figcaption>
-        </figure>
+        </figure></div>
+        <ul class="sx-stats"><li><strong>4º</strong><span>na ladder do Pokémon Showdown, acima de todos os jogadores humanos naquele momento</span></li><li><strong>1669</strong><span>rating máximo, 19 de dezembro de 2026</span></li><li><strong>6.000+</strong><span>séries melhor-de-três com rating nesta ladder</span></li></ul>
       </div>
     </section>
 
@@ -61,9 +56,9 @@
       <div class="container">
         <p class="section-label pixel">Sua vez</p>
         <h2>Você escolheria a mesma jogada?</h2>
-        <p class="sx-sub">São turnos reais de partidas públicas da ladder. Escolha o que faria com seus dois Pokémon e veja o que o bot acha.</p>
+        <p class="sx-sub">São turnos reais de partidas públicas da ladder. Escolha o que faria com seus dois Pokémon e veja o que o bot acha, e assista ao que aconteceu de verdade.</p>
         <div id="demo" class="sx-demo"><noscript><p>Esta demonstração precisa de JavaScript. Os <a href="#samples">relatórios de exemplo</a> mostram os mesmos turnos.</p></noscript></div>
-        <p class="sx-note">As chances de vitória são estimativas do meu analisador de replays, que usa uma versão anterior do bot, não a que chegou ao 4º lugar. Os turnos vêm dos relatórios de exemplo abaixo.</p>
+        <p class="sx-note">As chances de vitória são estimativas do meu analisador de replays, que usa uma versão do bot anterior à que chegou ao 4º lugar. Os turnos vêm dos relatórios de exemplo abaixo.</p>
       </div>
     </section>
 
@@ -98,7 +93,7 @@
     <section class="section" id="built">
       <div class="container">
         <p class="section-label pixel">O que eu criei</p>
-        <h2>Quatro partes que funcionam juntas</h2>
+        <h2>As quatro partes que criei</h2>
         <ul class="sx-built"><li><h3>O jogador</h3><p><strong>148.500</strong> partidas públicas para aprender. Depois melhorou jogando contra versões anteriores de si mesmo.</p></li><li><h3>O simulador</h3><p><strong>12.000/s</strong> partidas por segundo em um núcleo, em Rust. Coincide com o Pokémon Showdown em 132.000 partidas aleatórias.</p></li><li><h3>O analisador</h3><p><strong>1.283 de 1.283</strong> finais que ele declarou ganhos foram ganhos. Ele revisa partidas terminadas turno a turno.</p></li><li><h3>Os testes ao vivo</h3><p><strong>+87 Elo</strong> ao acrescentar a busca, num teste aleatorizado de 900 séries (intervalo de 95%: 38 a 138, com bots incluídos).</p></li></ul>
       </div>
     </section>
@@ -106,8 +101,8 @@
     <section class="section section-alt" id="hard">
       <div class="container">
         <p class="section-label pixel">Por que é um problema difícil</p>
-        <h2>No xadrez você vê tudo. Aqui, não.</h2>
-        <ul class="sx-hard"><li><h3>Os dois jogam ao mesmo tempo</h3><p>Você escolhe sem saber o que o outro está escolhendo, como em pedra, papel e tesoura.</p></li><li><h3>Informação oculta</h3><p>Você vê o time do oponente, mas não todos os números. Vai descobrindo durante o jogo, como no pôquer.</p></li><li><h3>Sorte</h3><p>Uma ótima decisão ainda pode perder, então o bot precisa julgar decisões, não resultados.</p></li></ul>
+        <h2>Por que isso é difícil para um computador</h2>
+        <ul class="sx-hard"><li><h3>Os dois jogam ao mesmo tempo</h3><p>Você escolhe antes de ver o que o outro escolheu, como em pedra, papel e tesoura.</p></li><li><h3>Informação oculta</h3><p>Você vê o time do oponente, mas não todos os números. Vai descobrindo durante o jogo, como no pôquer.</p></li><li><h3>Sorte</h3><p>Dá para acertar a decisão e mesmo assim perder, o que dificulta aprender com os resultados.</p></li></ul>
         <p class="sx-big">Cerca de 10<sup>139</sup> times possíveis. É mais do que os átomos do universo.</p>
       </div>
     </section>
@@ -144,7 +139,7 @@
           </a>
         </div>
         <details class="sx-details vgc-how" id="how">
-          <summary>Para os curiosos: como os números são feitos</summary>
+          <summary>Como os números são feitos</summary>
         <ul>
           <li><strong>O bot destes relatórios.</strong> O analisador e os relatórios de exemplo usam um RNADy-Bot
             anterior: uma política transformer treinada com R-NaD (o algoritmo do DeepNash) por self-play, partindo de
@@ -190,7 +185,7 @@
   </footer>
 
   <script src="/js/main.js" defer></script>
-  <script src="/vgc/battle.js" defer></script>
-  <script src="/vgc/showcase.js" defer></script>
+  <script src="/vgc/battle.js?v=2" defer></script>
+  <script src="/vgc/showcase.js?v=2" defer></script>
 </body>
 </html>

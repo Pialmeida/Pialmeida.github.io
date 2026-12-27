@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pedro Ivo Almeida — CFD &amp; AI Engineer</title>
-  <meta name="description" content="Pedro Ivo Almeida — PhD candidate at Florida Atlantic University studying wall-bounded turbulence with Direct Numerical Simulation and active flow control with deep reinforcement learning.">
-  <meta property="og:title" content="Pedro Ivo Almeida — CFD & AI Engineer">
+  <title>Pedro Ivo Almeida | CFD &amp; AI Engineer</title>
+  <meta name="description" content="Pedro Ivo Almeida is a PhD candidate at Florida Atlantic University studying wall-bounded turbulence with Direct Numerical Simulation and active flow control with deep reinforcement learning.">
+  <meta property="og:title" content="Pedro Ivo Almeida | CFD & AI Engineer">
   <meta property="og:description" content="Wall-bounded turbulence, direct numerical simulation, and deep reinforcement learning for active flow control.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#0b1220">
@@ -73,7 +73,7 @@
           CFD and AI engineer with 5+ years of experience studying wall-bounded turbulence with
           Direct Numerical Simulation and active flow control with deep reinforcement learning.
         </p>
-        <p class="hero-fun aside-note">I bring that same rigor and curiosity to my hobbies, too.</p>
+        <p class="hero-fun aside-note">I also build things for my hobbies, like a bot that plays competitive Pokémon.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#projects">View projects</a>
           <a class="btn btn-ghost" href="#contact">Get in touch</a>
@@ -96,21 +96,17 @@
     <!-- ABOUT -->
     <section class="section" id="about">
       <div class="container">
-        <p class="section-label pixel">01 · About</p>
+        <p class="section-label pixel">About</p>
         <div class="about-grid">
           <div class="about-text">
-            <h2>Physics meets data.</h2>
+            <h2>Hi, I'm Pedro.</h2>
             <p>
               I'm finishing a PhD in Ocean Engineering (Applied Mathematics) at Florida Atlantic University,
               where I study turbulence with direct numerical simulation and teach reinforcement-learning agents
-              to control fluid flow. Along the way I've shipped machine learning in industry, from an LLM-powered
-              text-to-SQL system to churn and claims classifiers scored every week.
+              to control fluid flow. I also spent six months at VSP Vision, where I built a text-to-SQL system with LLMs and two models that score churn and claims every week.
             </p>
             <p>
-              What ties it together is the part of engineering I enjoy most: taking a messy problem, finding the
-              right abstraction, and building the tool that answers it, whether that's a crash-tolerant downloader
-              for terabytes of DNS data, a C++ bridge between a CFD solver and an RL library, or a self-play
-              reinforcement-learning agent for a side project.
+              I like building tools. For my research I wrote a downloader that survives crashes while it pulls terabytes of DNS data, and the C++ code that connects a CFD solver to an RL library. The Pokémon bot started as a side project.
             </p>
             <p class="availability"><span class="dot" aria-hidden="true"></span>
               Open to full-time ML, data science, CFD, and thermal engineering roles starting spring 2027.</p>
@@ -149,7 +145,7 @@
     <!-- EXPERIENCE -->
     <section class="section section-alt" id="experience">
       <div class="container">
-        <p class="section-label pixel">02 · Experience</p>
+        <p class="section-label pixel">Experience</p>
         <h2>Where I've worked</h2>
         <ol class="timeline">
           <li class="job">
@@ -158,7 +154,7 @@
               <p class="meta">Feb 2026 – Aug 2026 · Remote</p>
             </div>
             <ul>
-              <li>Built an LLM-powered text-to-SQL system with Snowflake Semantic Views and Cortex Agents, cutting estimated ad-hoc SQL turnaround from days to minutes. Validated it with ~30 test users and 500+ questions; the frame sales team used the pilot to diagnose sales changes.</li>
+              <li>Built an LLM-powered text-to-SQL system with Snowflake Semantic Views and Cortex Agents. Estimated turnaround for one-off SQL requests went from days to minutes. About 30 people tested it with 500+ questions, and the frame sales team used the pilot to find out why sales had changed.</li>
               <li>Lead developer on two XGBoost classifiers, scored weekly and retrained monthly: next out-of-network claim (ROC-AUC 0.83) and voluntary member churn (ROC-AUC 0.79).</li>
               <li>Designed the deployment steps of a Snowflake-native CI/CD pipeline, now planned as the team standard for future models.</li>
             </ul>
@@ -182,7 +178,7 @@
               <p class="meta">Aug 2020 – May 2021 · São José dos Campos, Brazil</p>
             </div>
             <ul>
-              <li>Built a Python/Qt5 inventory system with dashboards, saving an estimated $20,000 per year on spare parts and repeat purchases.</li>
+              <li>Built a Python/Qt5 inventory system with dashboards. It saved an estimated $20,000 per year on spare parts and repeat purchases.</li>
               <li>Prototyped employee identification on a Raspberry Pi 4 and live-video car counting with a MobileNet detector.</li>
             </ul>
             <ul class="tags"><li>Python</li><li>Computer vision</li><li>Embedded</li></ul>
@@ -214,7 +210,7 @@
     <!-- PROJECTS -->
     <section class="section" id="projects">
       <div class="container">
-        <p class="section-label pixel">03 · Projects</p>
+        <p class="section-label pixel">Projects</p>
         <h2>Selected work</h2>
         <div class="projects">
           <article class="project featured" data-project="vgc-selfplay">
@@ -223,7 +219,7 @@
               <p class="project-kicker pixel">Personal · 2026–present</p>
               <h3>Self-play RL for competitive Pokémon</h3>
               <ul class="project-summary">
-                <li>#4 on Pokémon Showdown's official Reg M-D ladder (peak 1669 Elo, Dec 19, 2026), rated above every human player, with only three other bots ahead</li>
+                <li>#4 on Pokémon Showdown's Reg M-D ladder on Dec 19, 2026 (peak 1669 Elo). The three accounts ahead of it were also bots</li>
                 <li>Transformer policy trained on about 148,500 public replays, then by PPO self-play against a league of its past versions</li>
                 <li>Play-out search added 87 Elo (95% interval 38 to 138) in a live A/B test of 900 sets, bot opponents included</li>
               </ul>
@@ -231,10 +227,9 @@
                 The ladder bot is a 4.5M-parameter Transformer policy, trained by behavior cloning on public replays
                 and then by PPO self-play in a Rust simulator that matches Pokémon Showdown on 132,000 random games.
                 Each turn it plays its best candidate moves out to the end of the game many times before choosing.
-                An earlier version, trained with R-NaD (the algorithm behind DeepMind's DeepNash), powers the replay
-                analyzer. The project is backed by 4,700+ automated tests.
+                The replay analyzer runs an earlier version, trained with R-NaD (the algorithm behind DeepMind's DeepNash). The project has 4,700+ automated tests.
               </p>
-              <p><a class="project-link" href="/vgc/">See the replay analyzer: the bot explains its moves →</a></p>
+              <p><a class="project-link" href="/vgc/">Play a turn against it →</a></p>
               <ul class="tags"><li>PyTorch</li><li>Game theory</li><li>HPC</li></ul>
               <button class="project-open" type="button">View details →</button>
             </div>
@@ -256,7 +251,7 @@
                 sensors learned to drive 4 rotating actuators and <strong>reduced cylinder drag by 70%</strong>, and the
                 surface-pressure analysis identified the mechanism behind the separation control.
               </p>
-              <p class="aside-note">The simulation at the top of this page is a tiny, browser-sized cousin of this setup, with a heated plate added: lattice-Boltzmann flow plus a thermal lattice for temperature, reporting a live wall Nusselt number.</p>
+              <p class="aside-note">The simulation at the top of this page is a much smaller version of this flow. It uses the lattice-Boltzmann method and adds a heated plate; the number shown is the plate's Nusselt number.</p>
               <ul class="tags"><li>C++</li><li>OpenFOAM</li><li>Deep RL</li><li>MPI</li></ul>
               <button class="project-open" type="button">View details →</button>
             </div>
@@ -274,7 +269,7 @@
               </ul>
               <p>
                 Ran DNS of turbulent channel flow with OpenFOAM and pipe flow with Nek5000, and characterized the shape,
-                orientation, and dynamics of 50,000+ pressure extrema per case, uncovering morphology and alignment patterns tied to
+                orientation, and dynamics of 50,000+ pressure extrema per case. Their shape and alignment follow patterns tied to
                 near-wall turbulence structure (manuscript in preparation).
               </p>
               <ul class="tags"><li>OpenFOAM</li><li>Nek5000</li><li>Python</li><li>MATLAB</li><li>DNS</li></ul>
@@ -294,8 +289,7 @@
               </ul>
               <p>
                 Segmented eyewear lens boundaries with Meta's Segment Anything Model, encoded the boundary points
-                as complex numbers, and decomposed them via eigenpolygon (Fourier) analysis sorted by frequency
-                magnitude &mdash; a compact numerical descriptor for frame style. Combined with CV-derived frame
+                as complex numbers, and decomposed them via eigenpolygon (Fourier) analysis sorted by frequency magnitude. The result is a short list of numbers that describes the frame's shape. Combined with CV-derived frame
                 color (k-means matched to a perceptually-uniform palette), lens thickness, and lens type, it drove
                 a prototype cold-start sales forecast that <strong>improved WMAPE by 2% at the SKU level and
                 8%/12% when aggregated by color and brand</strong>.
@@ -318,13 +312,9 @@
                 <li>Went from 2 of 6 to 4 of 4 working lineups in game; rediscovered a known pro lineup within 0.02°</li>
               </ul>
               <p>
-                Smoke-grenade lineups in Counter-Strike 2 are memorized recipes: stand here, aim there, throw. I built a
-                pipeline that finds them: an exact physics simulator on the map's collision mesh, a sightline-based
-                definition of success, a headless GPU renderer of the player's view, corner detection and template
-                matching to find aim points that are unique, and Monte Carlo checks against human error. I also
-                compared the results against the 18 smokes pros throw most often, using 27 match recordings.
+                A smoke lineup in Counter-Strike 2 is a throw you memorize: where to stand and what to aim at. I built a pipeline that finds them. It simulates throws on the map's collision mesh and renders what the player would see, then uses corner detection and template matching to pick aim points a person can find again. Each candidate is thrown 150 more times with human error added. I also compared the results with the 18 smokes pros throw most, using 27 match recordings.
               </p>
-              <p><a class="project-link" href="/smokes/">See how it works, with a live demo →</a></p>
+              <p><a class="project-link" href="/smokes/">Try the throws →</a></p>
               <ul class="tags"><li>Python</li><li>Physics simulation</li><li>Computer vision</li><li>Monte Carlo</li></ul>
               <button class="project-open" type="button">View details →</button>
             </div>
@@ -374,7 +364,7 @@
     <!-- RESEARCH -->
     <section class="section section-alt" id="research">
       <div class="container">
-        <p class="section-label pixel">04 · Research</p>
+        <p class="section-label pixel">Research</p>
         <h2>Publications &amp; talks</h2>
         <div class="research-grid">
           <div>
@@ -406,13 +396,13 @@
     <!-- BEYOND WORK -->
     <section class="section" id="beyond">
       <div class="container">
-        <p class="section-label pixel">05 · Beyond work</p>
+        <p class="section-label pixel">Beyond work</p>
         <h2>Outside of work</h2>
         <div class="hobbies">
           <article class="hobby">
             <div class="hobby-icon" data-pixel="mountain" aria-hidden="true"></div>
             <h3>Rock climbing</h3>
-            <p>Bouldering. Short climbs, a lot of falling, and trying again.</p>
+            <p>Mostly bouldering. I fall a lot.</p>
           </article>
           <article class="hobby">
             <div class="hobby-icon" data-pixel="ball" aria-hidden="true"></div>
@@ -443,11 +433,10 @@
       <div class="container contact-inner">
         <img class="pip" src="assets/pip.gif" alt="" width="160" height="160" loading="lazy">
         <div>
-          <p class="section-label pixel">06 · Contact</p>
-          <h2>Let's talk.</h2>
+          <p class="section-label pixel">Contact</p>
+          <h2>Get in touch</h2>
           <p class="contact-lede">
-            Hiring for ML, data science, CFD, or thermal roles, or just want to talk turbulence, RL, or games?
-            My inbox is open.
+            Email me about ML, data science, CFD or thermal roles, or if you just want to talk about turbulence or games.
           </p>
           <div class="contact-links">
             <a class="btn btn-primary" href="mailto:almeida.pedro.ivo@gmail.com">almeida.pedro.ivo@gmail.com</a>
@@ -512,7 +501,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>© <span id="year">2026</span> Pedro Ivo Almeida · Hand-built with HTML, CSS &amp; a small lattice-Boltzmann solver.</p>
+      <p>© <span id="year">2026</span> Pedro Ivo Almeida</p>
       <a href="#top" class="pixel back-top">↑ Top</a>
     </div>
   </footer>

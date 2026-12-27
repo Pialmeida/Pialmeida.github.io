@@ -101,24 +101,26 @@ for (const url of LANDING) {
 }
 
 for (const url of LANDING) {
-  test(`landing ${url}: the battle replay matches its report turn by turn`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
+  test(`landing ${url}: each turn's battle replay shows what its report says happened`, async ({ page }) => {
     await page.goto(url);
     const seen = [];
-    for (let n = 1; n <= 8; n++) {
-      await page.locator('.bt-jumps button').nth(n - 1).click();
-      seen.push({ n, win: await page.locator('.bt-bar i').evaluate(e => parseInt(e.style.width, 10)), mons: await page.locator('.bt-tag:not(.out)').evaluateAll(els => els.map(e => [e.querySelector('b').textContent.replace('Mega ', ''), e.querySelector('span').textContent])) });
-      if (n === 5) await noSeriousAxe(page);
+    for (let i = 0; i < 3; i++) {
+      await page.locator('.dm-tabs button').nth(i).click();
+      const read = () => page.locator('.bt-tag').evaluateAll(els => els.map(e => [e.querySelector('b').textContent, e.querySelector('.bt-tag span').textContent]));
+      const before = await read();
+      await page.locator('.dm-opt').first().click();
+      if (i === 1) await noSeriousAxe(page);
+      await expect(page.locator('.dm-again')).toBeVisible({ timeout: 15000 });
+      expect(await page.locator('.bt-mon img').evaluateAll(els => els.every(e => e.complete && e.naturalWidth === 96))).toBe(true);
+      seen.push({ href: await page.locator('.dm-why a').getAttribute('href'), before, after: await read() });
+      await noHorizontalScroll(page);
     }
-    expect(await page.locator('.bt-mon img').evaluateAll(els => els.every(e => e.complete && e.naturalWidth === 96))).toBe(true);
-    await page.locator('.bt-play').click();
-    await expect(page.locator('.bt-log')).toContainText(/wins the game|vence a partida/, { timeout: 15000 });
-    await page.goto('/vgc/reports/ladder_proven_win.html');
-    const titles = await page.locator('title').evaluateAll(els => els.map(e => e.textContent));
-    for (const { n, win, mons } of seen) {
-      // Game 1 comes first; its second chart is the bot's side.
-      expect(titles.filter(t => t.startsWith(`start of turn ${n}: estimated win chance`))[1]).toContain(`chance ${win}%`);
-      for (const [name, hp] of mons) expect(titles.find(t => t === `${name}, end of turn ${n - 1}: ${hp}`), `${name} ${hp} before turn ${n}`).toBeTruthy();
+    for (const { href, before, after } of seen) {
+      const [, src, game, turn] = href.match(/(.*)#g(\d)t(\d+)/);
+      await page.goto(src);
+      const titles = await page.locator('title').evaluateAll(els => els.map(e => e.textContent));
+      const hpAt = (rows, n) => { for (const [name, hp] of rows) expect(titles.filter(t => t === `${name}, end of turn ${n}: ${hp}`).length, `${src} game ${game}: ${name} ${hp} after turn ${n}`).toBeGreaterThan(0); };
+      hpAt(before, turn - 1); hpAt(after, +turn);
     }
   });
   test(`landing ${url}: the hidden-stats demo shows the ranges its report shows`, async ({ page }) => {

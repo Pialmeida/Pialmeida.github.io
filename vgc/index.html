@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RNADy-Bot: an AI that plays competitive Pokémon — Pedro Ivo Almeida</title>
+  <title>RNADy-Bot: an AI that plays competitive Pokémon | Pedro Ivo Almeida</title>
   <meta name="description" content="RNADy-Bot, an AI that reached #4 on Pokémon Showdown's Regulation M-D ladder. Play a real turn, see how it picks a move, and read full game reports.">
   <link rel="alternate" hreflang="en" href="https://pialmeida.github.io/vgc/">
   <link rel="alternate" hreflang="pt-BR" href="https://pialmeida.github.io/pt/vgc/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/vgc/vgc.css">
-  <link rel="stylesheet" href="/vgc/showcase.css">
+  <link rel="stylesheet" href="/vgc/showcase.css?v=2">
   <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
@@ -43,17 +43,12 @@
         <p class="sx-lede">It's called RNADy-Bot. I built the player, the simulator it trains in, and the tool that explains its moves.</p>
         <div class="sx-actions"><a class="btn sx-btn" href="#try">Play a turn yourself</a><a class="btn sx-btn-ghost" href="#works">See how it works</a></div>
         </div>
-        <figure class="sx-battle">
-          <h2 class="vh">A real game, replayed</h2>
-          <div id="battle"><noscript><p>The battle replay needs JavaScript.</p></noscript></div>
-          <figcaption>A real ladder game from November 30, played by an earlier version of the bot. Win chances were estimated afterwards by my replay analyzer. <a href="/vgc/reports/ladder_proven_win.html">Full report</a></figcaption>
-        </figure></div>
-        <ul class="sx-stats"><li><strong>#4</strong><span>on Pokémon Showdown's ladder, above every human player at the time</span></li><li><strong>1669</strong><span>peak rating, December 19, 2026</span></li><li><strong>6,000+</strong><span>rated best-of-three sets on this ladder</span></li></ul>
-        <figure class="sx-climb wide">
+        <figure class="sx-climb">
           <h2>Two weeks from a fresh 1000 rating to the peak</h2>
           <div id="climb"><noscript><p>The rating chart needs JavaScript.</p></noscript></div>
           <figcaption>Line: middle rating of each day. Shaded: that day's lowest to highest. Regulation M-D ladder, US Eastern dates. The three accounts ahead of it on December 19 were also bots. <a href="/vgc/ladder/">Full history and A/B tests</a></figcaption>
-        </figure>
+        </figure></div>
+        <ul class="sx-stats"><li><strong>#4</strong><span>on Pokémon Showdown's ladder, above every human player at the time</span></li><li><strong>1669</strong><span>peak rating, December 19, 2026</span></li><li><strong>6,000+</strong><span>rated best-of-three sets on this ladder</span></li></ul>
       </div>
     </section>
 
@@ -61,9 +56,9 @@
       <div class="container">
         <p class="section-label pixel">Your move</p>
         <h2>Would you have picked the same move?</h2>
-        <p class="sx-sub">These are real turns from public ladder games. Pick what you'd do with your two Pokémon, then see what the bot thinks.</p>
+        <p class="sx-sub">These are real turns from public ladder games. Pick what you'd do with your two Pokémon, then see what the bot thinks and watch how the turn really went.</p>
         <div id="demo" class="sx-demo"><noscript><p>This demo needs JavaScript. The <a href="#samples">sample reports</a> show the same turns.</p></noscript></div>
-        <p class="sx-note">Win chances are estimates from my replay analyzer, which runs an earlier version of the bot, not the one that reached #4. The turns come from the sample reports below.</p>
+        <p class="sx-note">Win chances are estimates from my replay analyzer, which runs an earlier version of the bot than the one that reached #4. The turns come from the sample reports below.</p>
       </div>
     </section>
 
@@ -98,7 +93,7 @@
     <section class="section" id="built">
       <div class="container">
         <p class="section-label pixel">What I built</p>
-        <h2>Four pieces that work together</h2>
+        <h2>The four parts I built</h2>
         <ul class="sx-built"><li><h3>The player</h3><p><strong>148,500</strong> public games to learn from. Then it got better by playing against past versions of itself.</p></li><li><h3>The simulator</h3><p><strong>12,000/s</strong> games per second on one core, in Rust. It matches Pokémon Showdown on 132,000 random games.</p></li><li><h3>The analyzer</h3><p><strong>1,283 of 1,283</strong> endgames it called won were won. It reviews finished games turn by turn.</p></li><li><h3>The live tests</h3><p><strong>+87 Elo</strong> from adding the play-out search, in a randomized test of 900 sets (95% interval 38 to 138, bots included).</p></li></ul>
       </div>
     </section>
@@ -106,8 +101,8 @@
     <section class="section section-alt" id="hard">
       <div class="container">
         <p class="section-label pixel">Why it's a hard problem</p>
-        <h2>Chess lets you see everything. This doesn't.</h2>
-        <ul class="sx-hard"><li><h3>Both move at once</h3><p>You choose without knowing what the other player is choosing, like rock-paper-scissors.</p></li><li><h3>Hidden information</h3><p>You see their team, but not all of its numbers. You work them out as you play, like in poker.</p></li><li><h3>Luck</h3><p>A great decision can still lose, so the bot has to judge decisions, not results.</p></li></ul>
+        <h2>Why this is hard for a computer</h2>
+        <ul class="sx-hard"><li><h3>Both move at once</h3><p>You choose before you see what the other player chose, like in rock-paper-scissors.</p></li><li><h3>Hidden information</h3><p>You see their team, but not all of its numbers. You work them out as you play, like in poker.</p></li><li><h3>Luck</h3><p>You can make the right call and still lose the game, which makes it hard to learn from results.</p></li></ul>
         <p class="sx-big">About 10<sup>139</sup> possible teams. That's more than the atoms in the universe.</p>
       </div>
     </section>
@@ -144,7 +139,7 @@
           </a>
         </div>
         <details class="sx-details vgc-how" id="how">
-          <summary>For the curious: how the numbers are made</summary>
+          <summary>How the numbers are made</summary>
         <ul>
           <li><strong>The bot in these reports.</strong> The analyzer and the sample reports use an earlier RNADy-Bot: a
             transformer policy trained with R-NaD (DeepNash's algorithm) by self-play, starting from behaviour cloning
@@ -184,7 +179,7 @@
   </footer>
 
   <script src="/js/main.js" defer></script>
-  <script src="/vgc/battle.js" defer></script>
-  <script src="/vgc/showcase.js" defer></script>
+  <script src="/vgc/battle.js?v=2" defer></script>
+  <script src="/vgc/showcase.js?v=2" defer></script>
 </body>
 </html>

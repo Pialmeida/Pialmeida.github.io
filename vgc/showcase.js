@@ -62,28 +62,36 @@
     { src: 'ladder_proven_win', at: [1, 4],
       us: [['Golisopod', 100], ['Archaludon', 100]], them: [['Sylveon', 100], ['Arcanine-Hisui', 100]],
       ctx: ['Rain is up. They have Tailwind, so their Pokémon are faster for a few turns.', 'Está chovendo. Eles têm Tailwind, então os Pokémon deles ficam mais rápidos por alguns turnos.'],
-      opts: [[['Iron Head', 'Sylveon'], ['Protect'], 43], [['Protect'], ['Protect'], 82], [['Protect'], ['Aura Sphere', 'Arcanine-Hisui'], 43]], best: 1, played: 1,
-      why: [['Sometimes the best move is to wait.', 'The bot expects a big hit from Arcanine. If both protect, that hit is wasted and a turn of their Tailwind runs out.'],
-        ['Às vezes a melhor jogada é esperar.', 'O bot espera um ataque forte do Arcanine. Se os dois se protegem, o ataque é desperdiçado e o Tailwind deles perde um turno.']] },
+      opts: [[['Iron Head', 'Sylveon'], ['Protect'], 43], [['Protect'], ['Protect'], 82], [['Protect'], ['Aura Sphere', 'Arcanine-Hisui'], 43]], best: 1, played: 1, sprites: ['sylveon', 'arcanine-hisui', 'golisopod-mega', 'archaludon'],
+      turn: [{ use: [0, 'Protect'] }, { use: [3, 'Protect'] }, { use: [2, 'Protect'] }, { use: [1, 'Flare Blitz', 'fire', [[2, 100]], 'block'] }, { say: ['The hit was wasted, and their Tailwind ran out.', 'O golpe foi desperdiçado, e o Tailwind deles acabou.'] }],
+      why: [['The bot waits a turn.', 'It expects a big hit from Arcanine. If both protect, that hit is wasted and a turn of their Tailwind runs out.'],
+        ['O bot espera um turno.', 'Ele prevê um ataque forte do Arcanine. Se os dois se protegem, o ataque é desperdiçado e o Tailwind deles perde um turno.']] },
     { src: 'ladder_close_set', at: [2, 9],
       us: [['Golisopod', 100], ['Dragapult', 1]], them: [['Primarina', 95, ['boosted Sp. Atk and Sp. Def', 'Sp. Atk e Sp. Def aumentados']]],
       ctx: ['It\'s down to the last Pokémon. Dragapult is barely alive.', 'São os últimos Pokémon. O Dragapult está quase caindo.'],
-      opts: [[['Iron Head', 'Primarina'], ['Dragon Darts', 'Primarina'], 42], [['Iron Head', 'Primarina'], ['Curse', 'Primarina'], 88]], best: 1, played: 0,
-      why: [['Dragapult is going down anyway, so make it count.', 'Curse uses up the last of Dragapult\'s health, but it drains Primarina every turn from then on.'],
-        ['O Dragapult vai cair de qualquer jeito, então vale aproveitar.', 'Curse gasta o resto da vida do Dragapult, mas passa a drenar o Primarina a cada turno.']] },
+      opts: [[['Iron Head', 'Primarina'], ['Dragon Darts', 'Primarina'], 42], [['Iron Head', 'Primarina'], ['Curse', 'Primarina'], 88]], best: 1, played: 0, sprites: ['primarina', null, 'golisopod-mega', 'dragapult'],
+      turn: [{ use: [3, 'Dragon Darts', 'dragon', [[0, 95]], 'none'] }, { use: [0, 'Hyper Voice', 'water', [[2, 22], [3, 0]]] }, { ko: 3 }, { use: [2, 'Iron Head', 'steel', [[0, 11]]] }, { heal: [0, 17] }, { say: ['Dragapult went down without doing any damage.', 'O Dragapult caiu sem causar dano.'] }],
+      why: [['Dragapult will faint this turn either way.', 'Curse uses up the last of Dragapult\'s health, but it drains Primarina every turn from then on.'],
+        ['O Dragapult vai cair neste turno de qualquer jeito.', 'Curse gasta o resto da vida do Dragapult, mas passa a drenar o Primarina a cada turno.']] },
     { src: 'ladder_close_set', at: [2, 4],
       us: [['Primarina', 91, ['boosted Sp. Atk and Sp. Def', 'Sp. Atk e Sp. Def aumentados']], ['Gholdengo', 22, ['boosted Sp. Atk', 'Sp. Atk aumentado']]], them: [['Politoed', 100], ['Dragapult', 1]],
       ctx: ['Rain is up. Primarina is already powered up.', 'Está chovendo. O Primarina já está fortalecido.'],
-      opts: [[['Calm Mind'], ['Protect'], 58], [['Moonblast', 'Politoed'], ['Protect'], 79], [['Hyper Voice', ['both opponents', 'os dois oponentes']], ['Protect'], 71]], best: 1, played: 0, soft: true,
-      why: [['Time to attack, not to power up again.', 'The player used Calm Mind to get even stronger. The bot would rather attack now.'],
-        ['Hora de atacar, não de se fortalecer de novo.', 'O jogador usou Calm Mind para ficar ainda mais forte. O bot prefere atacar agora.']] },
+      opts: [[['Calm Mind'], ['Protect'], 58], [['Moonblast', 'Politoed'], ['Protect'], 79], [['Hyper Voice', ['both opponents', 'os dois oponentes']], ['Protect'], 71]], best: 1, played: 0, soft: true, sprites: ['politoed', 'dragapult', 'primarina', 'gholdengo'],
+      turn: [{ use: [3, 'Protect'] }, { use: [0, 'Muddy Water', 'water', [[2, 83], [3, 22]]] }, { use: [1, 'Dragon Darts', 'dragon', [[2, 83]], 'none'] }, { use: [2, 'Calm Mind', '', [], 'up'] }, { heal: [2, 89] }, { say: ['Primarina got stronger, but Politoed took no damage.', 'O Primarina ficou mais forte, mas o Politoed não levou dano.'] }],
+      why: [['The bot attacks here.', 'The player used Calm Mind to get even stronger. Primarina is already strong enough, so the bot goes for damage.'],
+        ['Aqui o bot ataca.', 'O jogador usou Calm Mind para ficar ainda mais forte. O Primarina já está forte o bastante, então o bot busca causar dano.']] },
   ];
   const demo = document.getElementById('demo');
   const tr = v => (Array.isArray(v) ? v[L] : v);
   const act = (name, a) => h('span', {}, `${name}: `, h('b', {}, a[0]), a[1] ? (PT ? ' em ' : ' on ') + tr(a[1]) : '', h('br'));
-  const mon = (m, side) => h('div', { class: `dm-mon ${side}` }, h('strong', {}, m[0]), h('div', { class: 'dm-hp', 'aria-hidden': 'true' }, h('i', { style: `width:${m[1]}%` })), h('small', {}, `${m[1]}% HP`), m[2] ? h('small', {}, tr(m[2])) : null);
   function show(i, focus) {
-    const t = TURNS[i];
+    const t = TURNS[i], team = [t.them[0], t.them[1], ...t.us];
+    const ready = PT ? 'Escolha uma jogada para ver o turno.' : 'Pick a move to see the turn play out.';
+    const scene = window.VgcBattle(team.map((m, k) => m && [m[0], m[1], t.sprites[k]]), t.turn.map(e => (e.say ? { say: tr(e.say) } : e)));
+    const again = h('button', { type: 'button', class: 'dm-again', on: () => run() }, PT ? 'Ver de novo' : 'Watch again');
+    const run = () => { again.style.visibility = 'hidden'; scene.play(() => { again.style.visibility = 'visible'; }); };
+    again.style.visibility = 'hidden'; scene.reset(ready);
+    const boosts = team.filter(m => m && m[2]).map(m => `${m[0]}: ${tr(m[2])}.`).join(' ');
     const tabs = h('div', { class: 'dm-tabs', role: 'group', 'aria-label': PT ? 'Escolha um turno' : 'Choose a turn' }, ...TURNS.map((_, j) => h('button', { type: 'button', 'aria-pressed': String(j === i), 'aria-label': PT ? `Turno ${j + 1}` : `Turn ${j + 1}`, on: () => show(j, true) }, String(j + 1))));
     const title = h('h3', { tabindex: '-1' }, PT ? 'O que você faria?' : 'What would you do?'), why = h('div', { class: 'dm-why', 'aria-live': 'polite' });
     const opts = t.opts.map((o, k) => h('button', { type: 'button', class: 'dm-opt', on: () => pick(k) }, h('span', {}, act(t.us[0][0], o[0]), act(t.us[1][0], o[1]))));
@@ -95,14 +103,15 @@
         requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = pc + '%'; }));
       });
       title.textContent = k === t.best ? (PT ? 'Você e o bot concordam' : 'You and the bot agree') : (PT ? 'O bot faria diferente' : 'The bot would do something else');
-      const soft = t.soft ? (PT ? ' Aqui a estimativa pode variar uns 16 pontos se a busca rodar de novo, então é uma dica, não um veredito.' : ' Estimates this early can move by about 16 points if the search runs again, so it\'s a hint, not a verdict.') : '';
+      const soft = t.soft ? (PT ? '  Aqui a estimativa pode variar uns 16 pontos se a busca rodar de novo.' : '  Estimates this early can move by about 16 points if the search runs again.') : '';
       const link = h('a', { href: `/vgc/reports/${t.src}.html#g${t.at[0]}t${t.at[1]}` }, PT ? 'Ver este turno no relatório' : 'See this turn in the report');
       why.replaceChildren(h('strong', {}, t.why[L][0]), h('p', {}, t.why[L][1] + soft + ' ', link, '.'),
         h('button', { type: 'button', class: 'dm-next', on: () => show((i + 1) % TURNS.length, true) }, i + 1 < TURNS.length ? (PT ? 'Próximo turno' : 'Next turn') : (PT ? 'Jogar de novo' : 'Play again')));
-      title.focus({ preventScroll: true });
+      title.focus({ preventScroll: true }); run();
+      if (matchMedia('(max-width: 820px)').matches) scene.root.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
     }
     demo.replaceChildren(h('div', { class: 'dm-top' }, h('span', {}, PT ? 'Percentual = chance estimada de vitória' : 'Percent = estimated chance of winning'), tabs),
-      h('div', { class: 'dm-body' }, h('div', { class: 'dm-field' }, h('p', { class: 'dm-side' }, PT ? 'Oponente' : 'Opponent'), h('div', { class: 'dm-mons' }, ...t.them.map(m => mon(m, 't'))), h('p', { class: 'dm-side' }, PT ? 'Você' : 'You'), h('div', { class: 'dm-mons' }, ...t.us.map(m => mon(m, 'u'))), h('p', { class: 'dm-ctx' }, tr(t.ctx))),
+      h('div', { class: 'dm-body' }, h('div', { class: 'dm-field' }, scene.root, h('div', { class: 'dm-info' }, h('p', { class: 'dm-ctx' }, `${tr(t.ctx)} ${boosts}`.trim()), again)),
         h('div', { class: 'dm-play' }, title, h('div', { class: 'dm-opts' }, ...opts), why)));
     if (focus) title.focus({ preventScroll: true });
   }
