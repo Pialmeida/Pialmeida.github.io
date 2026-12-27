@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RNADy-Bot: an AI that plays competitive Pokémon — Pedro Ivo Almeida</title>
-  <meta name="description" content="A post-game analyzer for Pokémon VGC best-of-three sets: what RNADy-Bot, a self-play bot, would have played each turn, with calibrated win estimates.">
+  <meta name="description" content="RNADy-Bot, an AI that reached #4 on Pokémon Showdown's Regulation M-D ladder. Play a real turn, see how it picks a move, and read full game reports.">
   <link rel="alternate" hreflang="en" href="https://pialmeida.github.io/vgc/">
   <link rel="alternate" hreflang="pt-BR" href="https://pialmeida.github.io/pt/vgc/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/vgc/vgc.css">
+  <link rel="stylesheet" href="/vgc/showcase.css">
   <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
@@ -24,7 +25,7 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="/#projects">Projects</a></li>
         <li><a href="#samples">Samples</a></li>
-        <li><a href="#how">How it works</a></li>
+        <li><a href="#works">How it works</a></li>
         <li><button class="lang-toggle pixel" type="button" aria-label="Switch to Portuguese" onclick="try{localStorage.setItem('site-lang','pt')}catch(e){}location.href='/pt/vgc/'">PT</button></li>
         <li><button class="theme-toggle" type="button" aria-label="Toggle dark mode">
           <svg viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h2v1H3zM1 1h2v1H1zM5 1h2v1H5zM0 3h1v2H0zM7 3h1v2H7zM1 6h2v1H1zM5 6h2v1H5zM3 7h2v1H3zM3 2h2v1H3zM2 3h4v2H2zM3 5h2v1H3z"/></svg>
@@ -34,154 +35,100 @@
   </header>
 
   <main id="main">
-    <section class="section vgc-intro">
+    <section class="sx-hero">
       <div class="container">
-        <p class="vgc-back"><a class="btn btn-ghost" href="/#projects">← Back to projects</a></p>
-        <p class="section-label pixel">Project · AI for competitive Pokémon</p>
-        <h1>An AI that plays competitive Pokémon, and explains its moves</h1>
-        <p class="vgc-lede">
-          I built RNADy-Bot, an AI that plays Pokémon doubles, the format of the official world championships. I also built a
-          tool that replays finished games turn by turn and shows what RNADy-Bot would have done, with its estimated
-          chance of winning.
-        </p>
-        <p class="vgc-lede"><strong>How good is it against real people?</strong> On Pok&eacute;mon Showdown's official
-          Regulation M-D ladder it reached <strong>#4 overall</strong> (peak 1669 Elo on December 19, 2026), rated above every
-          human player on the leaderboard at that moment, with only three other bots ahead of it. On the earlier
-          Regulation M-C ladder it peaked at 1581 Elo, within a point of the top-100 cutoff. It plays entirely on its own.</p>
-
-        <h2>Why this is harder than chess</h2>
-        <p class="vgc-lede">In chess both players see everything and take turns. None of that holds here.</p>
-        <ul class="vgc-hard">
-          <li>
-            <h3>Both players move at the same time</h3>
-            <p class="vgc-hard-stat pixel">Blind</p>
-            <p>It's like rock-paper-scissors: there's often no single best move, so RNADy-Bot has to be hard to
-              predict.</p>
-          </li>
-          <li>
-            <h3>Two Pokémon per side</h3>
-            <p class="vgc-hard-stat pixel">2v2</p>
-            <p>Every turn is two decisions that have to work together, against two of the opponent's.</p>
-          </li>
-          <li>
-            <h3>Some information is hidden</h3>
-            <p class="vgc-hard-stat pixel">?</p>
-            <p>You see the opponent's team but not all of its numbers. You have to infer them from what happens, as
-              in poker.</p>
-          </li>
-          <li>
-            <h3>Luck is built in</h3>
-            <p class="vgc-hard-stat pixel">Dice</p>
-            <p>Damage, accuracy and critical hits are random. A good decision can still lose, so RNADy-Bot has to judge
-              decisions, not results.</p>
-          </li>
-          <li>
-            <h3>Matches are best of three</h3>
-            <p class="vgc-hard-stat pixel">Bo3</p>
-            <p>The opponent learns from game one, and so must you.</p>
-          </li>
-          <li>
-            <h3>Too big to solve by brute force</h3>
-            <p class="vgc-hard-stat pixel">10<sup>139</sup></p>
-            <p>There are about 10<sup>139</sup> possible teams, far more than the number of atoms in the universe.
-              RNADy-Bot has to generalize.</p>
-          </li>
-        </ul>
-
-        <h2>How I built it</h2>
-        <ul class="vgc-approach">
-          <li>It first learned by <strong>copying human players' games</strong> from public ladder replays.</li>
-          <li>Then it improved by <strong>playing against itself</strong> in its own fast simulator, against a league
-            of its earlier versions.</li>
-          <li>Before each move it <strong>plays each candidate move out to the end of the game</strong> many times,
-            with opponents modelled partly on human play.</li>
-          <li>Its replay analyzer adds an <strong>exact endgame solver</strong> that only claims a win it has proven.</li>
-          <li>It was <strong>taught the rules of the game, never which moves are good</strong>.</li>
-        </ul>
-
-        <h2>Results so far</h2>
-        <ul class="vgc-hard">
-          <li>
-            <h3>#4 on the official ladder</h3>
-            <p class="vgc-hard-stat pixel">#4</p>
-            <p>Against rated human players on Pok&eacute;mon Showdown's official Champions Regulation M-D ladder
-              (best-of-three, as RNADy-Bot), it reached <strong>#4 overall with a peak of 1669 Elo on December 19, 2026</strong>: rated above
-              every human player on the leaderboard, with only three other bots ahead. It plays
-              entirely on its own: team preview, every move, and the timer.</p>
-          </li>
-          <li>
-            <h3>Peak on Regulation M-C</h3>
-            <p class="vgc-hard-stat pixel">1581</p>
-            <p>On the previous Regulation M-C ladder it peaked at <strong>1581 Elo</strong> (November 30, 2026), within a
-              point of the top-100 cutoff, and ranked <strong>#201 worldwide</strong> on November 19, on a ladder that saw
-              169,838 rated games in November 2026 alone. More than 4,800 rated best-of-three sets so far.</p>
-          </li>
-          <li>
-            <h3>Self-play at scale</h3>
-            <p class="vgc-hard-stat pixel">8,500/s</p>
-            <p>Its own battle simulator, written in Rust, matches Pok&eacute;mon Showdown on 132,000 random games and runs
-              about 12,000 games per second per core. The batched self-play environment on top of it plays about
-              <strong>8,500 best-of-three sets per second</strong> on 32 threads (the simulator alone, with no neural
-              network in the loop).</p>
-          </li>
-          <li>
-            <h3>An exact endgame engine</h3>
-            <p class="vgc-hard-stat pixel">100%</p>
-            <p>In the replay analyzer's endgames a Rust solver calculates exactly and claims a win only when it has
-              proven it against any opponent play (the ladder bot's own search plays games out instead). In 3,072 test sets with real teams, it <strong>won all 1,283 games it proved</strong>.</p>
-          </li>
-        </ul>
-
-        <p class="vgc-lede vgc-next">The full history, with a rating chart and the A/B tests that decide which version plays, is on the
-          <a href="/vgc/ladder/">ladder history page</a>.</p>
-        <p class="vgc-lede vgc-next">The <a href="#samples">sample reports</a> below show the analyzer on a real
-          ladder set and on bot-vs-bot games.</p>
+        <div class="sx-top"><div>
+        <p class="sx-kick pixel">Project · AI for competitive Pokémon</p>
+        <h1>I built an AI that climbed to #4 in competitive Pokémon</h1>
+        <p class="sx-lede">It's called RNADy-Bot. I built the player, the simulator it trains in, and the tool that explains its moves.</p>
+        <div class="sx-actions"><a class="btn sx-btn" href="#try">Play a turn yourself</a><a class="btn sx-btn-ghost" href="#works">See how it works</a></div>
+        </div>
+        <figure class="sx-climb">
+          <h2>Two weeks from a fresh 1000 rating to the peak</h2>
+          <div id="climb"><noscript><p>The rating chart needs JavaScript.</p></noscript></div>
+          <figcaption>Line: middle rating of each day. Shaded: that day's lowest to highest. Regulation M-D ladder, US Eastern dates. The three accounts ahead of it on December 19 were also bots. <a href="/vgc/ladder/">Full history and A/B tests</a></figcaption>
+        </figure></div>
+        <ul class="sx-stats"><li><strong>#4</strong><span>on Pokémon Showdown's ladder, above every human player at the time</span></li><li><strong>1669</strong><span>peak rating, December 19, 2026</span></li><li><strong>6,000+</strong><span>rated best-of-three sets on this ladder</span></li></ul>
       </div>
     </section>
 
-    <section class="section section-alt" id="samples">
+    <section class="section" id="try">
       <div class="container">
-        <h2>Sample reports</h2>
+        <p class="section-label pixel">Your move</p>
+        <h2>Would you have picked the same move?</h2>
+        <p class="sx-sub">These are real turns from public ladder games. Pick what you'd do with your two Pokémon, then see what the bot thinks.</p>
+        <div id="demo" class="sx-demo"><noscript><p>This demo needs JavaScript. The <a href="#samples">sample reports</a> show the same turns.</p></noscript></div>
+        <p class="sx-note">Win chances are estimates from my replay analyzer, which runs an earlier version of the bot, not the one that reached #4. The turns come from the sample reports below.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="works">
+      <div class="container">
+        <p class="section-label pixel">How it works</p>
+        <h2>How it picks a move</h2>
+        <ol class="sx-steps">
+          <li><div class="sx-vis"><div class="sx-tokens" role="img" aria-label="One battle as 15 tokens"><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="f"></i><i class="f"></i><i class="f"></i></div>
+            <p class="sx-leg"><span class="o">ours</span><span class="t">theirs</span><span class="f">field and actions</span></p></div>
+            <h3>Read the board</h3><p>Each Pokémon and the field become a token: 6 of ours, 6 of theirs, the field, and 2 for the actions.</p></li>
+          <li><div class="sx-vis sx-pair" aria-hidden="true"><span>First action</span><b>→</b><span>Second action</span></div>
+            <h3>Suggest moves</h3><p>A transformer with 4.5 million parameters picks the first Pokémon's action, then the second one's to go with it.</p></li>
+          <li><div class="sx-vis"><div class="sx-dots" id="dots" role="img" aria-label="4 options, 64 simulated games each"><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+            <h3>Play them out</h3><p>The 4 most promising pairs of actions are each played to the end of the game 64 times. It goes with the one that wins most.</p></li>
+        </ol>
+        <p class="sx-note">Settings of the version that reached #4. Dots are an illustration: one dot is one simulated game.</p>
+      </div>
+    </section>
+
+    <section class="section" id="built">
+      <div class="container">
+        <p class="section-label pixel">What I built</p>
+        <h2>Four pieces that work together</h2>
+        <ul class="sx-built"><li><h3>The player</h3><p><strong>148,500</strong> public games to learn from. Then it got better by playing against past versions of itself.</p></li><li><h3>The simulator</h3><p><strong>12,000/s</strong> games per second on one core, in Rust. It matches Pokémon Showdown on 132,000 random games.</p></li><li><h3>The analyzer</h3><p><strong>1,283 of 1,283</strong> endgames it called won were won. It reviews finished games turn by turn.</p></li><li><h3>The live tests</h3><p><strong>+87 Elo</strong> from adding the play-out search, in a randomized test of 900 sets (95% interval 38 to 138, bots included).</p></li></ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="hard">
+      <div class="container">
+        <p class="section-label pixel">Why it's a hard problem</p>
+        <h2>Chess lets you see everything. This doesn't.</h2>
+        <ul class="sx-hard"><li><h3>Both move at once</h3><p>You choose without knowing what the other player is choosing, like rock-paper-scissors.</p></li><li><h3>Hidden information</h3><p>You see their team, but not all of its numbers. You work them out as you play, like in poker.</p></li><li><h3>Luck</h3><p>A great decision can still lose, so the bot has to judge decisions, not results.</p></li></ul>
+        <p class="sx-big">About 10<sup>139</sup> possible teams. That's more than the atoms in the universe.</p>
+      </div>
+    </section>
+
+    <section class="section" id="samples">
+      <div class="container">
+        <h2>See full games</h2>
+        <p class="sx-sub">Each report goes through a finished game turn by turn. Players are anonymized.</p>
         <div class="vgc-grid">
           <a class="vgc-card" href="/vgc/reports/real_bo3_set.html">
             <span class="vgc-card-kicker pixel">Real ladder set</span>
-            <span class="vgc-card-title">Rated best-of-three, players anonymized</span>
-            <span class="vgc-card-text">Three games from the Reg M-C ladder (about 1500 rating). Both sides' panels:
-              RNADy-Bot's picks against the humans' moves, turn by turn.</span>
+            <span class="vgc-card-title">Bot vs. human picks</span>
+            <span class="vgc-card-text">Three games, both sides, turn by turn.</span>
           </a>
           <a class="vgc-card" href="/vgc/reports/ladder_proven_win.html">
             <span class="vgc-card-kicker pixel">Real ladder set</span>
-            <span class="vgc-card-title">A 2-0 win with a solver-proven finish</span>
-            <span class="vgc-card-text">Against a player rated about 1565, from the November 30 ladder run. Reviewed
-              afterwards, the analyzer's endgame solver proves the win in game 1 (turns 6 to 8) and game 2 (turn 8).
-              Players anonymized.</span>
+            <span class="vgc-card-title">A 2-0 win, proven</span>
+            <span class="vgc-card-text">The solver proves the win before the game ends.</span>
           </a>
           <a class="vgc-card" href="/vgc/reports/ladder_close_set.html">
             <span class="vgc-card-kicker pixel">Real ladder set</span>
-            <span class="vgc-card-title">A close set that went the distance</span>
-            <span class="vgc-card-text">A loss in game 1, then two wins against a player rated about 1557, from the
-              November 30 ladder run.
-              Players anonymized.</span>
+            <span class="vgc-card-title">A close one</span>
+            <span class="vgc-card-text">A loss in game 1, then two wins.</span>
           </a>
           <a class="vgc-card" href="/vgc/reports/selfplay_proven_win.html">
-            <span class="vgc-card-kicker pixel">Bot vs bot</span>
-            <span class="vgc-card-title">A set with solver-proven wins</span>
-            <span class="vgc-card-text">Where the endgame solver proves a win against any play, and where a won
-              position slipped away.</span>
+            <span class="vgc-card-kicker pixel">Bot vs. bot</span>
+            <span class="vgc-card-title">A win that slipped away</span>
+            <span class="vgc-card-text">Where it was proven, and where it got lost.</span>
           </a>
           <a class="vgc-card" href="/vgc/reports/selfplay_with_paste.html">
-            <span class="vgc-card-kicker pixel">Bot vs bot</span>
-            <span class="vgc-card-title">One game, with a team paste</span>
-            <span class="vgc-card-text">With one side's exact team supplied, the analyzer reads only the opponent's
-              hidden stats.</span>
+            <span class="vgc-card-kicker pixel">Bot vs. bot</span>
+            <span class="vgc-card-title">One team revealed</span>
+            <span class="vgc-card-text">The analyzer only has to guess the other side.</span>
           </a>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="how">
-      <div class="container vgc-how">
-        <h2>How the numbers are made</h2>
+        <details class="sx-details vgc-how" id="how">
+          <summary>For the curious: how the numbers are made</summary>
         <ul>
           <li><strong>The bot in these reports.</strong> The analyzer and the sample reports use an earlier RNADy-Bot: a
             transformer policy trained with R-NaD (DeepNash's algorithm) by self-play, starting from behaviour cloning
@@ -204,7 +151,8 @@
           <li><strong>Each side's numbers use only that side's view</strong> of the game, so the two needn't add up
             to 100%.</li>
         </ul>
-        <p><a class="btn btn-ghost" href="/#projects">← Back to projects</a></p>
+        </details>
+        <p class="sx-back"><a class="btn btn-ghost" href="/#projects">← Back to projects</a></p>
       </div>
     </section>
   </main>
@@ -220,5 +168,6 @@
   </footer>
 
   <script src="/js/main.js" defer></script>
+  <script src="/vgc/showcase.js" defer></script>
 </body>
 </html>

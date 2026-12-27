@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RNADy-Bot: uma IA que joga Pokémon competitivo — Pedro Ivo Almeida</title>
-  <meta name="description" content="Um analisador pós-jogo de séries melhor-de-três de Pokémon VGC: o que o RNADy-Bot, um bot de self-play, teria jogado em cada turno, com estimativas de vitória calibradas.">
+  <meta name="description" content="RNADy-Bot, uma IA que chegou ao 4º lugar na ladder Regulation M-D do Pokémon Showdown. Jogue um turno real, veja como ela escolhe e leia relatórios de partidas.">
   <link rel="alternate" hreflang="en" href="https://pialmeida.github.io/vgc/">
   <link rel="alternate" hreflang="pt-BR" href="https://pialmeida.github.io/pt/vgc/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/vgc/vgc.css">
+  <link rel="stylesheet" href="/vgc/showcase.css">
   <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
@@ -24,7 +25,7 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="/pt/#projects">Projetos</a></li>
         <li><a href="#samples">Exemplos</a></li>
-        <li><a href="#how">Como funciona</a></li>
+        <li><a href="#works">Como funciona</a></li>
         <li><button class="lang-toggle pixel" type="button" aria-label="Mudar para inglês" onclick="try{localStorage.setItem('site-lang','en')}catch(e){}location.href='/vgc/'">EN</button></li>
         <li><button class="theme-toggle" type="button" aria-label="Alternar modo escuro">
           <svg viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h2v1H3zM1 1h2v1H1zM5 1h2v1H5zM0 3h1v2H0zM7 3h1v2H7zM1 6h2v1H1zM5 6h2v1H5zM3 7h2v1H3zM3 2h2v1H3zM2 3h4v2H2zM3 5h2v1H3z"/></svg>
@@ -34,156 +35,100 @@
   </header>
 
   <main id="main">
-    <section class="section vgc-intro">
+    <section class="sx-hero">
       <div class="container">
-        <p class="vgc-back"><a class="btn btn-ghost" href="/pt/#projects">← Voltar aos projetos</a></p>
-        <p class="section-label pixel">Projeto · IA para Pokémon competitivo</p>
-        <h1>Uma IA que joga Pokémon competitivo e explica suas jogadas</h1>
-        <p class="vgc-lede">
-          Criei o RNADy-Bot, uma IA que joga Pokémon em duplas, o formato do campeonato mundial oficial. Também criei uma
-          ferramenta que repassa jogos terminados turno a turno e mostra o que o RNADy-Bot teria feito, com a chance de
-          vitória estimada. Os relatórios estão em inglês.
-        </p>
-        <p class="vgc-lede"><strong>Quão bom ele é contra gente de verdade?</strong> Na ladder oficial da Regulation M-D do
-          Pok&eacute;mon Showdown ele chegou ao <strong>4º lugar geral</strong> (pico de 1669 de Elo em 19 de dezembro de 2026),
-          acima de todos os jogadores humanos do ranking naquele momento, com apenas outros três bots à frente.
-          Na ladder anterior, da Regulation M-C, chegou a 1581 de Elo, a um ponto do corte do top 100. Ele joga totalmente sozinho.</p>
-
-        <h2>Por que isto é mais difícil que xadrez</h2>
-        <p class="vgc-lede">No xadrez os dois jogadores veem tudo e jogam um de cada vez. Nada disso vale aqui.</p>
-        <ul class="vgc-hard">
-          <li>
-            <h3>Os dois jogam ao mesmo tempo</h3>
-            <p class="vgc-hard-stat pixel">Às cegas</p>
-            <p>É como pedra-papel-tesoura: muitas vezes não existe uma única melhor jogada, então o RNADy-Bot precisa ser
-              difícil de prever.</p>
-          </li>
-          <li>
-            <h3>Dois Pokémon por lado</h3>
-            <p class="vgc-hard-stat pixel">2v2</p>
-            <p>Cada turno são duas decisões que precisam funcionar juntas, contra duas do oponente.</p>
-          </li>
-          <li>
-            <h3>Parte da informação é oculta</h3>
-            <p class="vgc-hard-stat pixel">?</p>
-            <p>Você vê o time do oponente, mas não todos os seus números. É preciso deduzi-los pelo que acontece, como
-              no pôquer.</p>
-          </li>
-          <li>
-            <h3>A sorte faz parte</h3>
-            <p class="vgc-hard-stat pixel">Dados</p>
-            <p>Dano, precisão e acertos críticos são aleatórios. Uma boa decisão ainda pode perder, então o RNADy-Bot
-              precisa julgar decisões, não resultados.</p>
-          </li>
-          <li>
-            <h3>Partidas melhor-de-três</h3>
-            <p class="vgc-hard-stat pixel">Bo3</p>
-            <p>O oponente aprende com o primeiro jogo, e você também precisa aprender.</p>
-          </li>
-          <li>
-            <h3>Grande demais para força bruta</h3>
-            <p class="vgc-hard-stat pixel">10<sup>139</sup></p>
-            <p>Existem cerca de 10<sup>139</sup> times possíveis, muito mais que o número de átomos do universo. O RNADy-Bot
-              precisa generalizar.</p>
-          </li>
-        </ul>
-
-        <h2>Como eu o construí</h2>
-        <ul class="vgc-approach">
-          <li>Primeiro ele aprendeu <strong>copiando jogos de jogadores humanos</strong> em replays públicos da ladder.</li>
-          <li>Depois melhorou <strong>jogando contra si mesmo</strong> no seu próprio simulador rápido, contra uma liga
-            das suas versões anteriores.</li>
-          <li>Antes de cada jogada ele <strong>joga cada lance candidato até o fim da partida</strong> muitas vezes,
-            com oponentes modelados em parte pelo jogo humano.</li>
-          <li>O seu analisador de replays inclui um <strong>solver exato de final de jogo</strong> que só declara uma
-            vitória que provou.</li>
-          <li>Ele <strong>aprendeu as regras do jogo, nunca quais jogadas são boas</strong>.</li>
-        </ul>
-
-        <h2>Resultados até agora</h2>
-        <ul class="vgc-hard">
-          <li>
-            <h3>4º lugar na ladder oficial</h3>
-            <p class="vgc-hard-stat pixel">#4</p>
-            <p>Contra jogadores humanos ranqueados na ladder oficial da Champions Regulation M-D do Pok&eacute;mon Showdown
-              (melhor-de-três, como RNADy-Bot), chegou ao <strong>4º lugar geral, com pico de 1669 de Elo em 19 de dezembro de 2026</strong>:
-              acima de todos os jogadores humanos do ranking, com apenas outros três bots à frente. Joga
-              totalmente sozinho: pré-visualização do time, cada jogada e o cronômetro.</p>
-          </li>
-          <li>
-            <h3>Máximo na Regulation M-C</h3>
-            <p class="vgc-hard-stat pixel">1581</p>
-            <p>Na ladder anterior, da Regulation M-C, chegou a <strong>1581 de Elo</strong> (30 de novembro de 2026), a um ponto
-              do corte do top 100, e ficou em <strong>#201 no mundo</strong> em 19 de novembro, numa ladder com 169.838 partidas
-              ranqueadas só em novembro de 2026. Mais de 4.800 séries ranqueadas de melhor-de-três até agora.</p>
-          </li>
-          <li>
-            <h3>Self-play em escala</h3>
-            <p class="vgc-hard-stat pixel">8.500/s</p>
-            <p>O seu próprio simulador de batalhas, escrito em Rust, bate com o Pok&eacute;mon Showdown em 132.000 partidas
-              aleatórias e roda cerca de 12.000 partidas por segundo por núcleo. O ambiente de self-play em lote construído
-              sobre ele joga cerca de <strong>8.500 séries de melhor-de-três por segundo</strong> em 32 threads (só o
-              simulador, sem rede neural no circuito).</p>
-          </li>
-          <li>
-            <h3>Um motor exato de final de jogo</h3>
-            <p class="vgc-hard-stat pixel">100%</p>
-            <p>Nos finais de jogo do analisador de replays, um solver em Rust calcula de forma exata e só declara uma
-              vitória quando a provou contra qualquer jogada do oponente (a busca do bot da ladder joga as partidas até
-              o fim em vez disso). Em 3.072 séries de teste com times reais, <strong>venceu todas as 1.283 partidas que
-              provou</strong>.</p>
-          </li>
-        </ul>
-
-        <p class="vgc-lede vgc-next">O histórico completo, com um gráfico de rating e os testes A/B que decidem qual versão joga, está na
-          <a href="/pt/vgc/ladder/">página do histórico na ladder</a>.</p>
-        <p class="vgc-lede vgc-next">Os <a href="#samples">relatórios de exemplo</a> abaixo mostram o analisador em séries
-          reais da ladder e em jogos entre bots.</p>
+        <div class="sx-top"><div>
+        <p class="sx-kick pixel">Projeto · IA para Pokémon competitivo</p>
+        <h1>Criei uma IA que chegou ao 4º lugar no Pokémon competitivo</h1>
+        <p class="sx-lede">Ela se chama RNADy-Bot. Criei o jogador, o simulador em que ele treina e a ferramenta que explica suas jogadas.</p>
+        <div class="sx-actions"><a class="btn sx-btn" href="#try">Jogue um turno</a><a class="btn sx-btn-ghost" href="#works">Veja como funciona</a></div>
+        </div>
+        <figure class="sx-climb">
+          <h2>Duas semanas de um rating inicial de 1000 até o pico</h2>
+          <div id="climb"><noscript><p>O gráfico de rating precisa de JavaScript.</p></noscript></div>
+          <figcaption>Linha: rating mediano de cada dia. Faixa: do menor ao maior do dia. Ladder Regulation M-D, datas no horário do leste dos EUA. As três contas à frente em 19 de dezembro também eram bots. <a href="/pt/vgc/ladder/">Histórico completo e testes A/B</a></figcaption>
+        </figure></div>
+        <ul class="sx-stats"><li><strong>4º</strong><span>na ladder do Pokémon Showdown, acima de todos os jogadores humanos naquele momento</span></li><li><strong>1669</strong><span>rating máximo, 19 de dezembro de 2026</span></li><li><strong>6.000+</strong><span>séries melhor-de-três com rating nesta ladder</span></li></ul>
       </div>
     </section>
 
-    <section class="section section-alt" id="samples">
+    <section class="section" id="try">
       <div class="container">
-        <h2>Relatórios de exemplo</h2>
+        <p class="section-label pixel">Sua vez</p>
+        <h2>Você escolheria a mesma jogada?</h2>
+        <p class="sx-sub">São turnos reais de partidas públicas da ladder. Escolha o que faria com seus dois Pokémon e veja o que o bot acha.</p>
+        <div id="demo" class="sx-demo"><noscript><p>Esta demonstração precisa de JavaScript. Os <a href="#samples">relatórios de exemplo</a> mostram os mesmos turnos.</p></noscript></div>
+        <p class="sx-note">As chances de vitória são estimativas do meu analisador de replays, que usa uma versão anterior do bot, não a que chegou ao 4º lugar. Os turnos vêm dos relatórios de exemplo abaixo.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="works">
+      <div class="container">
+        <p class="section-label pixel">Como funciona</p>
+        <h2>Como ele escolhe uma jogada</h2>
+        <ol class="sx-steps">
+          <li><div class="sx-vis"><div class="sx-tokens" role="img" aria-label="Uma batalha em 15 tokens"><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="f"></i><i class="f"></i><i class="f"></i></div>
+            <p class="sx-leg"><span class="o">nossos</span><span class="t">deles</span><span class="f">campo e ações</span></p></div>
+            <h3>Lê o campo</h3><p>Cada Pokémon e o campo viram um token: 6 nossos, 6 deles, o campo e 2 para as ações.</p></li>
+          <li><div class="sx-vis sx-pair" aria-hidden="true"><span>Primeira ação</span><b>→</b><span>Segunda ação</span></div>
+            <h3>Sugere jogadas</h3><p>Um transformer com 4,5 milhões de parâmetros escolhe a ação do primeiro Pokémon e depois a do segundo, para combinar com ela.</p></li>
+          <li><div class="sx-vis"><div class="sx-dots" id="dots" role="img" aria-label="4 opções, 64 partidas simuladas cada"><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+            <h3>Joga até o fim</h3><p>Os 4 pares de ações mais promissores são jogados até o fim da partida 64 vezes cada. Ele fica com o que mais vence.</p></li>
+        </ol>
+        <p class="sx-note">Configuração da versão que chegou ao 4º lugar. Os pontos são uma ilustração: cada ponto é uma partida simulada.</p>
+      </div>
+    </section>
+
+    <section class="section" id="built">
+      <div class="container">
+        <p class="section-label pixel">O que eu criei</p>
+        <h2>Quatro partes que funcionam juntas</h2>
+        <ul class="sx-built"><li><h3>O jogador</h3><p><strong>148.500</strong> partidas públicas para aprender. Depois melhorou jogando contra versões anteriores de si mesmo.</p></li><li><h3>O simulador</h3><p><strong>12.000/s</strong> partidas por segundo em um núcleo, em Rust. Coincide com o Pokémon Showdown em 132.000 partidas aleatórias.</p></li><li><h3>O analisador</h3><p><strong>1.283 de 1.283</strong> finais que ele declarou ganhos foram ganhos. Ele revisa partidas terminadas turno a turno.</p></li><li><h3>Os testes ao vivo</h3><p><strong>+87 Elo</strong> ao acrescentar a busca, num teste aleatorizado de 900 séries (intervalo de 95%: 38 a 138, com bots incluídos).</p></li></ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="hard">
+      <div class="container">
+        <p class="section-label pixel">Por que é um problema difícil</p>
+        <h2>No xadrez você vê tudo. Aqui, não.</h2>
+        <ul class="sx-hard"><li><h3>Os dois jogam ao mesmo tempo</h3><p>Você escolhe sem saber o que o outro está escolhendo, como em pedra, papel e tesoura.</p></li><li><h3>Informação oculta</h3><p>Você vê o time do oponente, mas não todos os números. Vai descobrindo durante o jogo, como no pôquer.</p></li><li><h3>Sorte</h3><p>Uma ótima decisão ainda pode perder, então o bot precisa julgar decisões, não resultados.</p></li></ul>
+        <p class="sx-big">Cerca de 10<sup>139</sup> times possíveis. É mais do que os átomos do universo.</p>
+      </div>
+    </section>
+
+    <section class="section" id="samples">
+      <div class="container">
+        <h2>Veja partidas completas</h2>
+        <p class="sx-sub">Cada relatório percorre uma partida terminada, turno a turno. Os jogadores são anônimos.</p>
         <div class="vgc-grid">
-          <a class="vgc-card" href="/vgc/reports/real_bo3_set.html" hreflang="en">
+          <a class="vgc-card" href="/vgc/reports/real_bo3_set.html">
             <span class="vgc-card-kicker pixel">Série real da ladder</span>
-            <span class="vgc-card-title">Melhor-de-três ranqueada, jogadores anônimos</span>
-            <span class="vgc-card-text">Três jogos da ladder Reg M-C (rating por volta de 1500). Painéis dos dois
-              lados: as escolhas do RNADy-Bot contra as jogadas dos humanos, turno a turno.</span>
+            <span class="vgc-card-title">Bot vs. jogadores humanos</span>
+            <span class="vgc-card-text">Três partidas, os dois lados, turno a turno.</span>
           </a>
-          <a class="vgc-card" href="/vgc/reports/ladder_proven_win.html" hreflang="en">
+          <a class="vgc-card" href="/vgc/reports/ladder_proven_win.html">
             <span class="vgc-card-kicker pixel">Série real da ladder</span>
-            <span class="vgc-card-title">Uma vitória por 2-0 com final provado pelo solver</span>
-            <span class="vgc-card-text">Contra um jogador de rating por volta de 1565, da rodada de 30 de novembro na ladder.
-              Revisada depois, o solver de final de jogo do analisador prova a vitória no jogo 1 (turnos 6 a 8) e no
-              jogo 2 (turno 8). Jogadores anônimos.</span>
+            <span class="vgc-card-title">Um 2 a 0 provado</span>
+            <span class="vgc-card-text">O solver prova a vitória antes do fim da partida.</span>
           </a>
-          <a class="vgc-card" href="/vgc/reports/ladder_close_set.html" hreflang="en">
+          <a class="vgc-card" href="/vgc/reports/ladder_close_set.html">
             <span class="vgc-card-kicker pixel">Série real da ladder</span>
-            <span class="vgc-card-title">Uma série equilibrada que foi até o fim</span>
-            <span class="vgc-card-text">Uma derrota no jogo 1, depois duas vitórias contra um jogador de rating
-              por volta de 1557, da rodada de 30 de novembro na ladder. Jogadores anônimos.</span>
+            <span class="vgc-card-title">Uma série apertada</span>
+            <span class="vgc-card-text">Derrota na partida 1, depois duas vitórias.</span>
           </a>
-          <a class="vgc-card" href="/vgc/reports/selfplay_proven_win.html" hreflang="en">
-            <span class="vgc-card-kicker pixel">Bot contra bot</span>
-            <span class="vgc-card-title">Uma série com vitórias provadas pelo solver</span>
-            <span class="vgc-card-text">Onde o solver de final de jogo prova uma vitória contra qualquer jogada, e
-              onde uma posição ganha escapou.</span>
+          <a class="vgc-card" href="/vgc/reports/selfplay_proven_win.html">
+            <span class="vgc-card-kicker pixel">Bot vs. bot</span>
+            <span class="vgc-card-title">Uma vitória que escapou</span>
+            <span class="vgc-card-text">Onde estava provada e onde se perdeu.</span>
           </a>
-          <a class="vgc-card" href="/vgc/reports/selfplay_with_paste.html" hreflang="en">
-            <span class="vgc-card-kicker pixel">Bot contra bot</span>
-            <span class="vgc-card-title">Um jogo, com o time colado</span>
-            <span class="vgc-card-text">Com o time exato de um lado fornecido, o analisador lê só os atributos
-              ocultos do oponente.</span>
+          <a class="vgc-card" href="/vgc/reports/selfplay_with_paste.html">
+            <span class="vgc-card-kicker pixel">Bot vs. bot</span>
+            <span class="vgc-card-title">Um time revelado</span>
+            <span class="vgc-card-text">O analisador só precisa adivinhar o outro lado.</span>
           </a>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="how">
-      <div class="container vgc-how">
-        <h2>De onde vêm os números</h2>
+        <details class="sx-details vgc-how" id="how">
+          <summary>Para os curiosos: como os números são feitos</summary>
         <ul>
           <li><strong>O bot destes relatórios.</strong> O analisador e os relatórios de exemplo usam um RNADy-Bot
             anterior: uma política transformer treinada com R-NaD (o algoritmo do DeepNash) por self-play, partindo de
@@ -207,7 +152,8 @@
           <li><strong>Os números de cada lado usam só a visão daquele lado</strong> do jogo, então os dois não
             precisam somar 100%.</li>
         </ul>
-        <p><a class="btn btn-ghost" href="/pt/#projects">← Voltar aos projetos</a></p>
+        </details>
+        <p class="sx-back"><a class="btn btn-ghost" href="/pt/#projects">← Voltar aos projetos</a></p>
       </div>
     </section>
   </main>
@@ -228,5 +174,6 @@
   </footer>
 
   <script src="/js/main.js" defer></script>
+  <script src="/vgc/showcase.js" defer></script>
 </body>
 </html>

@@ -68,6 +68,38 @@ for (const url of LANDING) {
   }
 }
 
+for (const url of LANDING) {
+  test(`landing ${url}: the ladder-climb chart draws and answers the pointer`, async ({ page }) => {
+    await page.goto(url);
+    const chart = page.locator('#climb svg');
+    await expect(chart).toHaveAttribute('aria-label', /1669/);
+    await expect(page.locator('#climb .cl-plab')).toHaveText(/1669/);
+    await chart.scrollIntoViewIfNeeded();
+    await chart.hover();
+    await expect(page.locator('#climb .cl-tip')).toBeVisible();
+  });
+
+  test(`landing ${url}: each demo turn reveals the estimates its report shows`, async ({ page }) => {
+    const turns = [];
+    await page.goto(url);
+    for (let i = 0; i < 3; i++) {
+      await page.locator('.dm-tabs button').nth(i).click();
+      await page.locator('.dm-opt').first().click();
+      const pcs = await page.locator('.dm-opt .pc').allTextContents();
+      await expect(page.locator('.dm-opt.best')).toHaveCount(1);
+      expect(await page.locator('.dm-opt.best .pc').textContent()).toBe(`${Math.max(...pcs.map(parseFloat))}%`);
+      if (i === 0) await noSeriousAxe(page);
+      await noHorizontalScroll(page);
+      turns.push([await page.locator('.dm-why a').getAttribute('href'), pcs]);
+    }
+    for (const [href, pcs] of turns) {
+      await page.goto(href);
+      const shown = await page.locator(`#${href.split('#')[1]} .xp-opts`).allTextContents();
+      expect(shown.some(t => pcs.every(p => t.includes(p))), `${href} shows ${pcs}`).toBe(true);
+    }
+  });
+}
+
 for (const url of REPORTS) {
   test(`report ${url} renders the bot's choices and the notice`, async ({ page }) => {
     await page.goto(url);
