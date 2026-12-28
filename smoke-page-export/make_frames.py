@@ -48,6 +48,12 @@ p, y = look(eye, [top.feet_x, top.feet_y, top.feet_z + 40]); render("window_view
 # mid_view: from top of mid (the TopofMid lineup's stand spot) toward the window, landing spot in frame
 e2 = np.array([top.feet_x, top.feet_y, top.feet_z + 64.06]); p, y = look(e2, rest)
 render("mid_view", e2, p - 4, y)
+# window_front(_2): close-ups of the mid window from the mid floor outside it (standable spots with a clear
+# line to the whole opening), aimed at the centre of the opening; _2 is nearer and almost head-on
+win = np.array([-1088.0, -625.0, -95.0])
+for nm, ft in [("window_front", [-752.0, -784.0, -264.0]), ("window_front_2", [-800.0, -688.0, -267.44])]:
+    e3 = np.array(ft) + [0, 0, 64.06]; p, y = look(e3, win); render(nm, e3, p, y)
+    cams["frames"][nm].update(feet=ft, target=[float(x) for x in win])
 for r in conf.itertuples():
     v = S.VARIANT[r.variant]; eye = np.array([r.feet_x, r.feet_y, r.feet_z + 64.06])
     nm = f"lineup_{r.area}"; render(nm, eye, r.pitch, r.yaw)
