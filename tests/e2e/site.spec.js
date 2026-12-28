@@ -106,6 +106,47 @@ test('cylinder does not sit behind the hero text', async ({ page, isMobile }) =>
   expect(cylLeft).toBeGreaterThan(textRight);
 });
 
+// The GPU flow refuses software rendering (it loads fluid.js instead, which the tests above cover), so these tests
+// drop that condition to run its shaders on the test machine's software renderer.
+const allowSoftwareGpu = page => page.addInitScript(() => {
+  window.__FLUID_DEBUG__ = {};
+  window.requestAnimationFrame = () => 0; // no animation: the test advances the flow itself
+  const get = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (type, opts) { return get.call(this, type, type === 'webgl2' ? { ...opts, failIfMajorPerformanceCaveat: false } : opts); };
+});
+
+for (const url of ['/', '/pt/']) {
+  test(`GPU flow ${url}: runs, reads a sensible drag, and stays clear of the text`, async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+    await allowSoftwareGpu(page);
+    await page.goto(url);
+    await expect(page.locator('.hero.gpu')).toBeVisible();
+    const drag = await page.evaluate(() => window.__FLUID_DEBUG__.flow.run(60));
+    expect(drag).toBeGreaterThan(0.3);
+    expect(drag).toBeLessThan(8);
+
+    const control = page.locator('#flow-control');
+    await expect(control).toHaveAttribute('aria-pressed', 'false');
+    await control.click();
+    await expect(control).toHaveAttribute('aria-pressed', 'true');
+
+    await page.evaluate(() => { document.fonts.ready; scrollTo(0, 0); });
+    const clash = await page.evaluate(() => {
+      const box = e => e.getBoundingClientRect(), hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+      const c = box(document.getElementById('flow')), g = window.__FLUID_DEBUG__.flow.geom;
+      const things = [['cylinder', { left: c.left + g.x - g.r, right: c.left + g.x + g.r, top: c.top + g.y - g.r, bottom: c.top + g.y + g.r }], ['panel', box(document.getElementById('flow-panel'))], ...[...document.querySelectorAll('.flow-caption > *')].map(e => [e.className, box(e)])];
+      const text = [...document.querySelectorAll('.hero-inner h1, .hero-inner p, .hero-actions .btn, .hero-stats > div')];
+      const out = [];
+      things.forEach(([n, a], i) => { if (!(a.right > a.left)) return; text.forEach(t => { if (hit(a, box(t))) out.push(`${n} over "${t.textContent.trim().slice(0, 30)}"`); }); things.slice(i + 1).forEach(([m, b]) => { if (b.right > b.left && hit(a, b)) out.push(`${n} over ${m}`); }); });
+      return out;
+    });
+    expect(clash).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}
+
 test('theme toggle switches light/dark', async ({ page, isMobile }) => {
   await page.goto('/');
   if (isMobile) await page.getByRole('button', { name: 'Menu' }).click();

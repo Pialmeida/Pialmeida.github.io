@@ -86,6 +86,11 @@
           <div><dt>5</dt><dd>conference presentations (APS-DFD, ETC)</dd></div>
         </dl>
       </div>
+      <div class="flow-panel" id="flow-panel" role="group" aria-label="Flow control demo" hidden>
+        <button class="flow-control" id="flow-control" type="button" aria-pressed="false">Turn control on</button>
+        <div class="flow-read"><span>Drag</span> <strong id="flow-drag"></strong><i aria-hidden="true"><b id="flow-bar"></b></i></div>
+        <p>A simplified 2D demo, not my research results. Drag leaves out the power the control needs.</p>
+      </div>
       <div class="flow-caption">
         <span class="pixel" id="flow-hud">LBM D2Q9</span>
         <span class="flow-hint">Live simulation: a cylinder's wake cooling a heated plate. Move your cursor to stir it.</span>
@@ -507,7 +512,7 @@
   </footer>
 
   <script src="js/main.js" defer></script>
-  <script src="js/fluid.js" defer></script>
+  <script src="js/flow.js" defer></script>
   <script src="js/fourier.js" defer></script>
   <script src="js/projects.js" defer></script>
 </body>

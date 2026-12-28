@@ -81,6 +81,11 @@
           <div><dt>5</dt><dd>apresentações em conferências (APS-DFD, ETC)</dd></div>
         </dl>
       </div>
+      <div class="flow-panel" id="flow-panel" role="group" aria-label="Demonstração de controle" hidden>
+        <button class="flow-control" id="flow-control" type="button" aria-pressed="false">Ligar o controle</button>
+        <div class="flow-read"><span>Arrasto</span> <strong id="flow-drag"></strong><i aria-hidden="true"><b id="flow-bar"></b></i></div>
+        <p>Demonstração 2D simplificada, não os resultados da minha pesquisa. O arrasto não inclui a energia usada pelo controle.</p>
+      </div>
       <div class="flow-caption">
         <span class="pixel" id="flow-hud">LBM D2Q9</span>
         <span class="flow-hint">Simulação em tempo real: a esteira de um cilindro resfriando uma placa aquecida. Mova o cursor para agitar o escoamento.</span>
@@ -507,7 +512,7 @@
   </footer>
 
   <script src="/js/main.js" defer></script>
-  <script src="/js/fluid.js" defer></script>
+  <script src="/js/flow.js" defer></script>
   <script src="/js/fourier.js" defer></script>
   <script src="/js/projects.js" defer></script>
 </body>

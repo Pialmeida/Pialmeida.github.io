@@ -2,11 +2,14 @@
 
 Personal portfolio site, hosted on GitHub Pages. Plain HTML/CSS/JS, no build step.
 
-The hero background is a live **lattice-Boltzmann** simulation (`js/fluid.js`): flow past a
-cylinder at Re = 120 (D2Q9 BGK) whose vortex street cools a heated plate, with temperature
-carried as a passive scalar on a second D2Q5 lattice (Pr = 0.7). Vorticity is drawn in cool
-tones, temperature in warm tones, and the HUD shows the plate-averaged Nusselt number.
-Move the cursor over it to stir the flow.
+The hero is a live **lattice-Boltzmann** simulation of flow past a cylinder. `js/flow.js` runs it on the
+graphics card (WebGL2, D2Q9 BGK, Re = 150): smoke lines, dye shed from the cylinder, a flow-control switch
+(the cylinder's surface moves with the stream) and a live drag coefficient from momentum exchange. Measured
+at 1280 px wide: Cd 1.39 without control, 0.51 with it. Phones get a coarser grid at half the frame rate, and the
+flow rests after 30 s without interaction. Move the cursor to stir it.
+
+Without a graphics card it falls back to `js/fluid.js`, a CPU version: Re = 120, with the vortex street
+cooling a heated plate (D2Q5 temperature lattice, Pr = 0.7) and a Nusselt number readout.
 
 ## Structure
 
@@ -14,7 +17,8 @@ Move the cursor over it to stir the flow.
 index.html        single-page site (all content lives here)
 404.html          not-found page
 css/style.css     styles, light/dark tokens, print styles
-js/fluid.js       LBM solver + renderer for the hero
+js/flow.js        GPU LBM solver + renderer for the hero, flow control, drag readout
+js/fluid.js       CPU version of the hero simulation, used when there is no GPU
 js/main.js        theme toggle, mobile nav, pixel-art icons
 js/projects.js    project-card detail dialog (click a card to open it)
 js/fourier.js     live Fourier-descriptor demo inside the eyewear-frame project card
