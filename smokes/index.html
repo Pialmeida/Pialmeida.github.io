@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smoke lineups — Pedro Ivo Almeida</title>
+  <title>Smoke lineups | Pedro Ivo Almeida</title>
   <meta name="description" content="Finding Counter-Strike 2 smoke-grenade lineups by simulating throws on the real map and teaching a computer what a player can actually aim at.">
   <link rel="alternate" hreflang="en" href="https://pialmeida.github.io/smokes/">
   <link rel="alternate" hreflang="pt-BR" href="https://pialmeida.github.io/pt/smokes/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/vgc/vgc.css">
-  <link rel="stylesheet" href="/smokes/smokes.css">
+  <link rel="stylesheet" href="/vgc/showcase.css?v=2">
+  <link rel="stylesheet" href="/smokes/smokes.css?v=2">
   <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
@@ -37,248 +38,98 @@
   </header>
 
   <main id="main">
-    <section class="section vgc-intro">
+    <section class="sx-hero">
       <div class="container">
-        <p class="section-label pixel">Project · Physics simulation + computer vision</p>
-        <h1>Designing Counter-Strike smoke throws with simulation</h1>
-        <p class="vgc-lede">
-          In Counter-Strike 2, teams throw smoke grenades to block the enemy's view. Players memorize
-          <em>lineups</em>: stand exactly here, put your crosshair on that exact point, throw. They are found by trial
-          and error. I built a pipeline that finds them by simulating hundreds of thousands of throws on the real
-          map, then tested the results in the game.
-        </p>
-
-        <h2>Why it's harder than it looks</h2>
-        <ul class="vgc-hard">
-          <li>
-            <h3>The physics is chaotic</h3>
-            <p class="vgc-hard-stat pixel">0.07°</p>
-            <p>A grenade bounces off walls, roofs and props. One pixel of aim, about 0.07°, can turn a perfect smoke
-              into one that bounces the wrong way.</p>
-          </li>
-          <li>
-            <h3>Half a smoke is no smoke</h3>
-            <p class="vgc-hard-stat pixel">All or nothing</p>
-            <p>A smoke that leaves a gap still lets the enemy see through. Success means blocking every sightline
-              through the target, so it's scored as a pass or a fail.</p>
-          </li>
-          <li>
-            <h3>A person has to repeat it</h3>
-            <p class="vgc-hard-stat pixel">1 px</p>
-            <p>The best angle mathematically is useless if a player can't find it under pressure. A lineup needs a spot
-              you can find exactly and something visible to aim at.</p>
-          </li>
-          <li>
-            <h3>The search space is large</h3>
-            <p class="vgc-hard-stat pixel">50k/s</p>
-            <p>Hundreds of stand spots, nine throw techniques, every aim angle. The simulator runs about 50,000 exact
-              throws per second to cover it.</p>
-          </li>
-          <li>
-            <h3>Where you stand matters</h3>
-            <p class="vgc-hard-stat pixel">Blind</p>
-            <p>If you can see where the smoke lands, you can just improvise it. A lineup earns its place when it's
-              thrown from behind cover, and the thrower shouldn't be exposed while throwing.</p>
-          </li>
-          <li>
-            <h3>The pros set the bar</h3>
-            <p class="vgc-hard-stat pixel">27 demos</p>
-            <p>I parsed 27 professional match recordings to find the 18 smokes pros throw most often on Mirage, and
-              judged their lineups by the same rules.</p>
-          </li>
-        </ul>
-
-        <h2>What I learned along the way</h2>
-        <ul class="vgc-approach">
-          <li>My first version optimized for <strong>margin of error</strong>, and only <strong>2 of 6</strong>
-            lineups worked in the game. The aim points were empty sky: nothing to put the crosshair on.</li>
-          <li>So I rebuilt it around what a player sees. It <strong>renders the player's exact view</strong> from the
-            game files and looks for <strong>landmarks</strong>: points like an antenna tip that you can find exactly,
-            not an edge or a repeated pattern.</li>
-          <li>The rebuilt lineups went <strong>4 for 4</strong> in the game.</li>
-          <li>The landmark finder, without being told, <strong>rediscovered a well-known pro lineup</strong>: the
-            crosshair on the tip of an antenna, within 0.02°.</li>
-          <li>For the 18 most common pro smokes, the pros' own lineup already passes for 7. Of the rest, I found new
-            candidates for 7, and those are being tested in the game now.</li>
-          <li>Next, <strong>fakes</strong>: the standard site smokes (as defined by csnades.gg), thrown from the other
-            side of the map so the thrower can play the other site. Aims can also use the grenade crosshair's
-            full-screen lines: one landmark on the vertical line, another on the horizontal. The search found
-            reliable, blind lineups for all 11 standard A and B smokes (<a href="#fakes">see below</a>), and they're
-            being tested in the game next.</li>
-        </ul>
+        <div class="sm-top">
+          <p class="sx-kick pixel">Project · Simulation and computer vision</p>
+          <h1>I built a tool that finds Counter-Strike smoke throws</h1>
+          <p class="sx-lede">Teams throw smoke grenades to block the enemy's view, and players memorize where to stand and what to aim at. My tool searches for those throws on the real map, and I tested them in the game.</p>
+          <p class="sm-credit">The grenade physics build on <a href="https://github.com/NC1107/cs2-smoke-solver">cs2-smoke-solver by NC1107</a>.</p>
+          <div class="sx-actions"><a class="btn sx-btn" href="#demo">Try the throws</a><a class="btn sx-btn-ghost" href="#search">See how it works</a></div>
+        </div>
+        <ul class="sx-stats"><li><strong>4 of 4</strong><span>throws worked in the game after I rebuilt it. The first version got 2 of 6</span></li><li><strong>50,000/s</strong><span>simulated throws per second</span></li><li><strong>11 of 11</strong><span>standard site smokes also found from across the map, in simulation</span></li></ul>
       </div>
     </section>
 
     <section class="section section-alt" id="demo">
       <div class="container">
-        <h2>Try it: four lineups that worked</h2>
-        <p class="vgc-lede">
-          Each lineup blocks the window in the middle of Mirage (dashed circle). Pick one to see where you stand,
-          where the grenade flies and what you aim at. Then drag the slider to add crosshair error: each dot is one
-          simulated throw.
-        </p>
-        <div class="smoke-demo" data-smoke-demo data-zoom="Landing area, zoomed in" data-exact="none" data-view-alt="Player's view, crosshair on the landmark, for lineup"
-             data-aim-at="Crosshair on"
-             data-area-w1="T spawn" data-area-w2="Middle" data-area-w3="Top of mid" data-area-w4="Catwalk">
-          <div>
-            <div class="smoke-picks" data-role="picks" role="group" aria-label="Lineup"></div>
-            <canvas class="smoke-map" width="640" height="560" role="img"
-                    aria-label="Top-down floor plan of Mirage with the selected lineup's stand spot, flight path and simulated landing spots"></canvas>
-            <p class="smoke-legend"><span class="smoke-dot ok"></span>window fully blocked<span class="smoke-dot miss"></span>missed or partial</p>
+        <p class="section-label pixel">Try it</p>
+        <h2>How much can you miss by?</h2>
+        <p class="sx-sub">Pick a throw and watch it from three places. Then add aiming error: each dot is one simulated throw, and green ones block the whole window.</p>
+        <div class="sx-demo" data-smoke-demo data-zoom="Landing area, zoomed in" data-exact="none" data-view-alt="Player's view, crosshair on the landmark, for lineup" data-aim-at="Crosshair on" data-area-w1="T spawn" data-area-w2="Middle" data-area-w3="Top of mid" data-area-w4="Catwalk">
+          <div class="dm-top"><div class="smoke-picks" data-role="picks" role="group" aria-label="Lineup"></div></div>
+          <div class="sm-views" data-role="views">
+            <figure class="sm-cam"><img data-role="view" src="/assets/smokes/scene_tspawn.webp" alt="" width="1600" height="900"><canvas data-role="mine" aria-hidden="true"></canvas><span class="sm-cross" aria-hidden="true"></span><span class="sm-zoom" data-role="zoom" aria-hidden="true"></span><figcaption>You throw</figcaption></figure>
+            <figure class="sm-cam big"><img src="/assets/smokes/scene_window_front.webp" alt="The window from below in the middle of the map: a broken opening in a red and beige wall above a door" width="1600" height="900"><canvas data-role="front" aria-hidden="true"></canvas><figcaption>The window, from mid</figcaption></figure>
+            <figure class="sm-cam"><img src="/assets/smokes/scene_window.webp" alt="The view from the window over the middle of the map: a stone path, walls and stacked boxes in the distance" width="1600" height="900"><canvas data-role="theirs" aria-hidden="true"></canvas><figcaption>What they see from it</figcaption></figure>
           </div>
-          <div>
-            <img class="smoke-view" data-role="view" src="/assets/smokes/view_W1.jpg" alt="Player's view, crosshair on the landmark" width="960" height="540">
-            <p class="smoke-caption" data-role="caption"></p>
-            <div class="smoke-controls">
-              <label for="smoke-error">Crosshair error</label>: <output data-role="error-out" for="smoke-error">none</output>
-              <input type="range" id="smoke-error" class="smoke-slider" data-role="error" min="0" max="5" value="1">
-              <p class="smoke-result">Throws that fully block the window: <output data-role="p-out">100%</output></p>
+          <p class="smoke-caption" data-role="caption"></p>
+          <div class="sm-body">
+            <div class="sm-map">
+              <canvas class="smoke-map" width="640" height="560" role="img" aria-label="Top-down floor plan of Mirage with the selected lineup's stand spot, flight path and simulated landing spots"></canvas>
+              <p class="smoke-legend"><span class="smoke-dot ok"></span>blocks the window<span class="smoke-dot miss"></span>misses or leaves a gap</p>
+            </div>
+            <div class="sm-aim">
+              <div class="smoke-controls">
+                <label for="smoke-error">Aiming error</label> <output data-role="error-out" for="smoke-error"></output>
+                <input type="range" id="smoke-error" class="smoke-slider" data-role="error" min="0" max="5" value="1">
+                <p class="sm-result"><output data-role="p-out">100%</output> <span>Throws that block the whole window</span></p>
+                <button type="button" class="dm-next" data-role="again">Throw again</button>
+              </div>
             </div>
           </div>
         </div>
-        <p class="smoke-legend">The yellow box in each view zooms in on the crosshair. Error is in pixels at 1080p
-          (1 px ≈ 0.07°), on top of realistic jump-timing and release noise. With a landmark, players aim to within
-          about a pixel.</p>
+        <p class="sx-note">Error is in pixels at 1080p, on top of realistic timing and release errors. With a clear aim point, players land within about a pixel. The three views are screenshots from the game. The flight path and smoke are drawn on top from the simulation. The grenade follows its simulated path, sped up.</p>
       </div>
     </section>
 
     <section class="section" id="search">
-      <div class="container vgc-how">
-        <h2>The search: what makes a spot easy</h2>
-        <p class="vgc-lede">
-          Players don't throw at angles, they throw at things. So the search doesn't optimize angles. It lists every
-          combination a player could actually repeat and simulates all of them. For the Mid window that is
-          <strong>140 exact stand spots × about 524 aim points each × 8 ways to throw</strong>: about 587,000 exact
-          throws. The cheap steps run on everything and the expensive checks only on throws that already work, so one
-          target runs on one machine in well under an hour.
-        </p>
-        <div class="smoke-figs">
-          <figure class="lc-figure">
+      <div class="container">
+        <p class="section-label pixel">Aiming</p>
+        <h2>What makes a good aim point</h2>
+        <p class="sx-sub">The tool draws what the player would see and looks for corners: the tip of an antenna, a roof edge, a window frame. Drag the line to compare the picture with its depth map.</p>
+        <figure class="sm-fig">
+          <div class="smoke-figs sm-cmp">
             <img src="/assets/smokes/landmarks_view.jpg" alt="Player's view from a stand spot with every detected corner marked: grey crosses rejected, faint rings ambiguous, bold rings usable, the chosen aim point circled in yellow" width="960" height="540" loading="lazy">
-            <figcaption>One stand spot, every corner the detector proposes. <span class="smoke-key sky">sky</span>
-              <span class="smoke-key depth">depth</span> <span class="smoke-key texture">texture</span>.
-              Grey crosses fail the score, faint rings fail the later checks, bold rings are usable. 587 candidates,
-              194 usable. Yellow: the aim point of a lineup that worked in the game.</figcaption>
-          </figure>
-          <figure class="lc-figure">
-            <img src="/assets/smokes/landmarks_depth.jpg" alt="The same view as a depth image, near surfaces dark and far ones light, with the depth corners marked" width="960" height="540" loading="lazy">
-            <figcaption>The same view as depth (near is dark, far is light). This lineup's aim point is a
-              <strong>depth corner</strong>: the edge of a near object against the far background. It stands out
-              even though it barely shows in the colors.</figcaption>
-          </figure>
-        </div>
-        <ul>
-          <li><strong>Corners, found three ways.</strong> Corner detection runs on the sky silhouette (antenna tips,
-            roof corners), on depth (a near object ending in front of a far one) and on texture and color (window frames,
-            trim, an edge where paint or plaster changes color). Sky and depth corners come from geometry alone, so lighting and textures in the game can't move
-            them.</li>
-          <li><strong>Isolated.</strong> Each corner is scored on contrast, sharpness and isolation. A corner with
-            another one within 12 px loses points, because under pressure you might pick the wrong one.</li>
-          <li><strong>Stable.</strong> Points on foliage, cloth, wires or decals are thrown out, because they sway or
-            aren't there in the game. Each point is re-rendered centered on the crosshair and must be found again
-            within 2.5 px.</li>
-          <li><strong>Unique.</strong> The patch under the crosshair is template-matched against its surroundings.
-            If it also matches 2 px away, it's an edge you can slide along. If it matches further away, it's a
-            repeated pattern. Either way it's rejected.</li>
-          <li><strong>Easier to aim means less error.</strong> Each kind of aim point gets its own aim error in the
-            Monte Carlo run: sky 0.04°, depth 0.05°, texture 0.07°. Easy points are judged with the small errors
-            players really make on them.</li>
-          <li><strong>Then the ranking.</strong> It must fully cover the target in at least 90% of noisy throws.
-            Then: reachable in time, thrown blind (a smoke you can see land can be improvised, so a lineup adds
-            little there), the thrower hidden, and the clearest aim point.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="fakes">
-      <div class="container vgc-how">
-        <h2>Fakes: site smokes from across the map</h2>
-        <p class="vgc-lede">
-          A fake makes the enemy think you're hitting one bombsite while your team plays the other. The smoke has to
-          land exactly where the real one would, but it's thrown from the other side of the map: here 1,500 to 3,300
-          units away, out of sight of the target. The targets are the 11 standard A and B smokes as defined by
-          csnades.gg, and the rules are the same as before: an exact stand spot, a landmark to aim at, and at least
-          90% of noisy throws fully covering the target.
-        </p>
-        <figure class="lc-figure">
-          <img src="/assets/smokes/fakes_plan.png" alt="Floor plan of Mirage with eleven throws: four orange lines from the B side down to A site, seven blue lines from mid and the A side up to B site" width="960" height="826" loading="lazy">
-          <figcaption>The main fake for each target. Square: where you stand. Circle: where the smoke lands. Orange:
-            A site smokes thrown from the B side. Blue: B site smokes thrown from mid or the A side.</figcaption>
+            <img class="top" src="/assets/smokes/landmarks_depth.jpg" alt="The same view as a depth image, near surfaces dark and far ones light, with the depth corners marked" width="960" height="540" loading="lazy">
+            <span class="sm-line" aria-hidden="true"></span>
+            <input type="range" class="sm-range" min="0" max="100" value="50" aria-label="Compare the picture and the depth map">
+          </div>
+          <figcaption>Every corner found from one spot. Blue is against the sky, orange is depth, pink is texture. The yellow ring is the one used in a throw that worked.</figcaption>
         </figure>
-        <ul>
-          <li><strong>All 11 found.</strong> Every target has a lineup that covers it in at least 91% of simulated
-            throws, and in every one the thrower can't see where the smoke lands.</li>
-          <li><strong>Hidden while throwing.</strong> In 10 of the 11, no enemy position can see the thrower.</li>
-          <li><strong>Distance needs speed.</strong> A standing throw reaches about 1,800 units and a jump-throw
-            about 2,900. Past that, only a running jump-throw works.</li>
-          <li><strong>More ways to throw.</strong> Besides standing and jumping, the search tries jump-throws while
-            moving forward, back, sideways or diagonally, crouching, and aiming from one spot and then walking into
-            the throw corner without touching the mouse.</li>
-        </ul>
-        <div class="vgc-tablewrap" role="group" aria-label="Fakes table, scrolls sideways on small screens" tabindex="0">
-          <table class="vgc-table">
-            <caption>The main fake for each target. Distance in game units; success = simulated throws, with aim and timing error, that fully cover the target.</caption>
-            <thead><tr><th scope="col">Target</th><th scope="col">Site</th><th scope="col">Thrown from</th><th scope="col" class="num">Distance</th><th scope="col">Technique</th><th scope="col" class="num">Simulated success</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">F1 Jungle + Connector</th><td>A</td><td>Back Alley</td><td class="num">2,341</td><td>jump-throw holding S</td><td class="num">100%</td></tr>
-              <tr><th scope="row">F2 Ticket Booth</th><td>A</td><td>Back Alley</td><td class="num">3,326</td><td>running jump-throw (W)</td><td class="num">92%</td></tr>
-              <tr><th scope="row">F3 Connector</th><td>A</td><td>Back Alley</td><td class="num">1,543</td><td>standing throw</td><td class="num">100%</td></tr>
-              <tr><th scope="row">F4 Stairs</th><td>A</td><td>Back Alley</td><td class="num">2,370</td><td>jump-throw holding A</td><td class="num">96%</td></tr>
-              <tr><th scope="row">F5 Market Door</th><td>B</td><td>Top of Mid</td><td class="num">2,777</td><td>jump-throw holding W</td><td class="num">100%</td></tr>
-              <tr><th scope="row">F6 Market Window</th><td>B</td><td>Top of Mid</td><td class="num">2,435</td><td>jump-throw holding S</td><td class="num">91%</td></tr>
-              <tr><th scope="row">F7 B Short</th><td>B</td><td>Palace Alley</td><td class="num">2,627</td><td>jump-throw holding W</td><td class="num">100%</td></tr>
-              <tr><th scope="row">F8 B Site</th><td>B</td><td>Top of Mid</td><td class="num">2,534</td><td>jump-throw holding D</td><td class="num">99%</td></tr>
-              <tr><th scope="row">F9 Bench</th><td>B</td><td>Top of Mid</td><td class="num">2,807</td><td>jump-throw holding W</td><td class="num">100%</td></tr>
-              <tr><th scope="row">F10 Left Arch</th><td>B</td><td>Palace Alley</td><td class="num">2,718</td><td>jump-throw holding W</td><td class="num">100%</td></tr>
-              <tr><th scope="row">F11 Right Arch</th><td>B</td><td>Palace Alley</td><td class="num">2,921</td><td>jump-throw holding W</td><td class="num">99%</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <h3>Timing a running throw</h3>
-        <p>A running throw has to be released at the right moment, and players time it with what they see: start
-          with the crosshair on one point, run without turning, and throw the moment the crosshair reaches an edge,
-          such as the side of a pole. For this an edge is as good as a corner, because the run already fixes the
-          line. The search does the same thing: it finds the stretch of the run where the throw works, then looks
-          for an edge that crosses the crosshair inside that stretch with room to spare on both sides, and
-          simulates the release timing around it.</p>
-        <div class="smoke-figs">
-          <figure class="lc-figure">
-            <img src="/assets/smokes/fakes_run_aim.jpg" alt="Player's view in Back Alley with the crosshair on the wall next to a drainpipe" width="960" height="540" loading="lazy">
-            <figcaption>F2, Ticket Booth from 3,300 units. Start here, with the crosshair on this point.</figcaption>
-          </figure>
-          <figure class="lc-figure">
-            <img src="/assets/smokes/fakes_run_release.jpg" alt="The same view a few steps later, the drainpipe's edge now on the crosshair" width="960" height="540" loading="lazy">
-            <figcaption>Run forward and jump-throw when the drainpipe's edge reaches the crosshair, 46 units in.
-              The edge sits at least 12 units inside the stretch of the run where the throw works.</figcaption>
-          </figure>
-        </div>
-        <p>These are simulated results. I'm testing them in the game next.</p>
+        <div class="sm-funnel"><p><b>587</b> corners found</p><div aria-hidden="true"><i style="width:100%"></i></div><p><b>194</b> good enough to aim at</p><div aria-hidden="true"><i class="good" style="width:33%"></i></div></div>
+        <ol class="ev-how"><li><h3>Easy to find again</h3><p>Corners with a lookalike nearby are dropped, because you'd pick the wrong one under pressure.</p></li><li><h3>Doesn't move</h3><p>Leaves, cloth and wires are dropped. They sway in the game.</p></li><li><h3>Survives a shaky hand</h3><p>Each throw is repeated 150 times with human error. It has to work in at least 90% of them.</p></li></ol>
       </div>
     </section>
 
-    <section class="section" id="how">
-      <div class="container vgc-how">
-        <h2>How it works</h2>
-        <ul>
-          <li><strong>Physics.</strong> Built on <a href="https://github.com/NC1107/cs2-smoke-solver">cs2-smoke-solver</a>
-            by NC1107, an open-source replica of the game's grenade physics on the map's collision mesh. I added a
-            batched mode for about 50,000 exact throws per second, and models of jump timing, movement keys and
-            release noise.</li>
-          <li><strong>What counts as covered.</strong> The target is a set of thousands of sightlines between places
-            players stand. A smoke passes if it blocks at least 95% of them, precomputed as a 3D coverage map so
-            each throw is scored instantly.</li>
-          <li><strong>Where to stand.</strong> Only spots a player can find exactly: wall corners you can walk into, or
-            fixed spawn positions. Each one is scored for when it can be reached in a round and how exposed the
-            thrower is.</li>
-          <li><strong>What to aim at.</strong> The textured map (about 1.2 million triangles) is exported from the
-            current game files and rendered headless on the GPU with the game's field of view. Corner detection on
-            the sky silhouette, depth and texture proposes aim points. Template matching keeps only points that look
-            unique: no edges, no repeated patterns.</li>
-          <li><strong>Will it survive a human?</strong> Each candidate is thrown 150 more times in simulation with
-            aim, jump-timing and release noise (Monte Carlo). It has to block the target at least 90% of the time.</li>
-          <li><strong>Learning from pros.</strong> Match recordings are parsed for every smoke thrown, grouped by where
-            they land, and the pros' throws are re-simulated to compare against.</li>
-        </ul>
+    <section class="section section-alt" id="first">
+      <div class="container">
+        <p class="section-label pixel">First attempt</p>
+        <h2>The first version aimed at empty sky</h2>
+        <p class="sx-sub">It picked the throws with the most room for error, and only 2 of 6 worked in the game. There was nothing to put the crosshair on. I rebuilt it around what the player can see.</p>
+        <div class="sm-ba"><div><h3>First version</h3><span class="sm-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><p><strong>2 of 6</strong></p></div><div><h3>Rebuilt</h3><span class="sm-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><p><strong>4 of 4</strong></p></div></div>
+        <p class="sx-sub">It also found a well-known pro throw without being told: the crosshair on an antenna tip, within 0.02° of theirs.</p>
+      </div>
+    </section>
+
+    <section class="section" id="fakes">
+      <div class="container">
+        <p class="section-label pixel">Fakes</p>
+        <h2>Smoking one site from the other side of the map</h2>
+        <p class="sx-sub">Throw a smoke at one bombsite and the other team expects you there. These 11 land where the standard smokes do, but are thrown from the opposite side, up to 3,300 units away.</p>
+        <div class="sm-fakes">
+          <figure class="sm-fig"><img src="/assets/smokes/fakes_plan.png" alt="Floor plan of Mirage with eleven throws: four orange lines from the B side down to A site, seven blue lines from mid and the A side up to B site" width="960" height="826" loading="lazy"><figcaption>Squares are where you stand, circles are where the smoke lands. Orange goes to A, blue goes to B.</figcaption></figure>
+          <div><h3>Simulated throws that fully cover the target</h3><ul class="sm-bars"><li class="a"><span>F1 Jungle + Connector</span><div aria-hidden="true"><i style="width:100%"></i></div><b>100%</b></li><li class="a"><span>F2 Ticket Booth</span><div aria-hidden="true"><i style="width:92%"></i></div><b>92%</b></li><li class="a"><span>F3 Connector</span><div aria-hidden="true"><i style="width:100%"></i></div><b>100%</b></li><li class="a"><span>F4 Stairs</span><div aria-hidden="true"><i style="width:96%"></i></div><b>96%</b></li><li class="b"><span>F5 Market Door</span><div aria-hidden="true"><i style="width:100%"></i></div><b>100%</b></li><li class="b"><span>F6 Market Window</span><div aria-hidden="true"><i style="width:91%"></i></div><b>91%</b></li><li class="b"><span>F7 B Short</span><div aria-hidden="true"><i style="width:100%"></i></div><b>100%</b></li><li class="b"><span>F8 B Site</span><div aria-hidden="true"><i style="width:99%"></i></div><b>99%</b></li><li class="b"><span>F9 Bench</span><div aria-hidden="true"><i style="width:100%"></i></div><b>100%</b></li><li class="b"><span>F10 Left Arch</span><div aria-hidden="true"><i style="width:100%"></i></div><b>100%</b></li><li class="b"><span>F11 Right Arch</span><div aria-hidden="true"><i style="width:99%"></i></div><b>99%</b></li></ul><p class="sx-note">These come from the simulator. I haven't tested them in the game yet.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <details class="sm-details" id="how"><summary>How it works, in detail</summary>
+          <dl><dt>Physics</dt><dd>The grenade physics come from cs2-smoke-solver, an open-source copy of the game's physics on the map's collision mesh. I added a batched mode that runs about 50,000 exact throws per second, and models of jump timing, movement keys and release error.</dd><dt>What counts as blocked</dt><dd>The target is thousands of sightlines between places where players stand. A smoke passes if it blocks at least 95% of them. That is computed once as a 3D map, so scoring a throw is instant.</dd><dt>The search</dt><dd>For the window that was 140 stand spots × about 524 aim points × 8 ways to throw, about 587,000 throws. It takes under an hour on one machine, because the slow checks only run on throws that already work.</dd><dt>Where to stand</dt><dd>Only spots a player can find exactly: wall corners you can walk into, or fixed spawn positions. Each is scored for how soon you can get there and how exposed you are. Throws where you can't see the smoke land rank higher, since you could improvise the others.</dd><dt>What to aim at</dt><dd>The textured map (about 1.2 million triangles) is exported from the game files and rendered on the GPU with the game's field of view. Corners come from the sky outline, depth and texture. Each candidate is rendered again centered on the crosshair and has to be found within 2.5 pixels.</dd><dt>Aiming error</dt><dd>Sky corners get 0.04° of error, depth corners 0.05° and texture corners 0.07°. One pixel is about 0.07°.</dd><dt>Pro matches</dt><dd>I went through 27 pro match recordings for the 18 smokes pros throw most on Mirage and simulated their throws too. Theirs pass my checks for 7. I found new candidates for 7 of the others.</dd><dt>Running throws</dt><dd>A standing throw reaches about 1,800 units and a jump-throw about 2,900. Past that you have to run. For those, the tool looks for an edge that crosses the crosshair at the moment you should let go.</dd></dl>
+          <div class="sm-pair"><figure class="sm-fig"><img src="/assets/smokes/fakes_run_aim.jpg" alt="Player's view in Back Alley with the crosshair on the wall next to a drainpipe" width="960" height="540" loading="lazy"><figcaption>F2, Ticket Booth from 3,300 units. Start here, with the crosshair on this point.</figcaption></figure><figure class="sm-fig"><img src="/assets/smokes/fakes_run_release.jpg" alt="The same view a few steps later, the drainpipe's edge now on the crosshair" width="960" height="540" loading="lazy"><figcaption>Run forward and jump-throw when the drainpipe's edge reaches the crosshair, 46 units in. The edge sits at least 12 units inside the stretch of the run where the throw works.</figcaption></figure></div>
+        </details>
         <p><a class="btn btn-ghost" href="/#projects">← Back to projects</a></p>
       </div>
     </section>
@@ -286,13 +137,14 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p class="vgc-notice">Counter-Strike 2 and Mirage are trademarks of Valve Corporation. The views are rendered
-        from the game's map files. The physics core is NC1107's cs2-smoke-solver, used under the PolyForm
+      <p class="vgc-notice">Counter-Strike 2 and Mirage are trademarks of Valve Corporation. The three views in the demo are
+        game screenshots; the other map pictures are rendered from the game's map files. The physics core is NC1107's cs2-smoke-solver, used under the PolyForm
         Noncommercial License. This is a non-commercial hobby project, not affiliated with or endorsed by Valve.</p>
     </div>
   </footer>
 
   <script src="/js/main.js" defer></script>
-  <script src="/js/smokes.js" defer></script>
+  <script src="/js/smoke-views.js" defer></script>
+  <script src="/js/smokes.js?v=2" defer></script>
 </body>
 </html>

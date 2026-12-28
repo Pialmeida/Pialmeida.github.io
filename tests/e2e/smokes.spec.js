@@ -45,7 +45,7 @@ for (const url of PAGES) {
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate(el => el.complete && el.naturalWidth)).toBe(960);
     }
-    await expect(page.locator('a[href="#search"]')).toHaveCount(1);
+    await expect(page.locator('nav a[href="#search"]')).toHaveCount(1);
   });
 
   test(`${url}: demo switches lineups and the error slider changes the result`, async ({ page }) => {
@@ -53,15 +53,23 @@ for (const url of PAGES) {
     const picks = page.locator('.smoke-pick');
     await expect(picks).toHaveCount(4);
     await expect(picks.first()).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('[data-role="caption"]')).toContainText('W1');
+    await expect(page.locator('[data-role="caption"]')).not.toBeEmpty();
     await picks.nth(3).click();
-    await expect(page.locator('[data-role="view"]')).toHaveAttribute('src', /view_W4\.jpg$/);
-    await expect(page.locator('[data-role="caption"]')).toContainText('W4');
+    await expect(page.locator('[data-role="view"]')).toHaveAttribute('src', /scene_catwalk\.webp$/);
+    await expect(picks.nth(3)).toHaveAttribute('aria-pressed', 'true');
     const p = page.locator('[data-role="p-out"]');
     await page.locator('#smoke-error').fill('1');
     await expect(p).toHaveText('100%');
     await page.locator('#smoke-error').fill('5');
     await expect(p).not.toHaveText('100%');
+    // all three camera views draw the smoke once the grenade lands
+    for (const role of ['mine', 'front', 'theirs']) {
+      await page.locator(`[data-role="${role}"]`).scrollIntoViewIfNeeded();
+      await expect.poll(() => page.$eval(`[data-role="${role}"]`, c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 40) n++; return n / (d.length / 4); }), { timeout: 20_000 }).toBeGreaterThan({ mine: .001, front: .02, theirs: .3 }[role]);
+    }
+    // the picture/depth slider moves the divider
+    await page.locator('.sm-range').fill('20');
+    expect(await page.locator('.sm-cmp').evaluate(e => e.style.getPropertyValue('--x'))).toBe('20%');
     // the map canvas is drawn (not blank)
     const lit = await page.$eval('.smoke-map', c => {
       const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;

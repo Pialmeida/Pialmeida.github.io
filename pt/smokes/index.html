@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lineups de smoke — Pedro Ivo Almeida</title>
+  <title>Lineups de smoke | Pedro Ivo Almeida</title>
   <meta name="description" content="Como encontrar lineups de smoke no Counter-Strike 2 simulando arremessos no mapa real e ensinando o computador a reconhecer onde um jogador consegue mirar.">
   <link rel="alternate" hreflang="en" href="https://pialmeida.github.io/smokes/">
   <link rel="alternate" hreflang="pt-BR" href="https://pialmeida.github.io/pt/smokes/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/vgc/vgc.css">
-  <link rel="stylesheet" href="/smokes/smokes.css">
+  <link rel="stylesheet" href="/vgc/showcase.css?v=2">
+  <link rel="stylesheet" href="/smokes/smokes.css?v=2">
   <script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
@@ -37,256 +38,98 @@
   </header>
 
   <main id="main">
-    <section class="section vgc-intro">
+    <section class="sx-hero">
       <div class="container">
-        <p class="section-label pixel">Projeto · Simulação física + visão computacional</p>
-        <h1>Criando lineups de smoke no Counter-Strike com simulação</h1>
-        <p class="vgc-lede">
-          No Counter-Strike 2, os times jogam granadas de fumaça para bloquear a visão do adversário. Os jogadores
-          decoram <em>lineups</em>: pare exatamente aqui, coloque a mira exatamente naquele ponto e jogue. Normalmente
-          elas são descobertas na tentativa e erro. Eu montei um pipeline que as encontra simulando centenas de
-          milhares de arremessos no mapa real, e depois testei os resultados no jogo.
-        </p>
-
-        <h2>Por que é mais difícil do que parece</h2>
-        <ul class="vgc-hard">
-          <li>
-            <h3>A física é caótica</h3>
-            <p class="vgc-hard-stat pixel">0,07°</p>
-            <p>A granada quica em paredes, telhados e objetos. Um pixel de mira, cerca de 0,07°, pode transformar uma
-              smoke perfeita em uma que quica para o lado errado.</p>
-          </li>
-          <li>
-            <h3>Meia smoke não é smoke</h3>
-            <p class="vgc-hard-stat pixel">Tudo ou nada</p>
-            <p>Uma smoke que deixa uma brecha ainda deixa o adversário ver. Sucesso é bloquear todas as linhas de visão
-              do alvo, então o resultado é passou ou não passou.</p>
-          </li>
-          <li>
-            <h3>Uma pessoa precisa repetir</h3>
-            <p class="vgc-hard-stat pixel">1 px</p>
-            <p>O ângulo matematicamente ideal não serve se o jogador não consegue achá-lo sob pressão. Uma lineup
-              precisa de um lugar exato para ficar e de algo visível para mirar.</p>
-          </li>
-          <li>
-            <h3>O espaço de busca é grande</h3>
-            <p class="vgc-hard-stat pixel">50 mil/s</p>
-            <p>Centenas de posições, nove técnicas de arremesso, todos os ângulos de mira. O simulador faz cerca de
-              50.000 arremessos exatos por segundo para cobrir tudo isso.</p>
-          </li>
-          <li>
-            <h3>De onde você joga importa</h3>
-            <p class="vgc-hard-stat pixel">Às cegas</p>
-            <p>Se você vê onde a smoke cai, dá para improvisar. Uma lineup vale a pena quando é jogada de trás de uma
-              cobertura, e quem joga não deve ficar exposto.</p>
-          </li>
-          <li>
-            <h3>Os profissionais são a referência</h3>
-            <p class="vgc-hard-stat pixel">27 demos</p>
-            <p>Analisei 27 gravações de partidas profissionais para achar as 18 smokes mais jogadas pelos pros na
-              Mirage, e avaliei as lineups deles pelas mesmas regras.</p>
-          </li>
-        </ul>
-
-        <h2>O que aprendi no caminho</h2>
-        <ul class="vgc-approach">
-          <li>A primeira versão otimizava a <strong>margem de erro</strong>, e só <strong>2 de 6</strong> lineups
-            funcionaram no jogo. Os pontos de mira eram céu vazio: não havia onde colocar a mira.</li>
-          <li>Então reconstruí tudo em torno do que o jogador vê. O sistema <strong>renderiza a visão exata do
-            jogador</strong> a partir dos arquivos do jogo e procura <strong>referências visuais</strong>: pontos como
-            a ponta de uma antena, que dá para achar com precisão, e não uma borda ou um padrão repetido.</li>
-          <li>As novas lineups funcionaram <strong>4 de 4</strong> no jogo.</li>
-          <li>Sem que ninguém indicasse, o detector de referências <strong>redescobriu uma lineup conhecida dos
-            pros</strong>: a mira na ponta de uma antena, com diferença de 0,02°.</li>
-          <li>Das 18 smokes mais comuns dos pros, a lineup deles já passa em 7. Para as outras, encontrei novas
-            candidatas para 7, que estão sendo testadas no jogo agora.</li>
-          <li>Próximo passo, <strong>fakes</strong>: as smokes padrão de cada bomb (como definidas pelo csnades.gg),
-            jogadas do outro lado do mapa, para quem joga poder ficar no outro bomb. A mira também pode usar as linhas
-            da mira de granada, que cruzam a tela toda: uma referência na linha vertical, outra na horizontal. A busca
-            achou lineups confiáveis e às cegas para todas as 11 smokes padrão do A e do B (<a href="#fakes">veja
-            abaixo</a>), que são as próximas a serem testadas no jogo.</li>
-        </ul>
+        <div class="sm-top">
+          <p class="sx-kick pixel">Projeto · Simulação e visão computacional</p>
+          <h1>Criei uma ferramenta que encontra smokes de Counter-Strike</h1>
+          <p class="sx-lede">Os times jogam granadas de fumaça para bloquear a visão do adversário, e os jogadores decoram onde ficar e onde mirar. Minha ferramenta procura esses arremessos no mapa real, e eu os testei no jogo.</p>
+          <p class="sm-credit">A física da granada usa como base o <a href="https://github.com/NC1107/cs2-smoke-solver">cs2-smoke-solver, de NC1107</a>.</p>
+          <div class="sx-actions"><a class="btn sx-btn" href="#demo">Experimente os arremessos</a><a class="btn sx-btn-ghost" href="#search">Veja como funciona</a></div>
+        </div>
+        <ul class="sx-stats"><li><strong>4 de 4</strong><span>arremessos funcionaram no jogo depois que refiz a ferramenta. A primeira versão acertou 2 de 6</span></li><li><strong>50.000/s</strong><span>arremessos simulados por segundo</span></li><li><strong>11 de 11</strong><span>smokes padrão dos bombs também encontradas do outro lado do mapa, em simulação</span></li></ul>
       </div>
     </section>
 
     <section class="section section-alt" id="demo">
       <div class="container">
-        <h2>Experimente: quatro lineups que funcionaram</h2>
-        <p class="vgc-lede">
-          Cada lineup bloqueia a janela no meio da Mirage (círculo tracejado). Escolha uma para ver onde ficar, por
-          onde a granada voa e onde mirar. Depois arraste o controle para adicionar erro de mira: cada ponto é um
-          arremesso simulado.
-        </p>
-        <div class="smoke-demo" data-smoke-demo data-zoom="Área de queda, ampliada" data-exact="nenhum" data-view-alt="Visão do jogador, com a mira na referência, da lineup"
-             data-aim-at="Mira em:"
-             data-area-w1="Base TR" data-area-w2="Meio" data-area-w3="Top mid" data-area-w4="Catwalk"
-             data-tech-w1="jumpthrow segurando W" data-tech-w2="arremesso parado" data-tech-w3="jumpthrow segurando W"
-             data-tech-w4="parado, botão esquerdo + direito"
-             data-mark-w1="base da divisória entre as venezianas da janela"
-             data-mark-w2="ponta da travessa do poste contra o céu"
-             data-mark-w3="a pequena torneira escura na parede ao fundo"
-             data-mark-w4="um canto de telhado contra o céu">
-          <div>
-            <div class="smoke-picks" data-role="picks" role="group" aria-label="Lineup"></div>
-            <canvas class="smoke-map" width="640" height="560" role="img"
-                    aria-label="Planta da Mirage vista de cima com o ponto de arremesso, a trajetória e os pontos de queda simulados da lineup escolhida"></canvas>
-            <p class="smoke-legend"><span class="smoke-dot ok"></span>janela totalmente bloqueada<span class="smoke-dot miss"></span>errou ou cobriu em parte</p>
+        <p class="section-label pixel">Experimente</p>
+        <h2>Quanto dá para errar?</h2>
+        <p class="sx-sub">Escolha um arremesso e veja de três lugares. Depois aumente o erro de mira: cada ponto é um arremesso simulado, e os verdes bloqueiam a janela inteira.</p>
+        <div class="sx-demo" data-smoke-demo data-zoom="Área de queda, ampliada" data-exact="nenhum" data-view-alt="Visão do jogador, com a mira na referência, da lineup" data-aim-at="Mira em:" data-area-w1="Base TR" data-area-w2="Meio" data-area-w3="Top mid" data-area-w4="Catwalk" data-tech-w1="jumpthrow segurando W" data-tech-w2="arremesso parado" data-tech-w3="jumpthrow segurando W" data-tech-w4="parado, botão esquerdo + direito" data-mark-w1="base da divisória entre as venezianas da janela" data-mark-w2="o céu logo abaixo da travessa do poste" data-mark-w3="a pequena torneira escura na parede ao fundo" data-mark-w4="um canto de telhado contra o céu">
+          <div class="dm-top"><div class="smoke-picks" data-role="picks" role="group" aria-label="Lineup"></div></div>
+          <div class="sm-views" data-role="views">
+            <figure class="sm-cam"><img data-role="view" src="/assets/smokes/scene_tspawn.webp" alt="" width="1600" height="900"><canvas data-role="mine" aria-hidden="true"></canvas><span class="sm-cross" aria-hidden="true"></span><span class="sm-zoom" data-role="zoom" aria-hidden="true"></span><figcaption>Você joga</figcaption></figure>
+            <figure class="sm-cam big"><img src="/assets/smokes/scene_window_front.webp" alt="A janela vista de baixo, do meio do mapa: uma abertura quebrada em uma parede vermelha e bege, acima de uma porta" width="1600" height="900"><canvas data-role="front" aria-hidden="true"></canvas><figcaption>A janela, vista do meio</figcaption></figure>
+            <figure class="sm-cam"><img src="/assets/smokes/scene_window.webp" alt="A vista da janela para o meio do mapa: um caminho de pedra, muros e caixas empilhadas ao fundo" width="1600" height="900"><canvas data-role="theirs" aria-hidden="true"></canvas><figcaption>O que eles veem de lá</figcaption></figure>
           </div>
-          <div>
-            <img class="smoke-view" data-role="view" src="/assets/smokes/view_W1.jpg" alt="Visão do jogador, com a mira na referência" width="960" height="540">
-            <p class="smoke-caption" data-role="caption"></p>
-            <div class="smoke-controls">
-              <label for="smoke-error">Erro de mira</label>: <output data-role="error-out" for="smoke-error">nenhum</output>
-              <input type="range" id="smoke-error" class="smoke-slider" data-role="error" min="0" max="5" value="1">
-              <p class="smoke-result">Arremessos que bloqueiam a janela inteira: <output data-role="p-out">100%</output></p>
+          <p class="smoke-caption" data-role="caption"></p>
+          <div class="sm-body">
+            <div class="sm-map">
+              <canvas class="smoke-map" width="640" height="560" role="img" aria-label="Planta da Mirage vista de cima com o ponto de arremesso, a trajetória e os pontos de queda simulados da lineup escolhida"></canvas>
+              <p class="smoke-legend"><span class="smoke-dot ok"></span>bloqueia a janela<span class="smoke-dot miss"></span>erra ou deixa brecha</p>
+            </div>
+            <div class="sm-aim">
+              <div class="smoke-controls">
+                <label for="smoke-error">Erro de mira</label> <output data-role="error-out" for="smoke-error"></output>
+                <input type="range" id="smoke-error" class="smoke-slider" data-role="error" min="0" max="5" value="1">
+                <p class="sm-result"><output data-role="p-out">100%</output> <span>Arremessos que bloqueiam a janela inteira</span></p>
+                <button type="button" class="dm-next" data-role="again">Jogar de novo</button>
+              </div>
             </div>
           </div>
         </div>
-        <p class="smoke-legend">O quadro amarelo em cada imagem amplia a região da mira. O erro é em pixels a 1080p
-          (1 px ≈ 0,07°), somado a variações realistas no tempo do pulo e na soltura da granada. Com uma referência
-          visual, o jogador mira com precisão de cerca de um pixel.</p>
+        <p class="sx-note">O erro é em pixels a 1080p, somado a erros realistas de tempo e de soltura. Com um bom ponto de mira, o jogador acerta com precisão de cerca de um pixel. As três vistas são capturas de tela do jogo. A trajetória e a fumaça são desenhadas por cima, a partir da simulação. A granada segue a trajetória simulada, acelerada.</p>
       </div>
     </section>
 
     <section class="section" id="search">
-      <div class="container vgc-how">
-        <h2>A busca: o que torna um lugar fácil</h2>
-        <p class="vgc-lede">
-          Jogadores não miram em ângulos, miram em coisas. Por isso a busca não otimiza ângulos: ela lista todas as
-          combinações que um jogador consegue repetir e simula todas. Para a janela do Mid são
-          <strong>140 posições exatas × cerca de 524 pontos de mira cada × 8 formas de jogar</strong>: cerca de
-          587.000 arremessos exatos. As etapas baratas rodam em tudo, e as verificações caras só nos arremessos que
-          já funcionam, então um alvo roda em uma máquina em bem menos de uma hora.
-        </p>
-        <div class="smoke-figs">
-          <figure class="lc-figure">
+      <div class="container">
+        <p class="section-label pixel">Mira</p>
+        <h2>O que é um bom ponto de mira</h2>
+        <p class="sx-sub">A ferramenta desenha o que o jogador veria e procura cantos: a ponta de uma antena, a beira de um telhado, a moldura de uma janela. Arraste a linha para comparar a imagem com o mapa de profundidade.</p>
+        <figure class="sm-fig">
+          <div class="smoke-figs sm-cmp">
             <img src="/assets/smokes/landmarks_view.jpg" alt="Visão do jogador a partir de uma posição, com todos os cantos detectados marcados: cruzes cinza rejeitados, círculos fracos ambíguos, círculos fortes utilizáveis, o ponto de mira escolhido em amarelo" width="960" height="540" loading="lazy">
-            <figcaption>Uma posição, todos os cantos que o detector propõe. <span class="smoke-key sky">céu</span>
-              <span class="smoke-key depth">profundidade</span> <span class="smoke-key texture">textura</span>.
-              Cruzes cinza falham na pontuação, círculos fracos falham nas verificações seguintes, círculos fortes
-              são utilizáveis. 587 candidatos, 194 utilizáveis. Amarelo: o ponto de mira de uma lineup que funcionou
-              no jogo.</figcaption>
-          </figure>
-          <figure class="lc-figure">
-            <img src="/assets/smokes/landmarks_depth.jpg" alt="A mesma visão como imagem de profundidade, superfícies próximas escuras e distantes claras, com os cantos de profundidade marcados" width="960" height="540" loading="lazy">
-            <figcaption>A mesma visão em profundidade (perto é escuro, longe é claro). O ponto de mira desta lineup é
-              um <strong>canto de profundidade</strong>: a borda de um objeto próximo contra o fundo distante. Ele se
-              destaca mesmo quase não aparecendo nas cores.</figcaption>
-          </figure>
-        </div>
-        <ul>
-          <li><strong>Cantos, achados de três formas.</strong> A detecção de cantos roda na silhueta contra o céu
-            (pontas de antena, cantos de telhado), na profundidade (um objeto próximo terminando na frente de um
-            distante) e na textura e na cor (molduras de janela, frisos, a borda onde a tinta ou o reboco muda de cor). Cantos de céu e de profundidade vêm só da
-            geometria, então a iluminação e as texturas do jogo não os deslocam.</li>
-          <li><strong>Isolados.</strong> Cada canto recebe nota por contraste, nitidez e isolamento. Um canto com
-            outro a menos de 12 px perde pontos, porque sob pressão dá para escolher o errado.</li>
-          <li><strong>Estáveis.</strong> Pontos em folhagem, tecido, fios ou decalques são descartados, porque
-            balançam ou não existem no jogo. Cada ponto é renderizado de novo centrado na mira e precisa ser achado
-            outra vez a até 2,5 px.</li>
-          <li><strong>Únicos.</strong> O trecho sob a mira é comparado com o entorno (template matching). Se ele
-            também combina 2 px ao lado, é uma borda onde a mira escorrega. Se combina mais longe, é um padrão
-            repetido. Nos dois casos, é rejeitado.</li>
-          <li><strong>Mais fácil de mirar, menos erro.</strong> Cada tipo de ponto tem seu próprio erro de mira na
-            simulação de Monte Carlo: céu 0,04°, profundidade 0,05°, textura 0,07°. Pontos fáceis são avaliados com
-            os erros pequenos que os jogadores realmente cometem neles.</li>
-          <li><strong>Depois, a ordem.</strong> A smoke precisa cobrir todo o alvo em pelo menos 90% dos arremessos
-            com ruído. Em seguida: dá tempo de chegar, é jogada às cegas (uma smoke que você vê cair dá para
-            improvisar, e aí uma lineup acrescenta pouco), quem joga fica escondido, e o ponto de mira é o mais
-            claro.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="fakes">
-      <div class="container vgc-how">
-        <h2>Fakes: smokes de bomb jogadas do outro lado do mapa</h2>
-        <p class="vgc-lede">
-          Uma fake faz o inimigo achar que você vai em um bomb enquanto seu time joga no outro. A smoke precisa
-          cair exatamente onde cairia a de verdade, mas é jogada do outro lado do mapa: aqui, de 1.500 a 3.300
-          unidades de distância, sem ver o alvo. Os alvos são as 11 smokes padrão do A e do B, como definidas pelo
-          csnades.gg, e as regras são as mesmas: uma posição exata, uma referência para mirar e pelo menos 90% dos
-          arremessos com erro cobrindo o alvo inteiro.
-        </p>
-        <figure class="lc-figure">
-          <img src="/assets/smokes/fakes_plan.png" alt="Planta da Mirage com onze arremessos: quatro linhas laranja do lado B até o bomb A, sete linhas azuis do meio e do lado A até o bomb B" width="960" height="826" loading="lazy">
-          <figcaption>A fake principal de cada alvo. Quadrado: onde ficar. Círculo: onde a smoke cai. Laranja:
-            smokes do A jogadas do lado B. Azul: smokes do B jogadas do meio ou do lado A.</figcaption>
+            <img class="top" src="/assets/smokes/landmarks_depth.jpg" alt="A mesma visão como imagem de profundidade, superfícies próximas escuras e distantes claras, com os cantos de profundidade marcados" width="960" height="540" loading="lazy">
+            <span class="sm-line" aria-hidden="true"></span>
+            <input type="range" class="sm-range" min="0" max="100" value="50" aria-label="Comparar a imagem e o mapa de profundidade">
+          </div>
+          <figcaption>Todos os cantos encontrados a partir de uma posição. Azul é contra o céu, laranja é profundidade, rosa é textura. O anel amarelo é o usado em um arremesso que funcionou.</figcaption>
         </figure>
-        <ul>
-          <li><strong>Todas as 11 encontradas.</strong> Cada alvo tem uma lineup que o cobre em pelo menos 91% dos
-            arremessos simulados, e em todas quem joga não vê onde a smoke cai.</li>
-          <li><strong>Escondido ao jogar.</strong> Em 10 das 11, nenhuma posição inimiga vê quem está jogando.</li>
-          <li><strong>Distância exige velocidade.</strong> Um arremesso parado alcança cerca de 1.800 unidades e um
-            jumpthrow cerca de 2.900. Além disso, só um jumpthrow correndo funciona.</li>
-          <li><strong>Mais formas de jogar.</strong> Além de parado e pulando, a busca testa jumpthrows andando para
-            frente, para trás, para os lados ou na diagonal, agachado, e mirar em um lugar e depois andar até o
-            canto do arremesso sem mexer o mouse.</li>
-        </ul>
-        <div class="vgc-tablewrap" role="group" aria-label="Tabela de fakes, rola para o lado em telas pequenas" tabindex="0">
-          <table class="vgc-table">
-            <caption>A fake principal de cada alvo. Distância em unidades do jogo; acerto = arremessos simulados, com erro de mira e de tempo, que cobrem o alvo inteiro.</caption>
-            <thead><tr><th scope="col">Alvo</th><th scope="col">Bomb</th><th scope="col">Jogada de</th><th scope="col" class="num">Distância</th><th scope="col">Técnica</th><th scope="col" class="num">Acerto na simulação</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">F1 Jungle + Connector</th><td>A</td><td>Back Alley</td><td class="num">2.341</td><td>jumpthrow segurando S</td><td class="num">100%</td></tr>
-              <tr><th scope="row">F2 Ticket Booth</th><td>A</td><td>Back Alley</td><td class="num">3.326</td><td>jumpthrow correndo (W)</td><td class="num">92%</td></tr>
-              <tr><th scope="row">F3 Connector</th><td>A</td><td>Back Alley</td><td class="num">1.543</td><td>arremesso parado</td><td class="num">100%</td></tr>
-              <tr><th scope="row">F4 Stairs</th><td>A</td><td>Back Alley</td><td class="num">2.370</td><td>jumpthrow segurando A</td><td class="num">96%</td></tr>
-              <tr><th scope="row">F5 Market Door</th><td>B</td><td>Top mid</td><td class="num">2.777</td><td>jumpthrow segurando W</td><td class="num">100%</td></tr>
-              <tr><th scope="row">F6 Market Window</th><td>B</td><td>Top mid</td><td class="num">2.435</td><td>jumpthrow segurando S</td><td class="num">91%</td></tr>
-              <tr><th scope="row">F7 B Short</th><td>B</td><td>Palace Alley</td><td class="num">2.627</td><td>jumpthrow segurando W</td><td class="num">100%</td></tr>
-              <tr><th scope="row">F8 B Site</th><td>B</td><td>Top mid</td><td class="num">2.534</td><td>jumpthrow segurando D</td><td class="num">99%</td></tr>
-              <tr><th scope="row">F9 Bench</th><td>B</td><td>Top mid</td><td class="num">2.807</td><td>jumpthrow segurando W</td><td class="num">100%</td></tr>
-              <tr><th scope="row">F10 Left Arch</th><td>B</td><td>Palace Alley</td><td class="num">2.718</td><td>jumpthrow segurando W</td><td class="num">100%</td></tr>
-              <tr><th scope="row">F11 Right Arch</th><td>B</td><td>Palace Alley</td><td class="num">2.921</td><td>jumpthrow segurando W</td><td class="num">99%</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <h3>O tempo de um arremesso correndo</h3>
-        <p>Um arremesso correndo precisa sair no momento certo, e os jogadores acertam o tempo com o que veem:
-          começam com a mira em um ponto, correm sem virar e jogam no instante em que a mira chega a uma borda,
-          como a lateral de um poste. Aqui uma borda serve tanto quanto um canto, porque a corrida já fixa a linha.
-          A busca faz o mesmo: acha o trecho da corrida em que o arremesso funciona, procura uma borda que cruze a
-          mira dentro desse trecho com folga dos dois lados e simula a variação no momento de soltar.</p>
-        <div class="smoke-figs">
-          <figure class="lc-figure">
-            <img src="/assets/smokes/fakes_run_aim.jpg" alt="Visão do jogador no Back Alley com a mira na parede ao lado de um cano" width="960" height="540" loading="lazy">
-            <figcaption>F2, Ticket Booth a 3.300 unidades. Comece aqui, com a mira neste ponto.</figcaption>
-          </figure>
-          <figure class="lc-figure">
-            <img src="/assets/smokes/fakes_run_release.jpg" alt="A mesma visão alguns passos depois, com a borda do cano agora na mira" width="960" height="540" loading="lazy">
-            <figcaption>Corra para frente e faça o jumpthrow quando a borda do cano chegar à mira, 46 unidades
-              depois. A borda fica pelo menos 12 unidades dentro do trecho da corrida em que o arremesso funciona.</figcaption>
-          </figure>
-        </div>
-        <p>Estes são resultados simulados. Os próximos testes são no jogo.</p>
+        <div class="sm-funnel"><p><b>587</b> cantos encontrados</p><div aria-hidden="true"><i style="width:100%"></i></div><p><b>194</b> bons para mirar</p><div aria-hidden="true"><i class="good" style="width:33%"></i></div></div>
+        <ol class="ev-how"><li><h3>Fácil de achar de novo</h3><p>Cantos com um parecido por perto são descartados, porque sob pressão você escolheria o errado.</p></li><li><h3>Não se mexe</h3><p>Folhas, tecido e fios são descartados. Eles balançam no jogo.</p></li><li><h3>Aguenta mão trêmula</h3><p>Cada arremesso é repetido 150 vezes com erro humano. Precisa funcionar em pelo menos 90% delas.</p></li></ol>
       </div>
     </section>
 
-    <section class="section" id="how">
-      <div class="container vgc-how">
-        <h2>Como funciona</h2>
-        <ul>
-          <li><strong>Física.</strong> Construído sobre o <a href="https://github.com/NC1107/cs2-smoke-solver">cs2-smoke-solver</a>,
-            de NC1107, uma réplica de código aberto da física de granadas do jogo sobre a malha de colisão do mapa.
-            Adicionei um modo em lote com cerca de 50.000 arremessos exatos por segundo, além de modelos do tempo do
-            pulo, das teclas de movimento e da variação na soltura.</li>
-          <li><strong>O que conta como coberto.</strong> O alvo é um conjunto de milhares de linhas de visão entre
-            lugares onde os jogadores ficam. A smoke passa se bloquear pelo menos 95% delas, pré-calculado como um
-            mapa 3D de cobertura para avaliar cada arremesso na hora.</li>
-          <li><strong>Onde ficar.</strong> Só posições que o jogador encontra com exatidão: cantos de parede onde dá
-            para encostar, ou posições fixas de spawn. Cada uma é avaliada por quando dá para chegar lá no round e
-            por quanto quem joga fica exposto.</li>
-          <li><strong>Onde mirar.</strong> O mapa com texturas (cerca de 1,2 milhão de triângulos) é exportado dos
-            arquivos atuais do jogo e renderizado na GPU, sem janela, com o campo de visão do jogo. Detecção de
-            cantos na silhueta contra o céu, na profundidade e na textura sugere pontos de mira, e template matching
-            mantém só os que são únicos: nada de bordas nem padrões repetidos.</li>
-          <li><strong>Resiste a um humano?</strong> Cada candidata é arremessada mais 150 vezes na simulação, com
-            ruído na mira, no tempo do pulo e na soltura (Monte Carlo). Ela precisa bloquear o alvo em pelo menos
-            90% das vezes.</li>
-          <li><strong>Aprendendo com os pros.</strong> As gravações das partidas são lidas para extrair cada smoke,
-            agrupadas por onde caem, e os arremessos dos pros são simulados de novo para comparação.</li>
-        </ul>
+    <section class="section section-alt" id="first">
+      <div class="container">
+        <p class="section-label pixel">Primeira tentativa</p>
+        <h2>A primeira versão mirava no céu vazio</h2>
+        <p class="sx-sub">Ela escolhia os arremessos com mais margem de erro, e só 2 de 6 funcionaram no jogo. Não havia onde colocar a mira. Refiz tudo em torno do que o jogador consegue ver.</p>
+        <div class="sm-ba"><div><h3>Primeira versão</h3><span class="sm-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><p><strong>2 de 6</strong></p></div><div><h3>Refeita</h3><span class="sm-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><p><strong>4 de 4</strong></p></div></div>
+        <p class="sx-sub">Ela também achou sozinha um arremesso conhecido dos pros: a mira na ponta de uma antena, a 0,02° da deles.</p>
+      </div>
+    </section>
+
+    <section class="section" id="fakes">
+      <div class="container">
+        <p class="section-label pixel">Fakes</p>
+        <h2>Smoke em um bomb a partir do outro lado do mapa</h2>
+        <p class="sx-sub">Jogue uma smoke em um bomb e o outro time espera você ali. Estas 11 caem onde caem as smokes padrão, mas são jogadas do lado oposto, a até 3.300 unidades.</p>
+        <div class="sm-fakes">
+          <figure class="sm-fig"><img src="/assets/smokes/fakes_plan.png" alt="Planta da Mirage com onze arremessos: quatro linhas laranja do lado B até o bomb A, sete linhas azuis do meio e do lado A até o bomb B" width="960" height="826" loading="lazy"><figcaption>Quadrados são onde ficar, círculos são onde a smoke cai. Laranja vai para o A, azul vai para o B.</figcaption></figure>
+          <div><h3>Arremessos simulados que cobrem o alvo inteiro</h3><ul class="sm-bars"><li class="a"><span>F1 Jungle + Connector</span><div aria-hidden="true"><i style="width:100%"></i></div><b>100%</b></li><li class="a"><span>F2 Ticket Booth</span><div aria-hidden="true"><i style="width:92%"></i></div><b>92%</b></li><li class="a"><span>F3 Connector</span><div aria-hidden="true"><i style="width:100%"></i></div><b>100%</b></li><li class="a"><span>F4 Stairs</span><div aria-hidden="true"><i style="width:96%"></i></div><b>96%</b></li><li class="b"><span>F5 Market Door</span><div aria-hidden="true"><i style="width:100%"></i></div><b>100%</b></li><li class="b"><span>F6 Market Window</span><div aria-hidden="true"><i style="width:91%"></i></div><b>91%</b></li><li class="b"><span>F7 B Short</span><div aria-hidden="true"><i style="width:100%"></i></div><b>100%</b></li><li class="b"><span>F8 B Site</span><div aria-hidden="true"><i style="width:99%"></i></div><b>99%</b></li><li class="b"><span>F9 Bench</span><div aria-hidden="true"><i style="width:100%"></i></div><b>100%</b></li><li class="b"><span>F10 Left Arch</span><div aria-hidden="true"><i style="width:100%"></i></div><b>100%</b></li><li class="b"><span>F11 Right Arch</span><div aria-hidden="true"><i style="width:99%"></i></div><b>99%</b></li></ul><p class="sx-note">Estes resultados são do simulador. Ainda não testei no jogo.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <details class="sm-details" id="how"><summary>Como funciona, em detalhes</summary>
+          <dl><dt>Física</dt><dd>A física da granada vem do cs2-smoke-solver, uma cópia de código aberto da física do jogo sobre a malha de colisão do mapa. Acrescentei um modo em lote que roda cerca de 50.000 arremessos exatos por segundo, e modelos do tempo do pulo, das teclas de movimento e do erro ao soltar.</dd><dt>O que conta como bloqueado</dt><dd>O alvo são milhares de linhas de visão entre lugares onde os jogadores ficam. Uma smoke passa se bloqueia pelo menos 95% delas. Isso é calculado uma vez como um mapa 3D, então avaliar um arremesso é instantâneo.</dd><dt>A busca</dt><dd>Para a janela foram 140 posições × cerca de 524 pontos de mira × 8 formas de jogar, cerca de 587.000 arremessos. Leva menos de uma hora em uma máquina, porque as verificações lentas só rodam nos arremessos que já funcionam.</dd><dt>Onde ficar</dt><dd>Só posições que o jogador acha com exatidão: cantos de parede em que dá para encostar ou pontos fixos de spawn. Cada uma é avaliada pelo tempo para chegar e pela exposição. Arremessos em que você não vê a smoke cair valem mais, já que os outros dá para improvisar.</dd><dt>Onde mirar</dt><dd>O mapa com texturas (cerca de 1,2 milhão de triângulos) é exportado dos arquivos do jogo e renderizado na GPU com o campo de visão do jogo. Os cantos vêm do contorno do céu, da profundidade e da textura. Cada candidato é renderizado de novo centrado na mira e precisa ser achado a até 2,5 pixels.</dd><dt>Erro de mira</dt><dd>Cantos contra o céu recebem 0,04° de erro, cantos de profundidade 0,05° e cantos de textura 0,07°. Um pixel é cerca de 0,07°.</dd><dt>Partidas profissionais</dt><dd>Analisei 27 gravações de partidas profissionais para achar as 18 smokes que os pros mais jogam na Mirage e simulei os arremessos deles também. Os deles passam nas minhas verificações em 7. Achei novos candidatos para 7 das outras.</dd><dt>Arremessos correndo</dt><dd>Um arremesso parado alcança cerca de 1.800 unidades e um jumpthrow, cerca de 2.900. Além disso é preciso correr. Nesses casos, a ferramenta procura uma borda que cruze a mira no momento em que você deve soltar.</dd></dl>
+          <div class="sm-pair"><figure class="sm-fig"><img src="/assets/smokes/fakes_run_aim.jpg" alt="Visão do jogador no Back Alley com a mira na parede ao lado de um cano" width="960" height="540" loading="lazy"><figcaption>F2, Ticket Booth a 3.300 unidades. Comece aqui, com a mira neste ponto.</figcaption></figure><figure class="sm-fig"><img src="/assets/smokes/fakes_run_release.jpg" alt="A mesma visão alguns passos depois, com a borda do cano agora na mira" width="960" height="540" loading="lazy"><figcaption>Corra para frente e faça o jumpthrow quando a borda do cano chegar à mira, 46 unidades depois. A borda fica pelo menos 12 unidades dentro do trecho da corrida em que o arremesso funciona.</figcaption></figure></div>
+        </details>
         <p><a class="btn btn-ghost" href="/pt/#projects">← Voltar aos projetos</a></p>
       </div>
     </section>
@@ -294,14 +137,15 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p class="vgc-notice">Counter-Strike 2 e Mirage são marcas registradas da Valve Corporation. As imagens são
-        renderizadas a partir dos arquivos de mapa do jogo. O núcleo de física é o cs2-smoke-solver, de NC1107, usado
+      <p class="vgc-notice">Counter-Strike 2 e Mirage são marcas registradas da Valve Corporation. As três vistas da demonstração são
+        capturas de tela do jogo; as outras imagens do mapa são renderizadas a partir dos arquivos do jogo. O núcleo de física é o cs2-smoke-solver, de NC1107, usado
         sob a licença PolyForm Noncommercial. Este é um projeto pessoal sem fins comerciais, sem afiliação com a Valve
         nem endosso dela.</p>
     </div>
   </footer>
 
   <script src="/js/main.js" defer></script>
-  <script src="/js/smokes.js" defer></script>
+  <script src="/js/smoke-views.js" defer></script>
+  <script src="/js/smokes.js?v=2" defer></script>
 </body>
 </html>
