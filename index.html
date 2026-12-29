@@ -246,15 +246,15 @@
               <p class="project-kicker pixel">Research · 2021–2024</p>
               <h3>Flow control with deep reinforcement learning</h3>
               <ul class="project-summary">
-                <li>OpenFOAM LES coupled to a C++ RL library, running 128 MPI ranks per simulation</li>
-                <li>Off-policy RL agent reduced cylinder drag by 70%</li>
-                <li>Surface-pressure analysis identified the separation-control mechanism</li>
+                <li>C++ coupling that lets a deep RL agent control an OpenFOAM simulation as it runs</li>
+                <li>MPI integration, with surface forces gathered across processors</li>
+                <li>Mesh, blockage and aspect-ratio studies, up to experiment-scale cylinders</li>
               </ul>
               <p>
-                Coupled an OpenFOAM large-eddy simulation to the <em>smarties</em> RL library in C++, running
-                4 parallel simulations on 128 MPI ranks each. An off-policy agent (ReF-ER) reading 16 surface-pressure
-                sensors learned to drive 4 rotating actuators and <strong>reduced cylinder drag by 70%</strong>, and the
-                surface-pressure analysis identified the mechanism behind the separation control.
+                Built the C++ coupling between OpenFOAM and the <em>smarties</em> RL library, so an agent can read the forces on
+                a cylinder and drive its rotating actuators <strong>while the simulation runs</strong>. Checked the cylinder flow
+                with mesh-refinement, blockage and aspect-ratio studies, and used DDES to investigate the critical
+                &ldquo;one-bubble&rdquo; regime. Coarser meshes made training cheaper but turned out too inaccurate to trust.
               </p>
               <p class="aside-note">The simulation at the top of this page is a much smaller version of this flow. It uses the lattice-Boltzmann method and adds a heated plate; the number shown is the plate's Nusselt number.</p>
               <ul class="tags"><li>C++</li><li>OpenFOAM</li><li>Deep RL</li><li>MPI</li></ul>

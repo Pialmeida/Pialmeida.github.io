@@ -241,16 +241,15 @@
               <p class="project-kicker pixel">Pesquisa · 2021–2024</p>
               <h3>Controle de escoamento com aprendizado por reforço profundo</h3>
               <ul class="project-summary">
-                <li>LES no OpenFOAM acoplado a uma biblioteca de RL em C++, executando 128 processos MPI por simulação</li>
-                <li>Agente de RL off-policy reduziu o arrasto do cilindro em 70%</li>
-                <li>Análise de pressão na superfície identificou o mecanismo de controle da separação</li>
+                <li>Acoplamento em C++ que permite a um agente de RL controlar uma simulação no OpenFOAM durante a execução</li>
+                <li>Integração com MPI, reunindo as forças na superfície calculadas em cada processador</li>
+                <li>Estudos de malha, bloqueio e razão de aspecto, até cilindros em escala experimental</li>
               </ul>
               <p>
-                Acoplei uma simulação de grandes escalas (LES) no OpenFOAM à biblioteca de RL <em>smarties</em> em
-                C++, executando 4 simulações paralelas com 128 processos MPI cada. Um agente off-policy (ReF-ER),
-                lendo 16 sensores de pressão na superfície, aprendeu a controlar 4 atuadores rotativos e
-                <strong>reduziu o arrasto do cilindro em 70%</strong>, e a análise de pressão na superfície
-                identificou o mecanismo por trás do controle de separação.
+                Desenvolvi em C++ o acoplamento entre o OpenFOAM e a biblioteca de RL <em>smarties</em>, para que um agente leia
+                as forças em um cilindro e controle seus atuadores rotativos <strong>durante a simulação</strong>. Verifiquei o
+                escoamento com estudos de refinamento de malha, bloqueio e razão de aspecto, e usei DDES para investigar o regime
+                crítico de &ldquo;uma bolha&rdquo;. Malhas mais grossas baratearam o treinamento, mas se mostraram imprecisas demais.
               </p>
               <p class="aside-note">A simulação no topo desta página é uma versão bem menor desse escoamento. Ela usa o método de lattice-Boltzmann e inclui uma placa aquecida; o número mostrado é o Nusselt da placa.</p>
               <ul class="tags"><li>C++</li><li>OpenFOAM</li><li>Deep RL</li><li>MPI</li></ul>
